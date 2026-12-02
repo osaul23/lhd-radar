@@ -5,15 +5,17 @@ from bs4 import BeautifulSoup
 KEY = os.environ.get("ZENROWS_API_KEY", "").strip()
 POS = re.compile(r"\b(lhd|left[\s-]?hand[\s-]?drive|left[\s-]?hand|continental|french\s+reg|spanish\s+reg|german\s+reg|eu\s+spec)\b", re.I)
 NEG = re.compile(r"\b(not\s+lhd|rhd|right[\s-]?hand[\s-]?drive|headlight|headlamp|mirror|wiper|carpet|mat|dash|conversion|breaking)\b", re.I)
+PREFIX = re.compile(r"^(?:ad\s+)?advert\s+Toggle pictures left\s+Toggle pictures right\s+\d+/\d+\s*", re.I)
 NOISE = re.compile(r"(Image not available|Loading\.+|Private seller|Trade seller|Save|Compare|New listing|Opens in a new window or tab|£[\d,]+.*)", re.I)
 VRM = re.compile(r"\b([A-Z]{2}[0-9]{2}\s?[A-Z]{3})\b")
 
-def get_html(url, js=True, proxy=True, wait=0, gb=False, instructions=None):
+def get_html(url, js=True, proxy=True, wait=0, gb=False, block=False, instructions=None):
     if not KEY:
         return requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=25).text
     p = {"url": url, "apikey": KEY}
     if js:
         p["js_render"] = "true"
+    if block:
         p["block_resources"] = "image,media,font"
     if wait:
         p["wait"] = str(wait)
@@ -50,9 +52,11 @@ def flags_for(txt):
 
 def make_item(site, title, full_txt, ask, url):
     u = url.split("?")[0]
-    clean = re.sub(r"\s+", " ", NOISE.sub(" ", title)).strip()
+    clean = PREFIX.sub("", title).strip()
+    clean = re.sub(r"\s+", " ", NOISE.sub(" ", clean)).strip()
     if len(clean) < 6:
-        clean = re.sub(r"\s+", " ", NOISE.sub(" ", full_txt)).strip()[:92]
+        fallback = PREFIX.sub("", full_txt).strip()
+        clean = re.sub(r"\s+", " ", NOISE.sub(" ", fallback)).strip()[:92]
     ym = re.search(r"\b(199\d|20[0-2]\d)\b", full_txt)
     vm = VRM.search(full_txt.upper())
     vrm = vm.group(1) if vm else "LHD-UK"
@@ -64,10 +68,10 @@ def make_item(site, title, full_txt, ask, url):
         "flags": flags_for(full_txt), "notes": full_txt[:300], "url": u
     }
 
-def sweep_site(site, url, base, selector, trusted=False, js=True, proxy=True, wait=0, gb=False, max_len=1800, instructions=None):
+def sweep_site(site, url, base, selector, trusted=False, js=True, proxy=True, wait=0, gb=False, block=False, max_len=1800, instructions=None):
     out = []
     try:
-        soup = BeautifulSoup(get_html(url, js=js, proxy=proxy, wait=wait, gb=gb, instructions=instructions), "lxml")
+        soup = BeautifulSoup(get_html(url, js=js, proxy=proxy, wait=wait, gb=gb, block=block, instructions=instructions), "lxml")
         seen = set()
         for a in soup.select(selector):
             href = a["href"].split("?")[0]
@@ -93,17 +97,16 @@ def main():
     raw = []
     # 1. Autotrader UK
     for pg in (1, 2):
-        raw += sweep_site("Autotrader", f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords=left%20hand%20drive&page={pg}&postcode=UB9%205AA&sort=most-recent", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, 2500, True)
+        raw += sweep_site("Autotrader", f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords=left%20hand%20drive&page={pg}&postcode=UB9%205AA&sort=most-recent", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, 2500, True, False)
     # 2. eBay Motors UK
-    raw += sweep_site("eBay Motors", "https://www.ebay.co.uk/sch/9801/i.html?_nkw=left+hand+drive&_sop=10&_ipg=120", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, 0, False)
-    # 3. Exchange & Mart UK (max_len=380 restores the 10 verified cars)
-    raw += sweep_site("Exchange & Mart", "https://www.exchangeandmart.co.uk/used-cars-for-sale/left-hand-drive", "https://www.exchangeandmart.co.uk", "a[href]", True, True, False, 0, False, max_len=380)
-    # 4. FreeAds UK (interactive search box fill + resource blocking)
-    fa_steps = [{"fill": ["input[type='search'], input[name*='q'], input[placeholder*='Search']", "left hand drive"]}, {"press": "Enter"}, {"wait": 2500}]
-    raw += sweep_site("FreeAds", "https://www.freeads.co.uk/uk/buy-sell/motors/", "https://www.freeads.co.uk", "a[href]", False, True, True, 1500, True, max_len=450, instructions=fa_steps)
-    # 5. Friday-Ad UK (interactive search box fill + resource blocking)
-    fr_steps = [{"fill": ["input[type='search'], input[name*='q'], input[placeholder*='Search']", "left hand drive"]}, {"press": "Enter"}, {"wait": 2500}]
-    raw += sweep_site("Friday-Ad", "https://www.friday-ad.co.uk/uk/motors/", "https://www.friday-ad.co.uk", "a[href]", False, True, True, 1500, True, max_len=450, instructions=fr_steps)
+    raw += sweep_site("eBay Motors", "https://www.ebay.co.uk/sch/9801/i.html?_nkw=left+hand+drive&_sop=10&_ipg=120", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, 0, False, False)
+    # 3. Exchange & Mart UK (no resource blocking so React cards render cleanly)
+    raw += sweep_site("Exchange & Mart", "https://www.exchangeandmart.co.uk/used-cars-for-sale/left-hand-drive", "https://www.exchangeandmart.co.uk", "a[href]", True, True, False, 1500, False, False, max_len=1200)
+    # 4. FreeAds UK (single selector in fill avoids 400 error)
+    steps = [{"fill": ["input[type='text']", "left hand drive"]}, {"press": "Enter"}, {"wait": 2500}]
+    raw += sweep_site("FreeAds", "https://www.freeads.co.uk/uk/buy-sell/motors/", "https://www.freeads.co.uk", "a[href]", False, True, True, 1500, True, True, max_len=600, instructions=steps)
+    # 5. Friday-Ad UK (single selector in fill avoids 400 error)
+    raw += sweep_site("Friday-Ad", "https://www.friday-ad.co.uk/uk/motors/", "https://www.friday-ad.co.uk", "a[href]", False, True, True, 1500, True, True, max_len=600, instructions=steps)
 
     dedup = {}
     for x in raw:
