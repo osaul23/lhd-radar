@@ -1,174 +1,30 @@
 {
-  "generatedAt": "2026-12-02T14:07:52.779780+00:00",
+  "generatedAt": "2026-12-02T14:55:45.402919+00:00",
   "totalUnique": 10,
   "listings": [
     {
-      "id": "ea3cb9f7ed0d",
-      "fingerprint": "FP-4448C5D3ED",
+      "id": "fb709e573c7a",
+      "fingerprint": "URL-FB709E573C7A",
       "vrm": "LHD-UK",
-      "title": "+7 Skoda Kamiq 1.5 TSI AMBITION DSG FRENCH LHD \u00a316,950 or Finance from \u00a3394 per month 2023",
-      "meta": "2023 \u00b7 Exchange & Mart",
-      "town": "UK Nationwide",
-      "askPrice": 16950,
-      "tradeExit": 20000,
-      "euExit": 21850,
-      "platforms": [
-        "Exchange & Mart"
-      ],
-      "flags": [],
-      "notes": "+7 Skoda Kamiq 1.5 TSI AMBITION DSG FRENCH LHD \u00a316,950 or Finance from \u00a3394 per month 2023",
-      "url": "https://www.exchangeandmart.co.uk/ad/33774123",
-      "phone": ""
-    },
-    {
-      "id": "2718615d86cf",
-      "fingerprint": "FP-09A902100B",
-      "vrm": "LHD-UK",
-      "title": "+24 Dacia Sandero LODGY STEPWAY 1.5 DCi 7 SEATER LHD FULL HISTORY+ONE OWNER+LHD \u00a310,995 or",
+      "title": "+23 Citroen C4 Cactus 1.2 PURE TECH FLAIR EAT6 AUTO PETROL LHD FULL HISTORY+AUTO+PETROL+LHD ",
       "meta": "2016 \u00b7 Exchange & Mart",
       "town": "UK Nationwide",
-      "askPrice": 10995,
-      "tradeExit": 12950,
-      "euExit": 14200,
+      "askPrice": 10695,
+      "tradeExit": 12600,
+      "euExit": 13800,
       "platforms": [
         "Exchange & Mart"
       ],
       "flags": [],
-      "notes": "+24 Dacia Sandero LODGY STEPWAY 1.5 DCi 7 SEATER LHD FULL HISTORY+ONE OWNER+LHD \u00a310,995 or",
-      "url": "https://www.exchangeandmart.co.uk/ad/33510600",
+      "notes": "+23 Citroen C4 Cactus 1.2 PURE TECH FLAIR EAT6 AUTO PETROL LHD FULL HISTORY+AUTO+PETROL+LHD ",
+      "url": "https://www.exchangeandmart.co.uk/ad/33521909",
       "phone": ""
     },
     {
-      "id": "316702f506ce",
-      "fingerprint": "FP-B099E6D116",
+      "id": "f676b9dd2ab9",
+      "fingerprint": "URL-F676B9DD2AB9",
       "vrm": "LHD-UK",
-      "title": "+39 Peugeot 208 1.2 PureTech 130 GT 5dr EAT8 LHD FRENCH PLATES \u00a313,950 or Finance from \u00a332",
-      "meta": "2016 \u00b7 Exchange & Mart",
-      "town": "UK Nationwide",
-      "askPrice": 13950,
-      "tradeExit": 16450,
-      "euExit": 18000,
-      "platforms": [
-        "Exchange & Mart"
-      ],
-      "flags": [],
-      "notes": "+39 Peugeot 208 1.2 PureTech 130 GT 5dr EAT8 LHD FRENCH PLATES \u00a313,950 or Finance from \u00a332",
-      "url": "https://www.exchangeandmart.co.uk/ad/33636341",
-      "phone": ""
-    },
-    {
-      "id": "c1e8731985d9",
-      "fingerprint": "FP-1F017937B3",
-      "vrm": "LHD-UK",
-      "title": "+19 Opel Zafira 1.7CDTi ecoFLEX 7 SEATER 5DR LHD SPANISH REG LEFT HAND DRIVE \u00a36,995 or Fin",
-      "meta": "2016 \u00b7 Exchange & Mart",
-      "town": "UK Nationwide",
-      "askPrice": 6995,
-      "tradeExit": 8250,
-      "euExit": 9000,
-      "platforms": [
-        "Exchange & Mart"
-      ],
-      "flags": [],
-      "notes": "+19 Opel Zafira 1.7CDTi ecoFLEX 7 SEATER 5DR LHD SPANISH REG LEFT HAND DRIVE \u00a36,995 or Fin",
-      "url": "https://www.exchangeandmart.co.uk/ad/33900714",
-      "phone": ""
-    },
-    {
-      "id": "6ee1016b9833",
-      "fingerprint": "FP-99906E4D45",
-      "vrm": "LHD-UK",
-      "title": "+20 Fiat 500X 1.6 E-TORQ POP STAR 110 BHP LHD 1 OWNER + 56,000 MILES + LHD \u00a38,995 or Finan",
-      "meta": "2016 \u00b7 Exchange & Mart",
-      "town": "UK Nationwide",
-      "askPrice": 8995,
-      "tradeExit": 10600,
-      "euExit": 11600,
-      "platforms": [
-        "Exchange & Mart"
-      ],
-      "flags": [],
-      "notes": "+20 Fiat 500X 1.6 E-TORQ POP STAR 110 BHP LHD 1 OWNER + 56,000 MILES + LHD \u00a38,995 or Finan",
-      "url": "https://www.exchangeandmart.co.uk/ad/29813213",
-      "phone": ""
-    },
-    {
-      "id": "abd25d16105d",
-      "fingerprint": "FP-F0ABD90E58",
-      "vrm": "LHD-UK",
-      "title": "+45 Mercedes-Benz Sprinter 316 CDi CAMPER VAN LWB MANUAL LHD LWB+CAMPER VAN+LEFT HAND DRIV",
-      "meta": "2016 \u00b7 Exchange & Mart",
-      "town": "UK Nationwide",
-      "askPrice": 27995,
-      "tradeExit": 33050,
-      "euExit": 36100,
-      "platforms": [
-        "Exchange & Mart"
-      ],
-      "flags": [],
-      "notes": "+45 Mercedes-Benz Sprinter 316 CDi CAMPER VAN LWB MANUAL LHD LWB+CAMPER VAN+LEFT HAND DRIV",
-      "url": "https://www.exchangeandmart.co.uk/ad/33578587",
-      "phone": ""
-    },
-    {
-      "id": "40ba37f1ca28",
-      "fingerprint": "FP-4D37FBD7B9",
-      "vrm": "LHD-UK",
-      "title": "+18 Renault Clio 1.2 LIMITED DYNAMIC SAT-NAV PETROL LHD PETROL + SPANISH REG + LHD \u00a37,995 ",
-      "meta": "2016 \u00b7 Exchange & Mart",
-      "town": "UK Nationwide",
-      "askPrice": 7995,
-      "tradeExit": 9450,
-      "euExit": 10300,
-      "platforms": [
-        "Exchange & Mart"
-      ],
-      "flags": [],
-      "notes": "+18 Renault Clio 1.2 LIMITED DYNAMIC SAT-NAV PETROL LHD PETROL + SPANISH REG + LHD \u00a37,995 ",
-      "url": "https://www.exchangeandmart.co.uk/ad/33371874",
-      "phone": ""
-    },
-    {
-      "id": "c8545095003f",
-      "fingerprint": "FP-133CD8F351",
-      "vrm": "LHD-UK",
-      "title": "+21 Kia Sportage 1.7 CRDi 2 DCT AUTO SUV 5DR LHD AUTO+LEFT HAND DRIVE+EURO 6 \u00a39,695 or Fin",
-      "meta": "2016 \u00b7 Exchange & Mart",
-      "town": "UK Nationwide",
-      "askPrice": 9695,
-      "tradeExit": 11450,
-      "euExit": 12500,
-      "platforms": [
-        "Exchange & Mart"
-      ],
-      "flags": [],
-      "notes": "+21 Kia Sportage 1.7 CRDi 2 DCT AUTO SUV 5DR LHD AUTO+LEFT HAND DRIVE+EURO 6 \u00a39,695 or Fin",
-      "url": "https://www.exchangeandmart.co.uk/ad/33494886",
-      "phone": ""
-    },
-    {
-      "id": "7ad7c99ed4c6",
-      "fingerprint": "FP-D6D84947B2",
-      "vrm": "LHD-UK",
-      "title": "+25 Peugeot 3008 1.2 GT e-DSC6 AUTO 5DR EURO 6(s/s) LHD FULL HISTORY+AUTO+ONE OWNER \u00a318,99",
-      "meta": "2016 \u00b7 Exchange & Mart",
-      "town": "UK Nationwide",
-      "askPrice": 18995,
-      "tradeExit": 22400,
-      "euExit": 24500,
-      "platforms": [
-        "Exchange & Mart"
-      ],
-      "flags": [],
-      "notes": "+25 Peugeot 3008 1.2 GT e-DSC6 AUTO 5DR EURO 6(s/s) LHD FULL HISTORY+AUTO+ONE OWNER \u00a318,99",
-      "url": "https://www.exchangeandmart.co.uk/ad/33863033",
-      "phone": ""
-    },
-    {
-      "id": "69a8985d79fb",
-      "fingerprint": "FP-0C8D2E23CA",
-      "vrm": "LHD-UK",
-      "title": "+21 Volkswagen CC 2.0 TFSi 4DR SALLON AUTO PETROL LHD FULL HISTORY+ONE OWNER+LHD \u00a38,695 or",
+      "title": "+21 Volkswagen Golf 1.6 TDi BLUEMOTION TECH SE DSG AUTO LHD AUTO + DIESEL + DSG AUTO \u00a38,695 ",
       "meta": "2016 \u00b7 Exchange & Mart",
       "town": "UK Nationwide",
       "askPrice": 8695,
@@ -178,8 +34,152 @@
         "Exchange & Mart"
       ],
       "flags": [],
-      "notes": "+21 Volkswagen CC 2.0 TFSi 4DR SALLON AUTO PETROL LHD FULL HISTORY+ONE OWNER+LHD \u00a38,695 or",
-      "url": "https://www.exchangeandmart.co.uk/ad/33458457",
+      "notes": "+21 Volkswagen Golf 1.6 TDi BLUEMOTION TECH SE DSG AUTO LHD AUTO + DIESEL + DSG AUTO \u00a38,695 ",
+      "url": "https://www.exchangeandmart.co.uk/ad/33508973",
+      "phone": ""
+    },
+    {
+      "id": "f91db06e8a44",
+      "fingerprint": "URL-F91DB06E8A44",
+      "vrm": "LHD-UK",
+      "title": "+18 MINI Cooper 1.6 COOPER S 2 DR PETROL MANUAL LHD ONE OWNER + PETROL+MANUAL+LHD \u00a34,995 or ",
+      "meta": "2016 \u00b7 Exchange & Mart",
+      "town": "UK Nationwide",
+      "askPrice": 4995,
+      "tradeExit": 5900,
+      "euExit": 6450,
+      "platforms": [
+        "Exchange & Mart"
+      ],
+      "flags": [],
+      "notes": "+18 MINI Cooper 1.6 COOPER S 2 DR PETROL MANUAL LHD ONE OWNER + PETROL+MANUAL+LHD \u00a34,995 or ",
+      "url": "https://www.exchangeandmart.co.uk/ad/33336779",
+      "phone": ""
+    },
+    {
+      "id": "8f1c5df338b4",
+      "fingerprint": "URL-8F1C5DF338B4",
+      "vrm": "LHD-UK",
+      "title": "+7 Land Rover Range Rover AUTOBIOGRAPHY LWB LHD \u00a325,750 or Finance from \u00a3611 per month 2017 ",
+      "meta": "2017 \u00b7 Exchange & Mart",
+      "town": "UK Nationwide",
+      "askPrice": 25750,
+      "tradeExit": 30400,
+      "euExit": 33200,
+      "platforms": [
+        "Exchange & Mart"
+      ],
+      "flags": [],
+      "notes": "+7 Land Rover Range Rover AUTOBIOGRAPHY LWB LHD \u00a325,750 or Finance from \u00a3611 per month 2017 ",
+      "url": "https://www.exchangeandmart.co.uk/ad/33914819",
+      "phone": ""
+    },
+    {
+      "id": "eea4c23b0c5f",
+      "fingerprint": "URL-EEA4C23B0C5F",
+      "vrm": "LHD-UK",
+      "title": "+28 BMW 5 Series 530d TOURING SPORT LINE AUTO 5DR LHD FULL HISTORY + AUTO + LHD \u00a316,995 or F",
+      "meta": "2016 \u00b7 Exchange & Mart",
+      "town": "UK Nationwide",
+      "askPrice": 16995,
+      "tradeExit": 20050,
+      "euExit": 21900,
+      "platforms": [
+        "Exchange & Mart"
+      ],
+      "flags": [],
+      "notes": "+28 BMW 5 Series 530d TOURING SPORT LINE AUTO 5DR LHD FULL HISTORY + AUTO + LHD \u00a316,995 or F",
+      "url": "https://www.exchangeandmart.co.uk/ad/33839099",
+      "phone": ""
+    },
+    {
+      "id": "5318ed6a6ff2",
+      "fingerprint": "URL-5318ED6A6FF2",
+      "vrm": "LHD-UK",
+      "title": "+18 Ford Focus 1.5 ECOBLUE TITANIUM 5DR LHD FULL HISTORY+58000 MILES+LHD \u00a310,995 or Finance ",
+      "meta": "2016 \u00b7 Exchange & Mart",
+      "town": "UK Nationwide",
+      "askPrice": 10995,
+      "tradeExit": 12950,
+      "euExit": 14200,
+      "platforms": [
+        "Exchange & Mart"
+      ],
+      "flags": [],
+      "notes": "+18 Ford Focus 1.5 ECOBLUE TITANIUM 5DR LHD FULL HISTORY+58000 MILES+LHD \u00a310,995 or Finance ",
+      "url": "https://www.exchangeandmart.co.uk/ad/33608876",
+      "phone": ""
+    },
+    {
+      "id": "97bc8ad447a2",
+      "fingerprint": "URL-97BC8AD447A2",
+      "vrm": "LHD-UK",
+      "title": "+20 Skoda Octavia 1.6 TDi SE TECHNOLOGY 5DR ESTATE LHD SPANISH REG LEFT HAND DRIVE \u00a37,995 or",
+      "meta": "2016 \u00b7 Exchange & Mart",
+      "town": "UK Nationwide",
+      "askPrice": 7995,
+      "tradeExit": 9450,
+      "euExit": 10300,
+      "platforms": [
+        "Exchange & Mart"
+      ],
+      "flags": [],
+      "notes": "+20 Skoda Octavia 1.6 TDi SE TECHNOLOGY 5DR ESTATE LHD SPANISH REG LEFT HAND DRIVE \u00a37,995 or",
+      "url": "https://www.exchangeandmart.co.uk/ad/33626267",
+      "phone": ""
+    },
+    {
+      "id": "ef320c65aa24",
+      "fingerprint": "URL-EF320C65AA24",
+      "vrm": "LHD-UK",
+      "title": "+19 Peugeot 3008 1.2 PURE TECH GT LINE EURO 6 (s/s) LHD 18000 MILES+PETROL+GT LINE+LHD \u00a316,9",
+      "meta": "2016 \u00b7 Exchange & Mart",
+      "town": "UK Nationwide",
+      "askPrice": 16995,
+      "tradeExit": 20050,
+      "euExit": 21900,
+      "platforms": [
+        "Exchange & Mart"
+      ],
+      "flags": [],
+      "notes": "+19 Peugeot 3008 1.2 PURE TECH GT LINE EURO 6 (s/s) LHD 18000 MILES+PETROL+GT LINE+LHD \u00a316,9",
+      "url": "https://www.exchangeandmart.co.uk/ad/32728188",
+      "phone": ""
+    },
+    {
+      "id": "0f06fe9fff34",
+      "fingerprint": "URL-0F06FE9FFF34",
+      "vrm": "LHD-UK",
+      "title": "+15 Peugeot 3008 2.0 BLUE HDi EURO6 5DR 6SPEED MANUAL LHD SAT-NAV + APP CONNECTION + LHD \u00a312",
+      "meta": "2016 \u00b7 Exchange & Mart",
+      "town": "UK Nationwide",
+      "askPrice": 12995,
+      "tradeExit": 15350,
+      "euExit": 16750,
+      "platforms": [
+        "Exchange & Mart"
+      ],
+      "flags": [],
+      "notes": "+15 Peugeot 3008 2.0 BLUE HDi EURO6 5DR 6SPEED MANUAL LHD SAT-NAV + APP CONNECTION + LHD \u00a312",
+      "url": "https://www.exchangeandmart.co.uk/ad/30668047",
+      "phone": ""
+    },
+    {
+      "id": "64b450cb8ccf",
+      "fingerprint": "URL-64B450CB8CCF",
+      "vrm": "LHD-UK",
+      "title": "+18 BMW 3 Series 330d LUXURY X-DRIVE TOURER AUTO 5DR LHD AUTO+4WD+LEFT AHND DRIVE \u00a38,995 or ",
+      "meta": "2016 \u00b7 Exchange & Mart",
+      "town": "UK Nationwide",
+      "askPrice": 8995,
+      "tradeExit": 10600,
+      "euExit": 11600,
+      "platforms": [
+        "Exchange & Mart"
+      ],
+      "flags": [],
+      "notes": "+18 BMW 3 Series 330d LUXURY X-DRIVE TOURER AUTO 5DR LHD AUTO+4WD+LEFT AHND DRIVE \u00a38,995 or ",
+      "url": "https://www.exchangeandmart.co.uk/ad/33578588",
       "phone": ""
     }
   ]
