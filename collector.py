@@ -15,23 +15,38 @@ VRM = re.compile(r"\b([A-Z]{2}[0-9]{2}\s?[A-Z]{3})\b")
 YEAR_RE = re.compile(r"\b(19[5-9]\d|20[0-2]\d)\b")
 PRE_2005_PLATE = re.compile(r"\b[A-Z]{2}(?:51|02|52|03|53|04|54)\s?[A-Z]{3}\b|\b[A-HJ-NP-TV-Y]\d{1,3}\s?[A-Z]{3}\b")
 
-TRADE_RE = re.compile(
-    r"\b(trade\s+seller|dealer|dealership|motor\s+group|motors|car\s+sales|autosales|auto\s+centre|showroom|"
-    r"vat\s+inc|plus\s+vat|\+\s*vat|finance\s+available|low\s+rate\s+finance|part\s+exchange|px\s+welcome|"
-    r"warranty\s+included|months\s+warranty|delivery\s+available|nationwide\s+delivery|card\s+payments)\b",
+# Known UK LHD dealers + commercial trade signals
+DEALER_BLOCK_RE = re.compile(
+    r"(chesham\s+left\s+hand|chesham\s+lhd|prestige[\s.]*lhd|euro\s*uk|lhd\s*place|world\s+of\s+lhd|"
+    r"trans\s*european|left\s*hand\s*drive\s*centre|left\s*hand\s*drive\s*specialist|lhd\s*specialist|"
+    r"lhd\s*centre|continental\s*cars|european\s*car\s*centre|uk\s*lhd|"
+    r"\b(?:ltd|limited|llp|plc)\b|(?:www\.|https?://|\.co\.uk|\.com|\.london\b)|"
+    r"\b(?:trade\s+seller|dealer|dealership|motor\s+group|motors|car\s+sales|autosales|auto\s+centre|"
+    r"showroom|forecourt|in\s+stock|our\s+stock|visit\s+us|open\s+7\s+days|opening\s+hours|"
+    r"viewings?\s+by\s+appointment|appointment\s+only|vat\s+inc|plus\s+vat|\+\s*vat|vat\s+qualifying|"
+    r"finance\s+available|low\s+rate\s+finance|hp\s+and\s+pcp|part\s+exchange|px\s+welcome|"
+    r"warranty\s+included|months\s+warranty|extendable\s+warranty|delivery\s+available|"
+    r"nationwide\s+delivery|card\s+payments|all\s+major\s+cards|admin\s+fee)\b)",
     re.I,
 )
+
 PRIVATE_RE = re.compile(
     r"\b(private\s+seller|private\s+sale|private\s+owner|my\s+car|owned\s+by\s+me|reluctant\s+sale|genuine\s+reason\s+for\s+sale)\b",
     re.I,
 )
 
-def is_private_seller(txt, site, url_private=False):
+def is_private_seller(txt, site):
+    # 1. Hard reject any known LHD dealer or commercial/trade signal regardless of site
+    if DEALER_BLOCK_RE.search(txt):
+        return False
+    # 2. Autotrader search snippets explicitly print "Private seller" on genuine private ads
+    if site == "Autotrader":
+        return bool(re.search(r"\bprivate\s+seller\b", txt, re.I))
+    # 3. Explicit private phrasing passes
     if PRIVATE_RE.search(txt):
         return True
-    if TRADE_RE.search(txt):
-        return False
-    if url_private or site in ("Gumtree", "eBay Motors"):
+    # 4. eBay Motors (with LH_Private=1) and Gumtree default to private once dealer check passes
+    if site in ("Gumtree", "eBay Motors"):
         return True
     return False
 
@@ -76,13 +91,13 @@ def is_2005_plus(txt):
     years = [int(y) for y in YEAR_RE.findall(txt)]
     return not (years and max(years) < MIN_YEAR)
 
-def valid(txt, ask, site, trusted=False, url_private=False):
+def valid(txt, ask, site, trusted=False):
     return (
         (1200 <= ask <= 350000)
         and not NEG.search(txt)
         and is_2005_plus(txt)
         and (trusted or bool(POS.search(txt)))
-        and is_private_seller(txt, site, url_private=url_private)
+        and is_private_seller(txt, site)
     )
 
 def price(txt):
@@ -126,7 +141,7 @@ def make_item(site, title, full_txt, ask, url, now_iso, image=""):
         "firstSeen": now_iso, "lastSeen": now_iso
     }
 
-def parse_ld(soup, site, base, trusted, url_private, now_iso):
+def parse_ld(soup, site, base, trusted, now_iso):
     out = []
     for s in soup.select('script[type="application/ld+json"]'):
         try:
@@ -136,6 +151,7 @@ def parse_ld(soup, site, base, trusted, url_private, now_iso):
                     it = e.get("item", e) if isinstance(e, dict) else {}
                     name = str(it.get("name", "")).strip()
                     desc = str(it.get("description", "")).strip()
+                    seller_name = str((it.get("seller") or {}).get("name", "")).strip() if isinstance(it.get("seller"), dict) else ""
                     href = str(it.get("url", "")).strip()
                     img = it.get("image", "")
                     if isinstance(img, list):
@@ -147,14 +163,15 @@ def parse_ld(soup, site, base, trusted, url_private, now_iso):
                     if img_str.startswith("//"): img_str = "https:" + img_str
                     elif img_str.startswith("/"): img_str = base + img_str
                     ask = int(float(str((it.get("offers") or {}).get("price", 0)).replace(",", "") or 0))
-                    if name and href and valid(f"{name} {desc}", ask, site, trusted, url_private):
-                        out.append(make_item(site, name, f"{name} {desc}", ask, href, now_iso, img_str))
+                    blob = f"{name} {desc} {seller_name}"
+                    if name and href and valid(blob, ask, site, trusted):
+                        out.append(make_item(site, name, blob, ask, href, now_iso, img_str))
         except Exception:
             pass
     return out
 
 def sweep_source(cfg, now_iso):
-    site, url_fn, base, selector, trusted, url_private, js, proxy, wait, gb, max_len, max_pages = cfg
+    site, url_fn, base, selector, trusted, js, proxy, wait, gb, max_len, max_pages = cfg
     limit = max_pages if DEEP_MODE else 1
     site_items, seen_urls = [], set()
     stopped_pg = 1
@@ -164,7 +181,7 @@ def sweep_source(cfg, now_iso):
         before = len(seen_urls)
         try:
             soup = BeautifulSoup(get_html(url, js=js, proxy=proxy, wait=wait, gb=gb), "lxml")
-            for item in parse_ld(soup, site, base, trusted, url_private, now_iso):
+            for item in parse_ld(soup, site, base, trusted, now_iso):
                 if item["url"] not in seen_urls:
                     seen_urls.add(item["url"])
                     site_items.append(item)
@@ -176,7 +193,7 @@ def sweep_source(cfg, now_iso):
                 box = a.find_parent(["li", "article", "section"]) or a.find_parent("div")
                 txt = box.get_text(" ", strip=True) if box else a.get_text(" ", strip=True)
                 ask = price(txt)
-                if 18 <= len(txt) <= max_len and valid(txt, ask, site, trusted, url_private):
+                if 18 <= len(txt) <= max_len and valid(txt, ask, site, trusted):
                     seen_urls.add(href)
                     head = box.select_one("h2, h3, .s-item__title, .s-card__title") if box else None
                     raw_title = head.get_text(" ", strip=True) if head else txt
@@ -191,7 +208,7 @@ def sweep_source(cfg, now_iso):
     return site_items
 
 def main():
-    print("ZenRows active:", bool(KEY), "| Mode:", "DEEP" if DEEP_MODE else "FAST", "| Filter: PRIVATE ONLY | Min year:", MIN_YEAR)
+    print("ZenRows active:", bool(KEY), "| Mode:", "DEEP" if DEEP_MODE else "FAST", "| Filter: STRICT PRIVATE ONLY | Min year:", MIN_YEAR)
     now = datetime.now(timezone.utc)
     now_iso = now.isoformat()
     cutoff = now - timedelta(days=14)
@@ -206,22 +223,21 @@ def main():
                     item.get("fingerprint")
                     and item.get("sellerType") == "private"
                     and is_2005_plus(combo)
-                    and not TRADE_RE.search(combo)
-                    and is_private_seller(combo, site, url_private=(site in ("Autotrader", "eBay Motors", "Gumtree")))
+                    and is_private_seller(combo, site)
                 ):
                     prev_map[item["fingerprint"]] = item
     except Exception:
         pass
 
     sources = [
-        ("Autotrader", lambda pg: f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords=left%20hand%20drive&page={pg}&postcode=UB9%205AA&seller-type=private&sort=most-recent&year-from={MIN_YEAR}", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, True, 1800, True, 1800, 8),
-        ("Autotrader", lambda pg: f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords=lhd&page={pg}&postcode=UB9%205AA&seller-type=private&sort=most-recent&year-from={MIN_YEAR}", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, True, 1800, True, 1800, 8),
-        ("eBay Motors", lambda pg: f"https://www.ebay.co.uk/sch/9801/i.html?_nkw=left+hand+drive&LH_Private=1&_sop=10&_ipg=120&_pgn={pg}", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, True, 0, False, 1800, 4),
-        ("eBay Motors", lambda pg: f"https://www.ebay.co.uk/sch/9801/i.html?_nkw=lhd&LH_Private=1&_sop=10&_ipg=120&_pgn={pg}", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, True, 0, False, 1800, 3),
-        ("Gumtree", lambda pg: "https://www.gumtree.com/cars-vans-motorbikes/cars/uk/srpsearch+left+hand+drive" if pg == 1 else f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/page{pg}/srpsearch+left+hand+drive", "https://www.gumtree.com", "a[href*='/p/']", True, True, True, True, 1000, True, 1800, 6),
-        ("PistonHeads", lambda pg: f"https://www.pistonheads.com/buy/search?lhd=true&page={pg}&year-from={MIN_YEAR}", "https://www.pistonheads.com", "a[href*='/buy/listing/']", True, False, True, True, 1000, True, 1800, 5),
-        ("Car & Classic", lambda pg: f"https://www.carandclassic.com/list/0/lhd/?page={pg}", "https://www.carandclassic.com", "a[href*='/l/'], a[href*='/car/']", False, False, True, True, 1000, True, 1800, 5),
-        ("Exchange & Mart", lambda pg: f"https://www.exchangeandmart.co.uk/used-cars-for-sale?keyword=left+hand+drive&page={pg}", "https://www.exchangeandmart.co.uk", "a[href*='/used-cars-for-sale/']", True, False, True, True, 1000, True, 1400, 3),
+        ("Autotrader", lambda pg: f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords=left%20hand%20drive&page={pg}&postcode=UB9%205AA&seller-type=private&sort=most-recent&year-from={MIN_YEAR}", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, 1800, True, 1800, 8),
+        ("Autotrader", lambda pg: f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords=lhd&page={pg}&postcode=UB9%205AA&seller-type=private&sort=most-recent&year-from={MIN_YEAR}", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, 1800, True, 1800, 8),
+        ("eBay Motors", lambda pg: f"https://www.ebay.co.uk/sch/9801/i.html?_nkw=left+hand+drive&LH_Private=1&_sop=10&_ipg=120&_pgn={pg}", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, 0, False, 1800, 4),
+        ("eBay Motors", lambda pg: f"https://www.ebay.co.uk/sch/9801/i.html?_nkw=lhd&LH_Private=1&_sop=10&_ipg=120&_pgn={pg}", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, 0, False, 1800, 3),
+        ("Gumtree", lambda pg: "https://www.gumtree.com/cars-vans-motorbikes/cars/uk/srpsearch+left+hand+drive" if pg == 1 else f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/page{pg}/srpsearch+left+hand+drive", "https://www.gumtree.com", "a[href*='/p/']", True, True, True, 1000, True, 1800, 6),
+        ("PistonHeads", lambda pg: f"https://www.pistonheads.com/buy/search?lhd=true&page={pg}&year-from={MIN_YEAR}", "https://www.pistonheads.com", "a[href*='/buy/listing/']", True, True, True, 1000, True, 1800, 5),
+        ("Car & Classic", lambda pg: f"https://www.carandclassic.com/list/0/lhd/?page={pg}", "https://www.carandclassic.com", "a[href*='/l/'], a[href*='/car/']", False, True, True, 1000, True, 1800, 5),
+        ("Exchange & Mart", lambda pg: f"https://www.exchangeandmart.co.uk/used-cars-for-sale?keyword=left+hand+drive&page={pg}", "https://www.exchangeandmart.co.uk", "a[href*='/used-cars-for-sale/']", True, True, True, 1000, True, 1400, 3),
     ]
 
     raw = []
@@ -264,12 +280,12 @@ def main():
 
     final.sort(key=lambda x: x.get("firstSeen", ""), reverse=True)
 
-    if len(final) < 5:
+    if len(final) < 3:
         raise SystemExit(f"Aborting overwrite: suspiciously low private count ({len(final)})")
 
     with open("listings.json", "w", encoding="utf-8") as f:
         json.dump({"generatedAt": now_iso, "totalUnique": len(final), "listings": final}, f, indent=2)
-    print(f"Total active 2005+ private written: {len(final)} | Brand new arrivals: {new_count}")
+    print(f"Total active 2005+ strict private written: {len(final)} | Brand new arrivals: {new_count}")
 
 if __name__ == "__main__":
     main()
