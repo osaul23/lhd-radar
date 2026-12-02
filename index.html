@@ -181,7 +181,7 @@
   </nav>
 
   <script>
-    const KEY = "lhd_radar_v8";
+    const KEY = "lhd_radar_v9";
     const sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
     let st = { listings: [], shortlist: [], passed: [], tier: "all", tab: "radar", sort: "latest", theme: sysDark ? "dark" : "light", status: "Ready" };
     try { const saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved) st = { ...st, ...saved }; } catch (e) {}
@@ -197,6 +197,7 @@
 
     function cleanTitle(raw, site) {
       let t = String(raw || "")
+        .replace(/^(?:ad\s+)?advert\s+Toggle pictures left\s+Toggle pictures right\s+\d+\/\d+\s*/i, "")
         .replace(/(Image not available|Loading\.+|Private seller|Trade seller|Save|Compare|New listing)/gi, " ")
         .replace(/\s+/g, " ")
         .trim();
