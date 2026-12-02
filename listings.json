@@ -1,5 +1,690 @@
 {
-  "generatedAt": "2026-12-02T15:11:35.080223+00:00",
-  "totalUnique": 0,
-  "listings": []
+  "generatedAt": "2026-12-02T15:16:46.595977+00:00",
+  "totalUnique": 38,
+  "listings": [
+    {
+      "id": "e21647d1e56d",
+      "fingerprint": "URL-E21647D1E56D",
+      "vrm": "LHD-UK",
+      "title": "Vauxhall Frontera Electric 44kWh GS Auto 5dr,",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 24270,
+      "tradeExit": 28650,
+      "euExit": 31300,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "Vauxhall Frontera Electric 44kWh GS Auto 5dr,",
+      "url": "https://www.autotrader.co.uk/car-details/202504010813459",
+      "phone": ""
+    },
+    {
+      "id": "e18a21a64478",
+      "fingerprint": "URL-E18A21A64478",
+      "vrm": "LHD-UK",
+      "title": "MINI Cooper 1.6,",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 7995,
+      "tradeExit": 9450,
+      "euExit": 10300,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "MINI Cooper 1.6,",
+      "url": "https://www.autotrader.co.uk/car-details/202612028411485",
+      "phone": ""
+    },
+    {
+      "id": "a14015f62322",
+      "fingerprint": "URL-A14015F62322",
+      "vrm": "LHD-UK",
+      "title": "Aston Martin DB7 Left drive 3.2 Volante 2dr,",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 30000,
+      "tradeExit": 35400,
+      "euExit": 38700,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "Aston Martin DB7 Left drive 3.2 Volante 2dr,",
+      "url": "https://www.autotrader.co.uk/car-details/202612018390816",
+      "phone": ""
+    },
+    {
+      "id": "68e8215dfc93",
+      "fingerprint": "URL-68E8215DFC93",
+      "vrm": "LHD-UK",
+      "title": "Jeep Wrangler 3.6 V6 JK Edition Auto 4WD Euro 6 4dr,",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 22950,
+      "tradeExit": 27100,
+      "euExit": 29600,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "Jeep Wrangler 3.6 V6 JK Edition Auto 4WD Euro 6 4dr,",
+      "url": "https://www.autotrader.co.uk/car-details/202612018385406",
+      "phone": ""
+    },
+    {
+      "id": "65708857a15f",
+      "fingerprint": "URL-65708857A15F",
+      "vrm": "LHD-UK",
+      "title": "Lotus Emira 3.5 V6 SE *Left Hand Drive* NEW UNREGISTERED VAT QUALIFYING, CHOICE OF 2!! 2dr,",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 69985,
+      "tradeExit": 82600,
+      "euExit": 90300,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "Lotus Emira 3.5 V6 SE *Left Hand Drive* NEW UNREGISTERED VAT QUALIFYING, CHOICE OF 2!! 2dr,",
+      "url": "https://www.autotrader.co.uk/car-details/202612018374489",
+      "phone": ""
+    },
+    {
+      "id": "1028421e0753",
+      "fingerprint": "URL-1028421E0753",
+      "vrm": "LHD-UK",
+      "title": "Mercedes-Benz G Class W460 GD290 GD 3dr Diesel Manual (88 bhp) 3.0,",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 19500,
+      "tradeExit": 23000,
+      "euExit": 25150,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "Mercedes-Benz G Class W460 GD290 GD 3dr Diesel Manual (88 bhp) 3.0,",
+      "url": "https://www.autotrader.co.uk/car-details/202611308359363",
+      "phone": ""
+    },
+    {
+      "id": "d5c168187ad2",
+      "fingerprint": "URL-D5C168187AD2",
+      "vrm": "LHD-UK",
+      "title": "Citroen Ami 5.5kWh Auto 2dr (LHD),",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 5989,
+      "tradeExit": 7050,
+      "euExit": 7750,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "Citroen Ami 5.5kWh Auto 2dr (LHD),",
+      "url": "https://www.autotrader.co.uk/car-details/202611308355714",
+      "phone": ""
+    },
+    {
+      "id": "8365173de08a",
+      "fingerprint": "URL-8365173DE08A",
+      "vrm": "LHD-UK",
+      "title": "Porsche 911 3.0T 992 Carrera S PDK Euro 6 (s/s) 2dr,",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 109990,
+      "tradeExit": 129800,
+      "euExit": 141900,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "Porsche 911 3.0T 992 Carrera S PDK Euro 6 (s/s) 2dr,",
+      "url": "https://www.autotrader.co.uk/car-details/202611308354247",
+      "phone": ""
+    },
+    {
+      "id": "9c75ce2e9173",
+      "fingerprint": "URL-9C75CE2E9173",
+      "vrm": "LHD-UK",
+      "title": "Mercedes-Benz V Class 2.0 V220d Sport Marco Polo Camper 4dr Diesel G-Tronic+ Euro 6 (s/s) (163 ",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 49950,
+      "tradeExit": 58950,
+      "euExit": 64450,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "Mercedes-Benz V Class 2.0 V220d Sport Marco Polo Camper 4dr Diesel G-Tronic+ Euro 6 (s/s) (163 ps),",
+      "url": "https://www.autotrader.co.uk/car-details/202611308343982",
+      "phone": ""
+    },
+    {
+      "id": "4b31697e2ada",
+      "fingerprint": "URL-4B31697E2ADA",
+      "vrm": "LHD-UK",
+      "title": "Land Rover Range Rover 4.2 Vogue LSE Station Wagon 4X4 5dr,",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 9950,
+      "tradeExit": 11750,
+      "euExit": 12850,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "Land Rover Range Rover 4.2 Vogue LSE Station Wagon 4X4 5dr,",
+      "url": "https://www.autotrader.co.uk/car-details/202611308340347",
+      "phone": ""
+    },
+    {
+      "id": "4494a65c852e",
+      "fingerprint": "URL-4494A65C852E",
+      "vrm": "LHD-UK",
+      "title": "Porsche 911 3.3 2dr,",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 99995,
+      "tradeExit": 118000,
+      "euExit": 129000,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "Porsche 911 3.3 2dr,",
+      "url": "https://www.autotrader.co.uk/car-details/202402016133603",
+      "phone": ""
+    },
+    {
+      "id": "827143f684bc",
+      "fingerprint": "URL-827143F684BC",
+      "vrm": "LHD-UK",
+      "title": "Jaguar E-Type 5.3,",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 38500,
+      "tradeExit": 45450,
+      "euExit": 49650,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "Jaguar E-Type 5.3,",
+      "url": "https://www.autotrader.co.uk/car-details/202611298323263",
+      "phone": ""
+    },
+    {
+      "id": "9888b2a23b8a",
+      "fingerprint": "URL-9888B2A23B8A",
+      "vrm": "LHD-UK",
+      "title": "BMW 3 Series 1.8 318i Touring 5dr Petrol Manual (195 g/km, 115 bhp),",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 2500,
+      "tradeExit": 2950,
+      "euExit": 3200,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "BMW 3 Series 1.8 318i Touring 5dr Petrol Manual (195 g/km, 115 bhp),",
+      "url": "https://www.autotrader.co.uk/car-details/202611288307066",
+      "phone": ""
+    },
+    {
+      "id": "c143e9442797",
+      "fingerprint": "URL-C143E9442797",
+      "vrm": "LHD-UK",
+      "title": "Jeep Wrangler 4.0 Sport TR2 Soft top 3dr Petrol Manual 4x4 (315 g/km, 174 bhp),",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 8000,
+      "tradeExit": 9450,
+      "euExit": 10300,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "Jeep Wrangler 4.0 Sport TR2 Soft top 3dr Petrol Manual 4x4 (315 g/km, 174 bhp),",
+      "url": "https://www.autotrader.co.uk/car-details/202611288300443",
+      "phone": ""
+    },
+    {
+      "id": "1a295bdb7678",
+      "fingerprint": "URL-1A295BDB7678",
+      "vrm": "LHD-UK",
+      "title": "Citroen Ami 5.4kWh Auto 2dr (LHD),",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 6250,
+      "tradeExit": 7400,
+      "euExit": 8050,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "Citroen Ami 5.4kWh Auto 2dr (LHD),",
+      "url": "https://www.autotrader.co.uk/car-details/202611278295699",
+      "phone": ""
+    },
+    {
+      "id": "3268d80b7334",
+      "fingerprint": "URL-3268D80B7334",
+      "vrm": "LHD-UK",
+      "title": "Jeep Gladiator Gladiator 3.6 V6 Full Custom Trimmed Interior 4dr,",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 62950,
+      "tradeExit": 74300,
+      "euExit": 81200,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "Jeep Gladiator Gladiator 3.6 V6 Full Custom Trimmed Interior 4dr,",
+      "url": "https://www.autotrader.co.uk/car-details/202611278283441",
+      "phone": ""
+    },
+    {
+      "id": "3a473346991d",
+      "fingerprint": "URL-3A473346991D",
+      "vrm": "LHD-UK",
+      "title": "Rolls-Royce Corniche 6.8 2dr,",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 60000,
+      "tradeExit": 70800,
+      "euExit": 77400,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "Rolls-Royce Corniche 6.8 2dr,",
+      "url": "https://www.autotrader.co.uk/car-details/202611278270103",
+      "phone": ""
+    },
+    {
+      "id": "559aa66fca29",
+      "fingerprint": "URL-559AA66FCA29",
+      "vrm": "LHD-UK",
+      "title": "Audi e-tron 50 Technik Auto quattro 5dr 71.2kWh,",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 12733,
+      "tradeExit": 15000,
+      "euExit": 16450,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "Audi e-tron 50 Technik Auto quattro 5dr 71.2kWh,",
+      "url": "https://www.autotrader.co.uk/car-details/202611268257331",
+      "phone": ""
+    },
+    {
+      "id": "2adb17e2c59f",
+      "fingerprint": "URL-2ADB17E2C59F",
+      "vrm": "LHD-UK",
+      "title": "Land Rover Range Rover Evoque 1.5 P270e 12.17kWh Dynamic SE Auto 4WD Euro 6 (s/s) 5dr,",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 35990,
+      "tradeExit": 42450,
+      "euExit": 46450,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "Land Rover Range Rover Evoque 1.5 P270e 12.17kWh Dynamic SE Auto 4WD Euro 6 (s/s) 5dr,",
+      "url": "https://www.autotrader.co.uk/car-details/202611268254168",
+      "phone": ""
+    },
+    {
+      "id": "75b080f2150e",
+      "fingerprint": "URL-75B080F2150E",
+      "vrm": "LHD-UK",
+      "title": "Mercedes-Benz C Class 2.1 C220 CDI Elegance 5dr,",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 14995,
+      "tradeExit": 17700,
+      "euExit": 19350,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "Mercedes-Benz C Class 2.1 C220 CDI Elegance 5dr,",
+      "url": "https://www.autotrader.co.uk/car-details/202611268253859",
+      "phone": ""
+    },
+    {
+      "id": "7688e0524069",
+      "fingerprint": "URL-7688E0524069",
+      "vrm": "LHD-UK",
+      "title": "Skoda Enyaq iV 82kWh 80 Auto 5dr (DC135kW),",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 16290,
+      "tradeExit": 19200,
+      "euExit": 21000,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "Skoda Enyaq iV 82kWh 80 Auto 5dr (DC135kW),",
+      "url": "https://www.autotrader.co.uk/car-details/202611258222665",
+      "phone": ""
+    },
+    {
+      "id": "5ecd0ec010d3",
+      "fingerprint": "URL-5ECD0EC010D3",
+      "vrm": "LHD-UK",
+      "title": "Mazda Mazda5 Mazda 5 2.0 Skyactiv Luxury MPV Auto 5dr,",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 6995,
+      "tradeExit": 8250,
+      "euExit": 9000,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "Mazda Mazda5 Mazda 5 2.0 Skyactiv Luxury MPV Auto 5dr,",
+      "url": "https://www.autotrader.co.uk/car-details/202611258216618",
+      "phone": ""
+    },
+    {
+      "id": "29abcb4806ef",
+      "fingerprint": "URL-29ABCB4806EF",
+      "vrm": "LHD-UK",
+      "title": "Mercedes-Benz GL Class 5.5 GL63 V8 BiTurbo AMG SpdS+7GT 4WD Euro 6 (s/s) 5dr,",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 19900,
+      "tradeExit": 23500,
+      "euExit": 25650,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "Mercedes-Benz GL Class 5.5 GL63 V8 BiTurbo AMG SpdS+7GT 4WD Euro 6 (s/s) 5dr,",
+      "url": "https://www.autotrader.co.uk/car-details/202611258204100",
+      "phone": ""
+    },
+    {
+      "id": "65e7c5ffb57b",
+      "fingerprint": "URL-65E7C5FFB57B",
+      "vrm": "LHD-UK",
+      "title": "Audi A4 2.0 TFSI 45 S line Saloon 4dr Petrol S Tronic quattro Euro 6 (s/s) (245 ps),",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 13900,
+      "tradeExit": 16400,
+      "euExit": 17950,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "Audi A4 2.0 TFSI 45 S line Saloon 4dr Petrol S Tronic quattro Euro 6 (s/s) (245 ps),",
+      "url": "https://www.autotrader.co.uk/car-details/202611248195895",
+      "phone": ""
+    },
+    {
+      "id": "cc82099f64f8",
+      "fingerprint": "URL-CC82099F64F8",
+      "vrm": "LHD-UK",
+      "title": "Hyundai IONIQ 5 73kWh Premium Auto 5dr,",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 16150,
+      "tradeExit": 19050,
+      "euExit": 20850,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "Hyundai IONIQ 5 73kWh Premium Auto 5dr,",
+      "url": "https://www.autotrader.co.uk/car-details/202611248189565",
+      "phone": ""
+    },
+    {
+      "id": "c21847baca3f",
+      "fingerprint": "URL-C21847BACA3F",
+      "vrm": "LHD-UK",
+      "title": "BMW 6 Series Gran Coupe 4.4 650i V8 M Sport Auto Euro 6 (s/s) 4dr,",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 14995,
+      "tradeExit": 17700,
+      "euExit": 19350,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "BMW 6 Series Gran Coupe 4.4 650i V8 M Sport Auto Euro 6 (s/s) 4dr,",
+      "url": "https://www.autotrader.co.uk/car-details/202611248187001",
+      "phone": ""
+    },
+    {
+      "id": "ccf226a11e2d",
+      "fingerprint": "URL-CCF226A11E2D",
+      "vrm": "LHD-UK",
+      "title": "Porsche Macan 3.0 TD V6 S SUV 5dr Petrol PDK 4WD Euro 6 (s/s) REAR CAM, 20 INCH ALLOYS,",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 24995,
+      "tradeExit": 29500,
+      "euExit": 32250,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "Porsche Macan 3.0 TD V6 S SUV 5dr Petrol PDK 4WD Euro 6 (s/s) REAR CAM, 20 INCH ALLOYS,",
+      "url": "https://www.autotrader.co.uk/car-details/202611248180790",
+      "phone": ""
+    },
+    {
+      "id": "65d3aca5dbb8",
+      "fingerprint": "URL-65D3ACA5DBB8",
+      "vrm": "LHD-UK",
+      "title": "Citroen Ami 5.4kWh Auto 2dr (LHD),",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 6490,
+      "tradeExit": 7650,
+      "euExit": 8350,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "Citroen Ami 5.4kWh Auto 2dr (LHD),",
+      "url": "https://www.autotrader.co.uk/car-details/202609045717955",
+      "phone": ""
+    },
+    {
+      "id": "d9397a338844",
+      "fingerprint": "URL-D9397A338844",
+      "vrm": "LHD-UK",
+      "title": "Ferrari California 3.8 V8 T Convertible 2dr Petrol F1 DCT Euro 6 (560 ps),",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 69990,
+      "tradeExit": 82600,
+      "euExit": 90300,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "Ferrari California 3.8 V8 T Convertible 2dr Petrol F1 DCT Euro 6 (560 ps),",
+      "url": "https://www.autotrader.co.uk/car-details/202611248173372",
+      "phone": ""
+    },
+    {
+      "id": "3f9a984d27fa",
+      "fingerprint": "URL-3F9A984D27FA",
+      "vrm": "LHD-UK",
+      "title": "Renault Megane SCENIC 1.5 dCI DYNAMIC TOM TOM EDC EURO 5 5dr,",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 5695,
+      "tradeExit": 6700,
+      "euExit": 7350,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "Renault Megane SCENIC 1.5 dCI DYNAMIC TOM TOM EDC EURO 5 5dr,",
+      "url": "https://www.autotrader.co.uk/car-details/202611238156009",
+      "phone": ""
+    },
+    {
+      "id": "d053a151b046",
+      "fingerprint": "URL-D053A151B046",
+      "vrm": "LHD-UK",
+      "title": "Toyota AYGO X 1.0 VVT-i EXCLUSIVE X-SHIFT EURO6 LHD 5dr,",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 16995,
+      "tradeExit": 20050,
+      "euExit": 21900,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "Toyota AYGO X 1.0 VVT-i EXCLUSIVE X-SHIFT EURO6 LHD 5dr,",
+      "url": "https://www.autotrader.co.uk/car-details/202611238155284",
+      "phone": ""
+    },
+    {
+      "id": "ee731b2f8db7",
+      "fingerprint": "URL-EE731B2F8DB7",
+      "vrm": "LHD-UK",
+      "title": "Land Rover Range Rover Evoque 2.2 TD4 HSE DYNAMIC 4WD 6 SPEED MANUAL,",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 11995,
+      "tradeExit": 14150,
+      "euExit": 15450,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "Land Rover Range Rover Evoque 2.2 TD4 HSE DYNAMIC 4WD 6 SPEED MANUAL,",
+      "url": "https://www.autotrader.co.uk/car-details/202611238150003",
+      "phone": ""
+    },
+    {
+      "id": "ce73ac85ee8b",
+      "fingerprint": "URL-CE73AC85EE8B",
+      "vrm": "LHD-UK",
+      "title": "CUPRA Leon 1.5 eTSI EVO V1 DSG Euro 6 (s/s) 5dr,",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 17755,
+      "tradeExit": 20950,
+      "euExit": 22900,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "CUPRA Leon 1.5 eTSI EVO V1 DSG Euro 6 (s/s) 5dr,",
+      "url": "https://www.autotrader.co.uk/car-details/202611238147017",
+      "phone": ""
+    },
+    {
+      "id": "f105cde2a303",
+      "fingerprint": "URL-F105CDE2A303",
+      "vrm": "LHD-UK",
+      "title": "Peugeot 106 1.6 GTi 3dr,",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 5989,
+      "tradeExit": 7050,
+      "euExit": 7750,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "Peugeot 106 1.6 GTi 3dr,",
+      "url": "https://www.autotrader.co.uk/car-details/202611238139925",
+      "phone": ""
+    },
+    {
+      "id": "e6b99f1dc48d",
+      "fingerprint": "URL-E6B99F1DC48D",
+      "vrm": "LHD-UK",
+      "title": "Mercedes-Benz 280 SL 2.7,",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 264990,
+      "tradeExit": 312700,
+      "euExit": 341850,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "Mercedes-Benz 280 SL 2.7,",
+      "url": "https://www.autotrader.co.uk/car-details/202611238138092",
+      "phone": ""
+    },
+    {
+      "id": "bbbb029773b8",
+      "fingerprint": "URL-BBBB029773B8",
+      "vrm": "LHD-UK",
+      "title": "BMW 3 Series 2.0 330e 12kWh M Sport Auto Euro 6 (s/s) 4dr,",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 17312,
+      "tradeExit": 20450,
+      "euExit": 22350,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "BMW 3 Series 2.0 330e 12kWh M Sport Auto Euro 6 (s/s) 4dr,",
+      "url": "https://www.autotrader.co.uk/car-details/202611238136154",
+      "phone": ""
+    },
+    {
+      "id": "ffdc317956ad",
+      "fingerprint": "URL-FFDC317956AD",
+      "vrm": "LHD-UK",
+      "title": "Lancia Fulvia 1.3s,",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 15500,
+      "tradeExit": 18300,
+      "euExit": 20000,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "Lancia Fulvia 1.3s,",
+      "url": "https://www.autotrader.co.uk/car-details/202611228129529",
+      "phone": ""
+    },
+    {
+      "id": "a0db1d0ede7b",
+      "fingerprint": "URL-A0DB1D0EDE7B",
+      "vrm": "LHD-UK",
+      "title": "Jeep Wrangler 2014 10th Anniversary Rubicon 3.6 Litre V6 285BHP Auto 5dr 10TH ANNIV LHD ONLY 1 ",
+      "meta": "2014 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 24995,
+      "tradeExit": 29500,
+      "euExit": 32250,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "Jeep Wrangler 2014 10th Anniversary Rubicon 3.6 Litre V6 285BHP Auto 5dr 10TH ANNIV LHD ONLY 1 IN UK LEATHER,",
+      "url": "https://www.autotrader.co.uk/car-details/202610277354263",
+      "phone": ""
+    }
+  ]
 }
