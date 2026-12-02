@@ -10,7 +10,7 @@ MIN_YEAR = 2005
 POS = re.compile(r"\b(lhd|left[\s-]?hand[\s-]?drive|left[\s-]?hand|continental|french\s+reg|spanish\s+reg|german\s+reg|belgian\s+reg|eu\s+reg|eu\s+spec)\b", re.I)
 NEG = re.compile(r"\b(not\s+lhd|rhd|right[\s-]?hand[\s-]?drive|headlight|headlamp|mirror|wiper|carpet|mat|dash|conversion|breaking)\b", re.I)
 PREFIX = re.compile(r"^(?:ad\s+)?(?:reserve\s+online\s+)?advert\s+Toggle pictures left\s+Toggle pictures right\s+\d+/\d+\s*", re.I)
-NOISE = re.compile(r"(Image not available|Loading\.+|Private seller|Trade seller|Save|Compare|New listing|Opens in a new window or tab|£[\d,]+.*)", re.I)
+NOISE = re.compile(r"(Image not available|Loading\.+|Navigate left|Navigate right|Toggle pictures left|Toggle pictures right|Private seller|Trade seller|Save|Compare|New listing|Opens in a new window or tab|£[\d,]+.*)", re.I)
 VRM = re.compile(r"\b([A-Z]{2}[0-9]{2}\s?[A-Z]{3})\b")
 YEAR_RE = re.compile(r"\b(19[5-9]\d|20[0-2]\d)\b")
 PRE_2005_PLATE = re.compile(r"\b[A-Z]{2}(?:51|02|52|03|53|04|54)\s?[A-Z]{3}\b|\b[A-HJ-NP-TV-Y]\d{1,3}\s?[A-Z]{3}\b")
@@ -149,23 +149,27 @@ def flags_for(txt):
         out.append({"code": "MOT_LOW", "label": "No / Short MOT", "severity": "amber"})
     return out
 
+def clean_title_str(raw, fallback=""):
+    c = re.sub(r"\s+", " ", NOISE.sub(" ", PREFIX.sub("", raw).strip())).strip()
+    if len(c) < 6 and fallback:
+        c = re.sub(r"\s+", " ", NOISE.sub(" ", PREFIX.sub("", fallback).strip())).strip()[:92]
+    return c[:95]
+
 def make_item(site, title, full_txt, ask, url, now_iso, image=""):
     u = url.split("?")[0]
-    clean = re.sub(r"\s+", " ", NOISE.sub(" ", PREFIX.sub("", title).strip())).strip()
-    if len(clean) < 6:
-        clean = re.sub(r"\s+", " ", NOISE.sub(" ", PREFIX.sub("", full_txt).strip())).strip()[:92]
+    clean = clean_title_str(title, full_txt)
     years = [int(y) for y in YEAR_RE.findall(full_txt) if int(y) >= MIN_YEAR]
     vm = VRM.search(full_txt.upper())
     vrm = vm.group(1) if vm else "LHD-UK"
     fp = f"VRM-{vrm.replace(' ', '')}" if vrm != "LHD-UK" else "URL-" + hashlib.md5(u.encode()).hexdigest()[:12].upper()
     return {
         "id": hashlib.md5(u.encode()).hexdigest()[:12], "fingerprint": fp, "vrm": vrm,
-        "title": clean[:95], "meta": f"{years[0] if years else 2016} · {site}",
+        "title": clean, "meta": f"{years[0] if years else 2016} · {site}",
         "town": "UK Nationwide", "askPrice": ask, "platforms": [site],
         "sellerType": "private",
         "sellerVerified": (site == "Autotrader"),
         "image": image,
-        "flags": flags_for(full_txt), "notes": full_txt[:300], "url": u,
+        "flags": flags_for(full_txt), "notes": clean_title_str(full_txt, full_txt)[:300], "url": u,
         "firstSeen": now_iso, "lastSeen": now_iso
     }
 
@@ -198,6 +202,15 @@ def parse_ld(soup, site, base, trusted, now_iso):
             pass
     return out
 
+def pick_heading(box, fallback):
+    if not box:
+        return fallback
+    for h in box.select("h2, h3, .s-item__title, .s-card__title"):
+        cand = clean_title_str(h.get_text(" ", strip=True))
+        if len(cand) >= 6:
+            return cand
+    return fallback
+
 def sweep_source(cfg, now_iso):
     site, url_fn, base, selector, trusted, js, proxy, wait, gb, max_len, max_pages = cfg
     limit = max_pages if DEEP_MODE else 1
@@ -223,8 +236,7 @@ def sweep_source(cfg, now_iso):
                 ask = price(txt)
                 if 18 <= len(txt) <= max_len and valid(txt, ask, site, trusted):
                     seen_urls.add(href)
-                    head = box.select_one("h2, h3, .s-item__title, .s-card__title") if box else None
-                    raw_title = head.get_text(" ", strip=True) if head else txt
+                    raw_title = pick_heading(box, txt)
                     img_url = extract_img(box, base)
                     site_items.append(make_item(site, raw_title, txt, ask, href, now_iso, img_url))
         except Exception as e:
@@ -254,6 +266,7 @@ def main():
                     and is_2005_plus(combo)
                     and is_private_seller(combo, site)
                 ):
+                    item["title"] = clean_title_str(item.get("title", ""), item.get("notes", ""))
                     prev_map[item["fingerprint"]] = item
     except Exception:
         pass
