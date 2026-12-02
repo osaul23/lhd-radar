@@ -1,7 +1,25 @@
 {
-  "generatedAt": "2026-12-02T15:16:46.595977+00:00",
-  "totalUnique": 38,
+  "generatedAt": "2026-12-02T15:24:32.579994+00:00",
+  "totalUnique": 39,
   "listings": [
+    {
+      "id": "4494a65c852e",
+      "fingerprint": "URL-4494A65C852E",
+      "vrm": "LHD-UK",
+      "title": "Porsche 911 3.3 2dr,",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 99995,
+      "tradeExit": 118000,
+      "euExit": 129000,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "Porsche 911 3.3 2dr,",
+      "url": "https://www.autotrader.co.uk/car-details/202402016133603",
+      "phone": ""
+    },
     {
       "id": "e21647d1e56d",
       "fingerprint": "URL-E21647D1E56D",
@@ -183,21 +201,21 @@
       "phone": ""
     },
     {
-      "id": "4494a65c852e",
-      "fingerprint": "URL-4494A65C852E",
+      "id": "b0c61e0127fd",
+      "fingerprint": "URL-B0C61E0127FD",
       "vrm": "LHD-UK",
-      "title": "Porsche 911 3.3 2dr,",
+      "title": "Land Rover Defender 90 2.5 TDi County Station Wagon 3dr,",
       "meta": "2016 \u00b7 Autotrader",
       "town": "UK Nationwide",
-      "askPrice": 99995,
-      "tradeExit": 118000,
-      "euExit": 129000,
+      "askPrice": 33990,
+      "tradeExit": 40100,
+      "euExit": 43850,
       "platforms": [
         "Autotrader"
       ],
       "flags": [],
-      "notes": "Porsche 911 3.3 2dr,",
-      "url": "https://www.autotrader.co.uk/car-details/202402016133603",
+      "notes": "Land Rover Defender 90 2.5 TDi County Station Wagon 3dr,",
+      "url": "https://www.autotrader.co.uk/car-details/202609176143850",
       "phone": ""
     },
     {
@@ -489,21 +507,21 @@
       "phone": ""
     },
     {
-      "id": "65d3aca5dbb8",
-      "fingerprint": "URL-65D3ACA5DBB8",
+      "id": "c63075f0192f",
+      "fingerprint": "URL-C63075F0192F",
       "vrm": "LHD-UK",
-      "title": "Citroen Ami 5.4kWh Auto 2dr (LHD),",
+      "title": "Mercedes-Benz 280 SL Pagoda LHD Manual 2.8,",
       "meta": "2016 \u00b7 Autotrader",
       "town": "UK Nationwide",
-      "askPrice": 6490,
-      "tradeExit": 7650,
-      "euExit": 8350,
+      "askPrice": 109950,
+      "tradeExit": 129750,
+      "euExit": 141850,
       "platforms": [
         "Autotrader"
       ],
       "flags": [],
-      "notes": "Citroen Ami 5.4kWh Auto 2dr (LHD),",
-      "url": "https://www.autotrader.co.uk/car-details/202609045717955",
+      "notes": "Mercedes-Benz 280 SL Pagoda LHD Manual 2.8,",
+      "url": "https://www.autotrader.co.uk/car-details/202611127836825",
       "phone": ""
     },
     {
@@ -669,21 +687,21 @@
       "phone": ""
     },
     {
-      "id": "a0db1d0ede7b",
-      "fingerprint": "URL-A0DB1D0EDE7B",
+      "id": "65d3aca5dbb8",
+      "fingerprint": "URL-65D3ACA5DBB8",
       "vrm": "LHD-UK",
-      "title": "Jeep Wrangler 2014 10th Anniversary Rubicon 3.6 Litre V6 285BHP Auto 5dr 10TH ANNIV LHD ONLY 1 ",
-      "meta": "2014 \u00b7 Autotrader",
+      "title": "Citroen Ami 5.4kWh Auto 2dr (LHD),",
+      "meta": "2016 \u00b7 Autotrader",
       "town": "UK Nationwide",
-      "askPrice": 24995,
-      "tradeExit": 29500,
-      "euExit": 32250,
+      "askPrice": 6490,
+      "tradeExit": 7650,
+      "euExit": 8350,
       "platforms": [
         "Autotrader"
       ],
       "flags": [],
-      "notes": "Jeep Wrangler 2014 10th Anniversary Rubicon 3.6 Litre V6 285BHP Auto 5dr 10TH ANNIV LHD ONLY 1 IN UK LEATHER,",
-      "url": "https://www.autotrader.co.uk/car-details/202610277354263",
+      "notes": "Citroen Ami 5.4kWh Auto 2dr (LHD),",
+      "url": "https://www.autotrader.co.uk/car-details/202609045717955",
       "phone": ""
     }
   ]
