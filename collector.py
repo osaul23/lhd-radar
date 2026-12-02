@@ -4,12 +4,10 @@ from datetime import datetime, timezone, timedelta
 from bs4 import BeautifulSoup
 
 KEY = os.environ.get("ZENROWS_API_KEY", "").strip()
-TG_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
-TG_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 DEEP_MODE = "--deep" in sys.argv
 MIN_YEAR = 2005
 
-POS = re.compile(r"\b(lhd|left[\s-]?hand[\s-]?drive|left[\s-]?hand|continental|french\s+reg|spanish\s+reg|german\s+reg|eu\s+spec)\b", re.I)
+POS = re.compile(r"\b(lhd|left[\s-]?hand[\s-]?drive|left[\s-]?hand|continental|french\s+reg|spanish\s+reg|german\s+reg|belgian\s+reg|eu\s+reg|eu\s+spec)\b", re.I)
 NEG = re.compile(r"\b(not\s+lhd|rhd|right[\s-]?hand[\s-]?drive|headlight|headlamp|mirror|wiper|carpet|mat|dash|conversion|breaking)\b", re.I)
 PREFIX = re.compile(r"^(?:ad\s+)?(?:reserve\s+online\s+)?advert\s+Toggle pictures left\s+Toggle pictures right\s+\d+/\d+\s*", re.I)
 NOISE = re.compile(r"(Image not available|Loading\.+|Private seller|Trade seller|Save|Compare|New listing|Opens in a new window or tab|£[\d,]+.*)", re.I)
@@ -32,8 +30,16 @@ def extract_img(box, base):
     if not box:
         return ""
     for img in box.select("img"):
-        src = (img.get("src") or img.get("data-src") or img.get("data-lazy-src") or "").strip()
-        if not src or src.startswith("data:") or "placeholder" in src.lower() or "blank" in src.lower():
+        src = (
+            img.get("src")
+            or img.get("data-src")
+            or img.get("data-lazy-src")
+            or img.get("data-oi-src")
+            or ""
+        ).strip()
+        if not src and img.get("srcset"):
+            src = img.get("srcset").split(",")[0].strip().split(" ")[0].strip()
+        if not src or src.startswith("data:") or any(bad in src.lower() for bad in ("placeholder", "blank", "spacer", "s_1x2")):
             continue
         if src.startswith("//"):
             src = "https:" + src
@@ -42,35 +48,6 @@ def extract_img(box, base):
         if src.startswith("http"):
             return src
     return ""
-
-def send_tg_private_alert(item):
-    if not TG_TOKEN or not TG_CHAT_ID:
-        return
-    site = item["platforms"][0] if item.get("platforms") else "UK"
-    flags = ", ".join(f["label"] for f in item.get("flags", [])) or "Clean"
-    caption = (
-        f"🆕 PRIVATE LHD: {item['title'][:80]}\n"
-        f"£{item['askPrice']:,} · {site} · {item.get('vrm', 'LHD-UK')}\n"
-        f"Checks: {flags}\n"
-        f"{item['url']}"
-    )
-    try:
-        img_url = item.get("image", "")
-        if img_url:
-            r = requests.post(
-                f"https://api.telegram.org/bot{TG_TOKEN}/sendPhoto",
-                data={"chat_id": TG_CHAT_ID, "photo": img_url, "caption": caption[:1024]},
-                timeout=12
-            )
-            if r.ok:
-                return
-        requests.post(
-            f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage",
-            data={"chat_id": TG_CHAT_ID, "text": caption, "disable_web_page_preview": "false"},
-            timeout=12
-        )
-    except Exception as e:
-        print(f"[tg] {e}")
 
 def get_html(url, js=True, proxy=True, wait=0, gb=False):
     if not KEY:
@@ -99,9 +76,13 @@ def price(txt):
 
 def flags_for(txt):
     t, out = txt.lower(), []
-    if any(k in t for k in ["no v5", "missing v5", "carte grise", "spanish logbook", "spanish reg", "french reg", "german reg", "portuguese reg", "foreign plate", "unregistered"]):
+    if any(k in t for k in [
+        "no v5", "missing v5", "carte grise", "spanish logbook", "spanish reg",
+        "french reg", "german reg", "portuguese reg", "belgian reg", "belgium",
+        "eu reg", "foreign plate", "unregistered"
+    ]):
         out.append({"code": "NO_V5C", "label": "Foreign / No UK V5C", "severity": "amber"})
-    if any(k in t for k in ["no coc", "missing coc", "certificate of conformity"]):
+    if any(k in t for k in ["no coc", "missing coc", "without coc", "certificate of conformity"]):
         out.append({"code": "NO_COC", "label": "Missing COC", "severity": "amber"})
     if "cat n" in t or "category n" in t:
         out.append({"code": "CAT_N", "label": "Cat N Recorded", "severity": "red"})
@@ -148,7 +129,8 @@ def parse_ld(soup, site, base, trusted, now_iso):
                         img = img.get("url", "")
                     img_str = str(img or "").strip()
                     if href.startswith("/"): href = base + href
-                    if img_str.startswith("/"): img_str = base + img_str
+                    if img_str.startswith("//"): img_str = "https:" + img_str
+                    elif img_str.startswith("/"): img_str = base + img_str
                     ask = int(float(str((it.get("offers") or {}).get("price", 0)).replace(",", "") or 0))
                     if name and href and valid(f"{name} {desc}", ask, trusted):
                         out.append(make_item(site, name, f"{name} {desc}", ask, href, now_iso, img_str))
@@ -226,7 +208,7 @@ def main():
             raw.extend(fut.result())
 
     dedup = dict(prev_map) if not DEEP_MODE else {}
-    new_private = []
+    new_private = 0
 
     for x in raw:
         fp = x["fingerprint"]
@@ -236,7 +218,7 @@ def main():
                 x["image"] = prev_map[fp].get("image", "")
         else:
             if x.get("sellerType") == "private":
-                new_private.append(x)
+                new_private += 1
 
         if fp not in dedup:
             dedup[fp] = x
@@ -267,11 +249,7 @@ def main():
 
     with open("listings.json", "w", encoding="utf-8") as f:
         json.dump({"generatedAt": now_iso, "totalUnique": len(final), "listings": final}, f, indent=2)
-    print(f"Total active 2005+ written: {len(final)} | New private alerts: {len(new_private)}")
-
-    if prev_map and new_private:
-        for item in new_private[:8]:
-            send_tg_private_alert(item)
+    print(f"Total active 2005+ written: {len(final)} | New private detected: {new_private}")
 
 if __name__ == "__main__":
     main()
