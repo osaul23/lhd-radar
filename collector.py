@@ -1,5 +1,5 @@
 import os, json, re, hashlib, requests
-from datetime import datetime, timezone
+from datetime import datetime, timezone, timedelta
 from bs4 import BeautifulSoup
 
 KEY = os.environ.get("ZENROWS_API_KEY", "").strip()
@@ -13,14 +13,10 @@ def get_html(url, js=True, proxy=True, wait=0, gb=False):
     if not KEY:
         return requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=25).text
     p = {"url": url, "apikey": KEY}
-    if js:
-        p["js_render"] = "true"
-    if wait:
-        p["wait"] = str(wait)
-    if proxy:
-        p["premium_proxy"] = "true"
-    if gb:
-        p["proxy_country"] = "gb"
+    if js: p["js_render"] = "true"
+    if wait: p["wait"] = str(wait)
+    if proxy: p["premium_proxy"] = "true"
+    if gb: p["proxy_country"] = "gb"
     r = requests.get("https://api.zenrows.com/v1/", params=p, timeout=35)
     r.raise_for_status()
     return r.text
@@ -46,7 +42,7 @@ def flags_for(txt):
         out.append({"code": "MOT_LOW", "label": "No / Short MOT", "severity": "amber"})
     return out
 
-def make_item(site, title, full_txt, ask, url):
+def make_item(site, title, full_txt, ask, url, now_iso):
     u = url.split("?")[0]
     clean = PREFIX.sub("", title).strip()
     clean = re.sub(r"\s+", " ", NOISE.sub(" ", clean)).strip()
@@ -61,10 +57,11 @@ def make_item(site, title, full_txt, ask, url):
         "id": hashlib.md5(u.encode()).hexdigest()[:12], "fingerprint": fp, "vrm": vrm,
         "title": clean[:95], "meta": f"{int(ym.group(1)) if ym else 2016} · {site}",
         "town": "UK Nationwide", "askPrice": ask, "platforms": [site],
-        "flags": flags_for(full_txt), "notes": full_txt[:300], "url": u
+        "flags": flags_for(full_txt), "notes": full_txt[:300], "url": u,
+        "firstSeen": now_iso, "lastSeen": now_iso
     }
 
-def parse_ld(soup, site, base, trusted):
+def parse_ld(soup, site, base, trusted, now_iso):
     out = []
     for s in soup.select('script[type="application/ld+json"]'):
         try:
@@ -75,60 +72,84 @@ def parse_ld(soup, site, base, trusted):
                     name = str(it.get("name", "")).strip()
                     desc = str(it.get("description", "")).strip()
                     href = str(it.get("url", "")).strip()
-                    if href.startswith("/"):
-                        href = base + href
+                    if href.startswith("/"): href = base + href
                     ask = int(float(str((it.get("offers") or {}).get("price", 0)).replace(",", "") or 0))
                     if name and href and valid(f"{name} {desc}", ask, trusted):
-                        out.append(make_item(site, name, f"{name} {desc}", ask, href))
+                        out.append(make_item(site, name, f"{name} {desc}", ask, href, now_iso))
         except Exception:
             pass
     return out
 
-def sweep_site(site, url, base, selector, trusted=False, js=True, proxy=True, wait=0, gb=False, max_len=1800):
-    out = []
-    try:
-        soup = BeautifulSoup(get_html(url, js=js, proxy=proxy, wait=wait, gb=gb), "lxml")
-        out.extend(parse_ld(soup, site, base, trusted))
-        seen = {x["url"] for x in out}
-        for a in soup.select(selector):
-            href = a["href"].split("?")[0]
-            if href.startswith("/"):
-                href = base + href
-            if not href.startswith("http") or href in seen or href.rstrip("/") == url.rstrip("/"):
-                continue
-            box = a.find_parent(["li", "article", "section"]) or a.find_parent("div")
-            txt = box.get_text(" ", strip=True) if box else a.get_text(" ", strip=True)
-            ask = price(txt)
-            if 18 <= len(txt) <= max_len and valid(txt, ask, trusted):
-                seen.add(href)
-                head = box.select_one("h2, h3, .s-item__title, .s-card__title") if box else None
-                raw_title = head.get_text(" ", strip=True) if head else txt
-                out.append(make_item(site, raw_title, txt, ask, href))
-    except Exception as e:
-        print(f"[{site}] {e}")
-    print(f"{site} captured: {len(out)}")
-    return out
+def sweep_paginated(site, url_fn, base, selector, now_iso, trusted=False, js=True, proxy=True, wait=0, gb=False, max_len=1800, max_pages=20):
+    site_items, seen_urls = [], set()
+    for pg in range(1, max_pages + 1):
+        url = url_fn(pg)
+        added = 0
+        try:
+            soup = BeautifulSoup(get_html(url, js=js, proxy=proxy, wait=wait, gb=gb), "lxml")
+            for item in parse_ld(soup, site, base, trusted, now_iso):
+                if item["url"] not in seen_urls:
+                    seen_urls.add(item["url"])
+                    site_items.append(item)
+                    added += 1
+            for a in soup.select(selector):
+                href = a["href"].split("?")[0]
+                if href.startswith("/"): href = base + href
+                if not href.startswith("http") or href in seen_urls or href.rstrip("/") == url.rstrip("/"):
+                    continue
+                box = a.find_parent(["li", "article", "section"]) or a.find_parent("div")
+                txt = box.get_text(" ", strip=True) if box else a.get_text(" ", strip=True)
+                ask = price(txt)
+                if 18 <= len(txt) <= max_len and valid(txt, ask, trusted):
+                    seen_urls.add(href)
+                    head = box.select_one("h2, h3, .s-item__title, .s-card__title") if box else None
+                    raw_title = head.get_text(" ", strip=True) if head else txt
+                    site_items.append(make_item(site, raw_title, txt, ask, href, now_iso))
+                    added += 1
+        except Exception as e:
+            print(f"[{site} p{pg}] {e}")
+            break
+        if added == 0:
+            break
+    print(f"{site} captured: {len(site_items)} (stopped at p{pg})")
+    return site_items
 
 def main():
     print("ZenRows active:", bool(KEY))
+    now = datetime.now(timezone.utc)
+    now_iso = now.isoformat()
+    cutoff = now - timedelta(days=14)
+
+    prev_first_seen = {}
+    try:
+        with open("listings.json", "r", encoding="utf-8") as f:
+            for item in json.load(f).get("listings", []):
+                if item.get("fingerprint") and item.get("firstSeen"):
+                    prev_first_seen[item["fingerprint"]] = item["firstSeen"]
+    except Exception:
+        pass
+
     raw = []
-    # 1. Autotrader UK
-    for pg in (1, 2):
-        raw += sweep_site("Autotrader", f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords=left%20hand%20drive&page={pg}&postcode=UB9%205AA&sort=most-recent", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, 2500, True)
-    # 2. eBay Motors UK
-    raw += sweep_site("eBay Motors", "https://www.ebay.co.uk/sch/9801/i.html?_nkw=left+hand+drive&_sop=10&_ipg=120", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, 0, False)
-    # 3. Gumtree UK
-    raw += sweep_site("Gumtree", "https://www.gumtree.com/cars-vans-motorbikes/cars/uk/srpsearch+left+hand+drive", "https://www.gumtree.com", "a[href*='/p/']", True, True, True, 1500, True)
-    # 4. PistonHeads UK LHD
-    raw += sweep_site("PistonHeads", "https://www.pistonheads.com/buy/search?lhd=true", "https://www.pistonheads.com", "a[href*='/buy/listing/']", True, True, True, 1500, True)
-    # 5. Car & Classic UK LHD (verified /list/0/lhd/ with /l/ and /car/ advert links)
-    raw += sweep_site("Car & Classic", "https://www.carandclassic.com/list/0/lhd/", "https://www.carandclassic.com", "a[href*='/l/'], a[href*='/car/']", False, True, True, 1500, True)
-    # 6. Exchange & Mart UK LHD (GB residential proxy + JSON-LD fallback)
-    raw += sweep_site("Exchange & Mart", "https://www.exchangeandmart.co.uk/used-cars-for-sale/left-hand-drive", "https://www.exchangeandmart.co.uk", "a[href*='/used-cars-for-sale/']", True, True, True, 1500, True, max_len=1400)
+    # 1. Autotrader UK: crawl until empty for both "left hand drive" and "lhd"
+    for kw in ("left%20hand%20drive", "lhd"):
+        raw += sweep_paginated("Autotrader", lambda pg, k=kw: f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords={k}&page={pg}&postcode=UB9%205AA&sort=most-recent", "https://www.autotrader.co.uk", "a[href*='/car-details/']", now_iso, True, True, True, 2000, True)
+    # 2. eBay Motors UK: crawl until empty for both "left hand drive" and "lhd"
+    for kw in ("left+hand+drive", "lhd"):
+        raw += sweep_paginated("eBay Motors", lambda pg, k=kw: f"https://www.ebay.co.uk/sch/9801/i.html?_nkw={k}&_sop=10&_ipg=120&_pgn={pg}", "https://www.ebay.co.uk", "a[href*='/itm/']", now_iso, False, True, True, 0, False)
+    # 3. Gumtree UK: crawl until empty
+    raw += sweep_paginated("Gumtree", lambda pg: f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/page{pg}/srpsearch+left+hand+drive", "https://www.gumtree.com", "a[href*='/p/']", now_iso, True, True, True, 1200, True)
+    # 4. PistonHeads UK LHD: crawl until empty
+    raw += sweep_paginated("PistonHeads", lambda pg: f"https://www.pistonheads.com/buy/search?lhd=true&page={pg}", "https://www.pistonheads.com", "a[href*='/buy/listing/']", now_iso, True, True, True, 1200, True)
+    # 5. Car & Classic UK LHD: crawl until empty
+    raw += sweep_paginated("Car & Classic", lambda pg: f"https://www.carandclassic.com/list/0/lhd/?page={pg}", "https://www.carandclassic.com", "a[href*='/l/'], a[href*='/car/']", now_iso, False, True, True, 1200, True)
+    # 6. Exchange & Mart UK LHD: crawl until empty
+    raw += sweep_paginated("Exchange & Mart", lambda pg: f"https://www.exchangeandmart.co.uk/used-cars-for-sale?keyword=left+hand+drive&page={pg}", "https://www.exchangeandmart.co.uk", "a[href*='/used-cars-for-sale/']", now_iso, True, True, True, 1200, True, max_len=1400)
 
     dedup = {}
     for x in raw:
         fp = x["fingerprint"]
+        if fp in prev_first_seen:
+            x["firstSeen"] = prev_first_seen[fp]
         if fp not in dedup:
             dedup[fp] = x
         else:
@@ -137,10 +158,24 @@ def main():
                     dedup[fp]["platforms"].append(p)
             dedup[fp]["askPrice"] = min(dedup[fp]["askPrice"], x["askPrice"])
 
-    final = list(dedup.values())
+    # Keep active listings first seen within the last 14 days, sorted newest first
+    final = []
+    for x in dedup.values():
+        try:
+            fs = datetime.fromisoformat(x["firstSeen"])
+            if fs >= cutoff:
+                final.append(x)
+        except Exception:
+            final.append(x)
+
+    final.sort(key=lambda x: x.get("firstSeen", ""), reverse=True)
+
+    if len(final) < 15:
+        raise SystemExit(f"Aborting overwrite: suspiciously low count ({len(final)})")
+
     with open("listings.json", "w", encoding="utf-8") as f:
-        json.dump({"generatedAt": datetime.now(timezone.utc).isoformat(), "totalUnique": len(final), "listings": final}, f, indent=2)
-    print("Total unique UK LHD vehicles written:", len(final))
+        json.dump({"generatedAt": now_iso, "totalUnique": len(final), "listings": final}, f, indent=2)
+    print("Total unique active UK LHD vehicles written:", len(final))
 
 if __name__ == "__main__":
     main()
