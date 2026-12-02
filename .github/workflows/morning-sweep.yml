@@ -27,11 +27,11 @@ jobs:
           python-version: "3.11"
 
       - name: Install dependencies
-        run: |
-          pip install requests curl_cffi beautifulsoup4 lxml playwright
-          playwright install chromium --with-deps
+        run: pip install requests beautifulsoup4 lxml
 
       - name: Run UK LHD Collector
+        env:
+          ZENROWS_API_KEY: ${{ secrets.ZENROWS_API_KEY }}
         run: python collector.py
 
       - name: Commit updated listings.json
