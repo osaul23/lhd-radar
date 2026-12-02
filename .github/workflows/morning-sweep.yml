@@ -1,0 +1,62 @@
+name: Morning LHD Sweep
+
+on:
+  schedule:
+    # Runs at 06:10 UTC daily (arrives before 06:30 UK time)
+    - cron: "10 6 * * *"
+  workflow_dispatch:
+
+# Prevents overlapping runs from colliding on git push
+concurrency:
+  group: lhd-morning-sweep
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+jobs:
+  scrape-uk-lhd:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: "pip"
+
+      - name: Install scraper dependencies
+        run: |
+          pip install requests beautifulsoup4 lxml playwright
+          playwright install chromium --with-deps
+
+      - name: Execute nationwide UK LHD sweep
+        run: python collector.py
+
+      - name: Validate listings.json before committing
+        run: |
+          python -c '
+          import json
+          data = json.load(open("listings.json"))
+          assert isinstance(data.get("listings"), list), "Invalid listings payload"
+          print(f"Verified {len(data[\"listings\"])} unique UK LHD vehicles.")
+          '
+
+      - name: Commit and push updated listings.json
+        run: |
+          git config user.name "LHD Radar Bot"
+          git config user.email "bot@users.noreply.github.com"
+          git pull --rebase origin main
+          git add listings.json
+          if git diff --staged --quiet; then
+            echo "No listing changes detected."
+          else
+            git commit -m "Circadian LHD sweep: $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git push
+          fi
