@@ -21,7 +21,7 @@ DEALER_BLOCK_RE = re.compile(
     r"adp1[\s_-]*32|thackray[\s_-]*car[\s_-]*sales|uk[\s_-]*left[\s_-]*hand[\s_-]*drive|palm[\s_-]*prestige|"
     r"prestige[\s.]*lhd|euro\s*uk|lhd\s*place|world\s+of\s+lhd|trans\s*european|"
     r"left\s*hand\s*drive\s*centre|left\s*hand\s*drive\s*specialist|lhd\s*specialist|"
-    r"lhd\s*centre|continental\s*cars|european\s*car\s*centre|"
+    r"lhd\s*centre|continental\s*cars|european\s*car\s*centre|spanish\s+lhd\s+in\s+spain|"
     r"\b(?:ltd|limited|llp|plc)\b|(?:\.london\b)|"
     r"\b(?:trade\s+seller|seller\s*:\s*trade|business\s+seller|registered\s+as\s+a\s+business|"
     r"dealer|dealership|motor\s+group|motors|car\s+sales|autosales|auto\s+centre|"
@@ -82,7 +82,7 @@ def get_html(url, js=True, proxy=True, wait=0, gb=False):
     if gb: p["proxy_country"] = "gb"
     for attempt in range(2):
         try:
-            r = requests.get("https://api.zenrows.com/v1/", params=p, timeout=75)
+            r = requests.get("https://api.zenrows.com/v1/", params=p, timeout=60)
             r.raise_for_status()
             return r.text
         except requests.exceptions.ReadTimeout:
@@ -96,7 +96,9 @@ def verify_detail_seller(item):
     if site == "Autotrader":
         return True
     try:
-        html = get_html(item["url"], js=True, proxy=True, wait=1200, gb=(site != "eBay Motors"))
+        # eBay item pages reject js_render (422) and expose seller username/type in static HTML; Gumtree needs js=True
+        use_js = (site != "eBay Motors")
+        html = get_html(item["url"], js=use_js, proxy=True, wait=(1200 if use_js else 0), gb=use_js)
         soup = BeautifulSoup(html, "lxml")
         for tag in soup(["script", "style", "footer", "nav"]):
             tag.decompose()
@@ -272,14 +274,14 @@ def main():
         pass
 
     sources = [
-        ("Autotrader", lambda pg: f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords=left%20hand%20drive&page={pg}&postcode=UB9%205AA&seller-type=private&sort=most-recent&year-from={MIN_YEAR}", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, 1800, True, 1800, 8),
-        ("Autotrader", lambda pg: f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords=lhd&page={pg}&postcode=UB9%205AA&seller-type=private&sort=most-recent&year-from={MIN_YEAR}", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, 1800, True, 1800, 8),
+        ("Autotrader", lambda pg: f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords=left%20hand%20drive&page={pg}&postcode=UB9%205AA&seller-type=private&sort=most-recent&year-from={MIN_YEAR}", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, 2500, True, 1800, 8),
+        ("Autotrader", lambda pg: f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords=lhd&page={pg}&postcode=UB9%205AA&seller-type=private&sort=most-recent&year-from={MIN_YEAR}", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, 2500, True, 1800, 8),
         ("eBay Motors", lambda pg: f"https://www.ebay.co.uk/sch/9801/i.html?_nkw=left+hand+drive&LH_Private=1&_sop=10&_ipg=120&_pgn={pg}", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, 0, False, 1800, 4),
         ("eBay Motors", lambda pg: f"https://www.ebay.co.uk/sch/9801/i.html?_nkw=lhd&LH_Private=1&_sop=10&_ipg=120&_pgn={pg}", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, 0, False, 1800, 3),
-        ("Gumtree", lambda pg: f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/srpsearch+left+hand+drive?seller_type=private" if pg == 1 else f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/page{pg}/srpsearch+left+hand+drive?seller_type=private", "https://www.gumtree.com", "a[href*='/p/']", True, True, True, 1000, True, 1800, 6),
-        ("Gumtree", lambda pg: f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/srpsearch+lhd?seller_type=private" if pg == 1 else f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/page{pg}/srpsearch+lhd?seller_type=private", "https://www.gumtree.com", "a[href*='/p/']", True, True, True, 1000, True, 1800, 4),
+        ("Gumtree", lambda pg: f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/srpsearch+left+hand+drive?seller_type=private" if pg == 1 else f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/page{pg}/srpsearch+left+hand+drive?seller_type=private", "https://www.gumtree.com", "a[href*='/p/']", True, True, True, 1000, True, 1800, 3),
+        ("Gumtree", lambda pg: f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/srpsearch+lhd?seller_type=private" if pg == 1 else f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/page{pg}/srpsearch+lhd?seller_type=private", "https://www.gumtree.com", "a[href*='/p/']", True, True, True, 1000, True, 1800, 3),
         ("PistonHeads", lambda pg: f"https://www.pistonheads.com/buy/search?lhd=true&seller-type=private&page={pg}&year-from={MIN_YEAR}", "https://www.pistonheads.com", "a[href*='/buy/listing/']", True, True, True, 1200, True, 1800, 5),
-        ("Car & Classic", lambda pg: f"https://www.carandclassic.com/cat/3/112/lhd/?page={pg}", "https://www.carandclassic.com", "a[href*='/l/'], a[href*='/car/'], a[href*='/make/']", False, True, True, 1200, True, 1800, 5),
+        ("Car & Classic", lambda pg: f"https://www.carandclassic.com/list/0/lhd/?page={pg}", "https://www.carandclassic.com", "a[href*='/l/'], a[href*='/car/'], a[href*='/auctions/']", False, True, True, 1500, True, 1800, 5),
         ("Preloved", lambda pg: f"https://www.preloved.co.uk/classifieds/motoring/cars?keyword=left+hand+drive&page={pg}", "https://www.preloved.co.uk", "a[href*='/adverts/show/']", True, True, True, 1000, True, 1800, 4),
     ]
 
@@ -299,7 +301,7 @@ def main():
             unverified.append(x)
 
     if unverified:
-        with ThreadPoolExecutor(max_workers=6) as pool:
+        with ThreadPoolExecutor(max_workers=8) as pool:
             fut_map = {pool.submit(verify_detail_seller, x): x for x in unverified}
             for fut in as_completed(fut_map):
                 item = fut_map[fut]
