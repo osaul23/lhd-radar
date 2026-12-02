@@ -21,7 +21,7 @@ def get_html(url, js=True, proxy=True, wait=0, gb=False):
         p["premium_proxy"] = "true"
     if gb:
         p["proxy_country"] = "gb"
-    r = requests.get("https://api.zenrows.com/v1/", params=p, timeout=65)
+    r = requests.get("https://api.zenrows.com/v1/", params=p, timeout=35)
     r.raise_for_status()
     return r.text
 
@@ -34,7 +34,7 @@ def price(txt):
 
 def flags_for(txt):
     t, out = txt.lower(), []
-    if any(k in t for k in ["no v5", "missing v5", "carte grise", "spanish logbook", "spanish reg", "french reg", "german reg", "foreign plate", "unregistered"]):
+    if any(k in t for k in ["no v5", "missing v5", "carte grise", "spanish logbook", "spanish reg", "french reg", "german reg", "portuguese reg", "foreign plate", "unregistered"]):
         out.append({"code": "NO_V5C", "label": "Foreign / No UK V5C", "severity": "amber"})
     if any(k in t for k in ["no coc", "missing coc", "certificate of conformity"]):
         out.append({"code": "NO_COC", "label": "Missing COC", "severity": "amber"})
@@ -64,16 +64,37 @@ def make_item(site, title, full_txt, ask, url):
         "flags": flags_for(full_txt), "notes": full_txt[:300], "url": u
     }
 
+def parse_ld(soup, site, base, trusted):
+    out = []
+    for s in soup.select('script[type="application/ld+json"]'):
+        try:
+            data = json.loads(s.string or "")
+            for n in (data if isinstance(data, list) else [data]):
+                for e in (n.get("itemListElement", []) if isinstance(n, dict) else []):
+                    it = e.get("item", e) if isinstance(e, dict) else {}
+                    name = str(it.get("name", "")).strip()
+                    desc = str(it.get("description", "")).strip()
+                    href = str(it.get("url", "")).strip()
+                    if href.startswith("/"):
+                        href = base + href
+                    ask = int(float(str((it.get("offers") or {}).get("price", 0)).replace(",", "") or 0))
+                    if name and href and valid(f"{name} {desc}", ask, trusted):
+                        out.append(make_item(site, name, f"{name} {desc}", ask, href))
+        except Exception:
+            pass
+    return out
+
 def sweep_site(site, url, base, selector, trusted=False, js=True, proxy=True, wait=0, gb=False, max_len=1800):
     out = []
     try:
         soup = BeautifulSoup(get_html(url, js=js, proxy=proxy, wait=wait, gb=gb), "lxml")
-        seen = set()
+        out.extend(parse_ld(soup, site, base, trusted))
+        seen = {x["url"] for x in out}
         for a in soup.select(selector):
             href = a["href"].split("?")[0]
             if href.startswith("/"):
                 href = base + href
-            if not href.startswith("http") or href in seen:
+            if not href.startswith("http") or href in seen or href.rstrip("/") == url.rstrip("/"):
                 continue
             box = a.find_parent(["li", "article", "section"]) or a.find_parent("div")
             txt = box.get_text(" ", strip=True) if box else a.get_text(" ", strip=True)
@@ -96,14 +117,14 @@ def main():
         raw += sweep_site("Autotrader", f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords=left%20hand%20drive&page={pg}&postcode=UB9%205AA&sort=most-recent", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, 2500, True)
     # 2. eBay Motors UK
     raw += sweep_site("eBay Motors", "https://www.ebay.co.uk/sch/9801/i.html?_nkw=left+hand+drive&_sop=10&_ipg=120", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, 0, False)
-    # 3. Gumtree UK (150+ UK LHD listings)
+    # 3. Gumtree UK
     raw += sweep_site("Gumtree", "https://www.gumtree.com/cars-vans-motorbikes/cars/uk/srpsearch+left+hand+drive", "https://www.gumtree.com", "a[href*='/p/']", True, True, True, 1500, True)
-    # 4. Exchange & Mart UK
-    raw += sweep_site("Exchange & Mart", "https://www.exchangeandmart.co.uk/used-cars-for-sale/left-hand-drive", "https://www.exchangeandmart.co.uk", "a[href]", True, True, False, 0, False, max_len=360)
-    # 5. Car & Classic UK LHD
-    raw += sweep_site("Car & Classic", "https://www.carandclassic.com/list/lhd/", "https://www.carandclassic.com", "a[href*='/car/']", True, True, True, 1500, True)
-    # 6. PistonHeads UK LHD
+    # 4. PistonHeads UK LHD
     raw += sweep_site("PistonHeads", "https://www.pistonheads.com/buy/search?lhd=true", "https://www.pistonheads.com", "a[href*='/buy/listing/']", True, True, True, 1500, True)
+    # 5. Car & Classic UK LHD (verified /list/0/lhd/ with /l/ and /car/ advert links)
+    raw += sweep_site("Car & Classic", "https://www.carandclassic.com/list/0/lhd/", "https://www.carandclassic.com", "a[href*='/l/'], a[href*='/car/']", False, True, True, 1500, True)
+    # 6. Exchange & Mart UK LHD (GB residential proxy + JSON-LD fallback)
+    raw += sweep_site("Exchange & Mart", "https://www.exchangeandmart.co.uk/used-cars-for-sale/left-hand-drive", "https://www.exchangeandmart.co.uk", "a[href*='/used-cars-for-sale/']", True, True, True, 1500, True, max_len=1400)
 
     dedup = {}
     for x in raw:
