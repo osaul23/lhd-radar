@@ -34,15 +34,15 @@ def price(txt):
 def flags_for(txt):
     t, out = txt.lower(), []
     if any(k in t for k in ["no v5", "missing v5", "carte grise", "spanish logbook", "foreign plate", "unregistered"]):
-        out.append({"code": "NO_V5C", "label": "No UK V5C", "cost": 450, "severity": "amber"})
+        out.append({"code": "NO_V5C", "label": "No UK V5C", "severity": "amber"})
     if any(k in t for k in ["no coc", "missing coc", "certificate of conformity"]):
-        out.append({"code": "NO_COC", "label": "Missing COC", "cost": 250, "severity": "amber"})
+        out.append({"code": "NO_COC", "label": "Missing COC", "severity": "amber"})
     if "cat n" in t or "category n" in t:
-        out.append({"code": "CAT_N", "label": "Cat N Recorded", "cost": 1200, "severity": "red"})
+        out.append({"code": "CAT_N", "label": "Cat N Recorded", "severity": "red"})
     if "cat s" in t or "category s" in t:
-        out.append({"code": "CAT_S", "label": "Cat S Structural", "cost": 2200, "severity": "red"})
+        out.append({"code": "CAT_S", "label": "Cat S Structural", "severity": "red"})
     if any(k in t for k in ["no mot", "mot expired", "short mot", "sorn"]):
-        out.append({"code": "MOT_LOW", "label": "No / Short MOT", "cost": 350, "severity": "amber"})
+        out.append({"code": "MOT_LOW", "label": "No / Short MOT", "severity": "amber"})
     return out
 
 def make_item(site, title, full_txt, ask, url):
@@ -57,9 +57,8 @@ def make_item(site, title, full_txt, ask, url):
     return {
         "id": hashlib.md5(u.encode()).hexdigest()[:12], "fingerprint": fp, "vrm": vrm,
         "title": clean[:95], "meta": f"{int(ym.group(1)) if ym else 2016} · {site}",
-        "town": "UK Nationwide", "askPrice": ask,
-        "tradeExit": round(ask * 1.18 / 50) * 50, "euExit": round(ask * 1.29 / 50) * 50,
-        "platforms": [site], "flags": flags_for(full_txt), "notes": full_txt[:300], "url": u, "phone": ""
+        "town": "UK Nationwide", "askPrice": ask, "platforms": [site],
+        "flags": flags_for(full_txt), "notes": full_txt[:300], "url": u
     }
 
 def parse_ld(soup, site, base, trusted):
@@ -99,7 +98,7 @@ def sweep_site(site, url, base, selector, trusted=False, js=True, proxy=True, wa
             ask = price(txt)
             if 18 <= len(txt) <= 1800 and valid(txt, ask, trusted):
                 seen.add(href)
-                head = box.select_one("h2, h3, .s-item__title, .s-card__title, [data-testid='search-listing-title']") if box else None
+                head = box.select_one("h2, h3, .s-item__title, .s-card__title") if box else None
                 raw_title = head.get_text(" ", strip=True) if head else txt
                 out.append(make_item(site, raw_title, txt, ask, href))
     except Exception as e:
@@ -110,17 +109,17 @@ def sweep_site(site, url, base, selector, trusted=False, js=True, proxy=True, wa
 def main():
     print("ZenRows active:", bool(KEY))
     raw = []
-    # 1. Autotrader UK (verified 39-40 cars)
+    # 1. Autotrader UK
     for pg in (1, 2):
         raw += sweep_site("Autotrader", f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords=left%20hand%20drive&page={pg}&postcode=UB9%205AA&sort=most-recent", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, 2500, True)
-    # 2. eBay Motors UK (verified 101 cars)
+    # 2. eBay Motors UK
     raw += sweep_site("eBay Motors", "https://www.ebay.co.uk/sch/9801/i.html?_nkw=left+hand+drive&_sop=10&_ipg=120", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, 0, False)
-    # 3. Exchange & Mart (verified 10 cars on unfiltered a[href])
+    # 3. Exchange & Mart UK
     raw += sweep_site("Exchange & Mart", "https://www.exchangeandmart.co.uk/used-cars-for-sale/left-hand-drive", "https://www.exchangeandmart.co.uk", "a[href]", True, True, False, 0, False)
-    # 4. FreeAds UK (active motors search route with premium proxy)
-    raw += sweep_site("FreeAds", "https://www.freeads.co.uk/uk/buy-sell/motors/cars?keywords=left+hand+drive", "https://www.freeads.co.uk", "a[href*='/uk/']", False, True, True, 0, False)
-    # 5. Friday-Ad UK (active motors search route)
-    raw += sweep_site("Friday-Ad", "https://www.friday-ad.co.uk/uk/motors?keywords=left+hand+drive", "https://www.friday-ad.co.uk", "a[href*='/uk/']", False, True, False, 0, False)
+    # 4. FreeAds UK
+    raw += sweep_site("FreeAds", "https://www.freeads.co.uk/uk/motors/cars?keywords=left+hand+drive", "https://www.freeads.co.uk", "a[href]", False, True, True, 1500, True)
+    # 5. Friday-Ad UK
+    raw += sweep_site("Friday-Ad", "https://www.friday-ad.co.uk/uk/motors/cars-for-sale?keywords=left+hand+drive", "https://www.friday-ad.co.uk", "a[href]", False, True, True, 1500, True)
 
     dedup = {}
     for x in raw:
