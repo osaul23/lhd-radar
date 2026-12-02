@@ -1,6 +1,186 @@
 {
-  "generatedAt": "2026-12-02T13:59:03.506681+00:00",
-  "totalRaw": 0,
-  "totalUnique": 0,
-  "listings": []
+  "generatedAt": "2026-12-02T14:07:52.779780+00:00",
+  "totalUnique": 10,
+  "listings": [
+    {
+      "id": "ea3cb9f7ed0d",
+      "fingerprint": "FP-4448C5D3ED",
+      "vrm": "LHD-UK",
+      "title": "+7 Skoda Kamiq 1.5 TSI AMBITION DSG FRENCH LHD \u00a316,950 or Finance from \u00a3394 per month 2023",
+      "meta": "2023 \u00b7 Exchange & Mart",
+      "town": "UK Nationwide",
+      "askPrice": 16950,
+      "tradeExit": 20000,
+      "euExit": 21850,
+      "platforms": [
+        "Exchange & Mart"
+      ],
+      "flags": [],
+      "notes": "+7 Skoda Kamiq 1.5 TSI AMBITION DSG FRENCH LHD \u00a316,950 or Finance from \u00a3394 per month 2023",
+      "url": "https://www.exchangeandmart.co.uk/ad/33774123",
+      "phone": ""
+    },
+    {
+      "id": "2718615d86cf",
+      "fingerprint": "FP-09A902100B",
+      "vrm": "LHD-UK",
+      "title": "+24 Dacia Sandero LODGY STEPWAY 1.5 DCi 7 SEATER LHD FULL HISTORY+ONE OWNER+LHD \u00a310,995 or",
+      "meta": "2016 \u00b7 Exchange & Mart",
+      "town": "UK Nationwide",
+      "askPrice": 10995,
+      "tradeExit": 12950,
+      "euExit": 14200,
+      "platforms": [
+        "Exchange & Mart"
+      ],
+      "flags": [],
+      "notes": "+24 Dacia Sandero LODGY STEPWAY 1.5 DCi 7 SEATER LHD FULL HISTORY+ONE OWNER+LHD \u00a310,995 or",
+      "url": "https://www.exchangeandmart.co.uk/ad/33510600",
+      "phone": ""
+    },
+    {
+      "id": "316702f506ce",
+      "fingerprint": "FP-B099E6D116",
+      "vrm": "LHD-UK",
+      "title": "+39 Peugeot 208 1.2 PureTech 130 GT 5dr EAT8 LHD FRENCH PLATES \u00a313,950 or Finance from \u00a332",
+      "meta": "2016 \u00b7 Exchange & Mart",
+      "town": "UK Nationwide",
+      "askPrice": 13950,
+      "tradeExit": 16450,
+      "euExit": 18000,
+      "platforms": [
+        "Exchange & Mart"
+      ],
+      "flags": [],
+      "notes": "+39 Peugeot 208 1.2 PureTech 130 GT 5dr EAT8 LHD FRENCH PLATES \u00a313,950 or Finance from \u00a332",
+      "url": "https://www.exchangeandmart.co.uk/ad/33636341",
+      "phone": ""
+    },
+    {
+      "id": "c1e8731985d9",
+      "fingerprint": "FP-1F017937B3",
+      "vrm": "LHD-UK",
+      "title": "+19 Opel Zafira 1.7CDTi ecoFLEX 7 SEATER 5DR LHD SPANISH REG LEFT HAND DRIVE \u00a36,995 or Fin",
+      "meta": "2016 \u00b7 Exchange & Mart",
+      "town": "UK Nationwide",
+      "askPrice": 6995,
+      "tradeExit": 8250,
+      "euExit": 9000,
+      "platforms": [
+        "Exchange & Mart"
+      ],
+      "flags": [],
+      "notes": "+19 Opel Zafira 1.7CDTi ecoFLEX 7 SEATER 5DR LHD SPANISH REG LEFT HAND DRIVE \u00a36,995 or Fin",
+      "url": "https://www.exchangeandmart.co.uk/ad/33900714",
+      "phone": ""
+    },
+    {
+      "id": "6ee1016b9833",
+      "fingerprint": "FP-99906E4D45",
+      "vrm": "LHD-UK",
+      "title": "+20 Fiat 500X 1.6 E-TORQ POP STAR 110 BHP LHD 1 OWNER + 56,000 MILES + LHD \u00a38,995 or Finan",
+      "meta": "2016 \u00b7 Exchange & Mart",
+      "town": "UK Nationwide",
+      "askPrice": 8995,
+      "tradeExit": 10600,
+      "euExit": 11600,
+      "platforms": [
+        "Exchange & Mart"
+      ],
+      "flags": [],
+      "notes": "+20 Fiat 500X 1.6 E-TORQ POP STAR 110 BHP LHD 1 OWNER + 56,000 MILES + LHD \u00a38,995 or Finan",
+      "url": "https://www.exchangeandmart.co.uk/ad/29813213",
+      "phone": ""
+    },
+    {
+      "id": "abd25d16105d",
+      "fingerprint": "FP-F0ABD90E58",
+      "vrm": "LHD-UK",
+      "title": "+45 Mercedes-Benz Sprinter 316 CDi CAMPER VAN LWB MANUAL LHD LWB+CAMPER VAN+LEFT HAND DRIV",
+      "meta": "2016 \u00b7 Exchange & Mart",
+      "town": "UK Nationwide",
+      "askPrice": 27995,
+      "tradeExit": 33050,
+      "euExit": 36100,
+      "platforms": [
+        "Exchange & Mart"
+      ],
+      "flags": [],
+      "notes": "+45 Mercedes-Benz Sprinter 316 CDi CAMPER VAN LWB MANUAL LHD LWB+CAMPER VAN+LEFT HAND DRIV",
+      "url": "https://www.exchangeandmart.co.uk/ad/33578587",
+      "phone": ""
+    },
+    {
+      "id": "40ba37f1ca28",
+      "fingerprint": "FP-4D37FBD7B9",
+      "vrm": "LHD-UK",
+      "title": "+18 Renault Clio 1.2 LIMITED DYNAMIC SAT-NAV PETROL LHD PETROL + SPANISH REG + LHD \u00a37,995 ",
+      "meta": "2016 \u00b7 Exchange & Mart",
+      "town": "UK Nationwide",
+      "askPrice": 7995,
+      "tradeExit": 9450,
+      "euExit": 10300,
+      "platforms": [
+        "Exchange & Mart"
+      ],
+      "flags": [],
+      "notes": "+18 Renault Clio 1.2 LIMITED DYNAMIC SAT-NAV PETROL LHD PETROL + SPANISH REG + LHD \u00a37,995 ",
+      "url": "https://www.exchangeandmart.co.uk/ad/33371874",
+      "phone": ""
+    },
+    {
+      "id": "c8545095003f",
+      "fingerprint": "FP-133CD8F351",
+      "vrm": "LHD-UK",
+      "title": "+21 Kia Sportage 1.7 CRDi 2 DCT AUTO SUV 5DR LHD AUTO+LEFT HAND DRIVE+EURO 6 \u00a39,695 or Fin",
+      "meta": "2016 \u00b7 Exchange & Mart",
+      "town": "UK Nationwide",
+      "askPrice": 9695,
+      "tradeExit": 11450,
+      "euExit": 12500,
+      "platforms": [
+        "Exchange & Mart"
+      ],
+      "flags": [],
+      "notes": "+21 Kia Sportage 1.7 CRDi 2 DCT AUTO SUV 5DR LHD AUTO+LEFT HAND DRIVE+EURO 6 \u00a39,695 or Fin",
+      "url": "https://www.exchangeandmart.co.uk/ad/33494886",
+      "phone": ""
+    },
+    {
+      "id": "7ad7c99ed4c6",
+      "fingerprint": "FP-D6D84947B2",
+      "vrm": "LHD-UK",
+      "title": "+25 Peugeot 3008 1.2 GT e-DSC6 AUTO 5DR EURO 6(s/s) LHD FULL HISTORY+AUTO+ONE OWNER \u00a318,99",
+      "meta": "2016 \u00b7 Exchange & Mart",
+      "town": "UK Nationwide",
+      "askPrice": 18995,
+      "tradeExit": 22400,
+      "euExit": 24500,
+      "platforms": [
+        "Exchange & Mart"
+      ],
+      "flags": [],
+      "notes": "+25 Peugeot 3008 1.2 GT e-DSC6 AUTO 5DR EURO 6(s/s) LHD FULL HISTORY+AUTO+ONE OWNER \u00a318,99",
+      "url": "https://www.exchangeandmart.co.uk/ad/33863033",
+      "phone": ""
+    },
+    {
+      "id": "69a8985d79fb",
+      "fingerprint": "FP-0C8D2E23CA",
+      "vrm": "LHD-UK",
+      "title": "+21 Volkswagen CC 2.0 TFSi 4DR SALLON AUTO PETROL LHD FULL HISTORY+ONE OWNER+LHD \u00a38,695 or",
+      "meta": "2016 \u00b7 Exchange & Mart",
+      "town": "UK Nationwide",
+      "askPrice": 8695,
+      "tradeExit": 10250,
+      "euExit": 11200,
+      "platforms": [
+        "Exchange & Mart"
+      ],
+      "flags": [],
+      "notes": "+21 Volkswagen CC 2.0 TFSi 4DR SALLON AUTO PETROL LHD FULL HISTORY+ONE OWNER+LHD \u00a38,695 or",
+      "url": "https://www.exchangeandmart.co.uk/ad/33458457",
+      "phone": ""
+    }
+  ]
 }
