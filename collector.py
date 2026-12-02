@@ -1,4 +1,4 @@
-import os, sys, json, re, hashlib, requests
+import os, sys, json, re, time, hashlib, requests
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone, timedelta
 from bs4 import BeautifulSoup
@@ -15,7 +15,7 @@ VRM = re.compile(r"\b([A-Z]{2}[0-9]{2}\s?[A-Z]{3})\b")
 YEAR_RE = re.compile(r"\b(19[5-9]\d|20[0-2]\d)\b")
 PRE_2005_PLATE = re.compile(r"\b[A-Z]{2}(?:51|02|52|03|53|04|54)\s?[A-Z]{3}\b|\b[A-HJ-NP-TV-Y]\d{1,3}\s?[A-Z]{3}\b")
 
-# Named UK LHD dealers, eBay/Gumtree trader handles, & commercial trade signals
+# Named UK LHD dealers, eBay/Gumtree trader handles, & commercial trade signals (checked against card text ONLY, never href)
 DEALER_BLOCK_RE = re.compile(
     r"(simply[\s_-]*exports?|lhd[\s_-]*van[\s_-]*centre(?:[\s_-]*uk)?|5a[\s_-]*auto|chesham[\s_-]*lhd(?:164)?|"
     r"chesham\s+left\s+hand|aj[\s_-]*vans?|bucks[\s_-]*apex[\s_-]*automotive|the[\s_-]*motoring[\s_-]*team|"
@@ -23,7 +23,7 @@ DEALER_BLOCK_RE = re.compile(
     r"prestige[\s.]*lhd|euro\s*uk|lhd\s*place|world\s+of\s+lhd|trans\s*european|"
     r"left\s*hand\s*drive\s*centre|left\s*hand\s*drive\s*specialist|lhd\s*specialist|"
     r"lhd\s*centre|continental\s*cars|european\s*car\s*centre|"
-    r"\b(?:ltd|limited|llp|plc)\b|(?:www\.|https?://|\.co\.uk|\.com|\.london\b)|"
+    r"\b(?:ltd|limited|llp|plc)\b|(?:\.london\b)|"
     r"\b(?:trade\s+seller|dealer|dealership|motor\s+group|motors|car\s+sales|autosales|auto\s+centre|"
     r"showroom|forecourt|in\s+stock|our\s+stock|visit\s+us|open\s+7\s+days|opening\s+hours|"
     r"viewings?\s+by\s+appointment|appointment\s+only|vat\s+inc|plus\s+vat|\+\s*vat|vat\s+qualifying|"
@@ -74,15 +74,22 @@ def extract_img(box, base):
 
 def get_html(url, js=True, proxy=True, wait=0, gb=False):
     if not KEY:
-        return requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=20).text
+        return requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=30).text
     p = {"url": url, "apikey": KEY}
     if js: p["js_render"] = "true"
     if wait: p["wait"] = str(wait)
     if proxy: p["premium_proxy"] = "true"
     if gb: p["proxy_country"] = "gb"
-    r = requests.get("https://api.zenrows.com/v1/", params=p, timeout=30)
-    r.raise_for_status()
-    return r.text
+    for attempt in range(2):
+        try:
+            r = requests.get("https://api.zenrows.com/v1/", params=p, timeout=75)
+            r.raise_for_status()
+            return r.text
+        except requests.exceptions.ReadTimeout:
+            if attempt == 0:
+                time.sleep(2)
+                continue
+            raise
 
 def is_2005_plus(txt):
     if PRE_2005_PLATE.search(txt.upper()):
@@ -162,7 +169,7 @@ def parse_ld(soup, site, base, trusted, now_iso):
                     if img_str.startswith("//"): img_str = "https:" + img_str
                     elif img_str.startswith("/"): img_str = base + img_str
                     ask = int(float(str((it.get("offers") or {}).get("price", 0)).replace(",", "") or 0))
-                    blob = f"{name} {desc} {seller_name} {href}"
+                    blob = f"{name} {desc} {seller_name}"
                     if name and href and valid(blob, ask, site, trusted):
                         out.append(make_item(site, name, blob, ask, href, now_iso, img_str))
         except Exception:
@@ -192,7 +199,7 @@ def sweep_source(cfg, now_iso):
                 box = a.find_parent(["li", "article", "section"]) or a.find_parent("div")
                 txt = box.get_text(" ", strip=True) if box else a.get_text(" ", strip=True)
                 ask = price(txt)
-                if 18 <= len(txt) <= max_len and valid(f"{txt} {href}", ask, site, trusted):
+                if 18 <= len(txt) <= max_len and valid(txt, ask, site, trusted):
                     seen_urls.add(href)
                     head = box.select_one("h2, h3, .s-item__title, .s-card__title") if box else None
                     raw_title = head.get_text(" ", strip=True) if head else txt
@@ -216,7 +223,7 @@ def main():
     try:
         with open("listings.json", "r", encoding="utf-8") as f:
             for item in json.load(f).get("listings", []):
-                combo = f"{item.get('title', '')} {item.get('vrm', '')} {item.get('notes', '')} {item.get('url', '')}"
+                combo = f"{item.get('title', '')} {item.get('vrm', '')} {item.get('notes', '')}"
                 site = (item.get("platforms") or [""])[0]
                 if (
                     item.get("fingerprint")
