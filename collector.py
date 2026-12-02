@@ -15,7 +15,6 @@ VRM = re.compile(r"\b([A-Z]{2}[0-9]{2}\s?[A-Z]{3})\b")
 YEAR_RE = re.compile(r"\b(19[5-9]\d|20[0-2]\d)\b")
 PRE_2005_PLATE = re.compile(r"\b[A-Z]{2}(?:51|02|52|03|53|04|54)\s?[A-Z]{3}\b|\b[A-HJ-NP-TV-Y]\d{1,3}\s?[A-Z]{3}\b")
 
-# Named UK LHD dealers, eBay/Gumtree trader handles, & commercial trade signals (checked against card text ONLY, never href)
 DEALER_BLOCK_RE = re.compile(
     r"(simply[\s_-]*exports?|lhd[\s_-]*van[\s_-]*centre(?:[\s_-]*uk)?|5a[\s_-]*auto|chesham[\s_-]*lhd(?:164)?|"
     r"chesham\s+left\s+hand|aj[\s_-]*vans?|bucks[\s_-]*apex[\s_-]*automotive|the[\s_-]*motoring[\s_-]*team|"
@@ -24,7 +23,8 @@ DEALER_BLOCK_RE = re.compile(
     r"left\s*hand\s*drive\s*centre|left\s*hand\s*drive\s*specialist|lhd\s*specialist|"
     r"lhd\s*centre|continental\s*cars|european\s*car\s*centre|"
     r"\b(?:ltd|limited|llp|plc)\b|(?:\.london\b)|"
-    r"\b(?:trade\s+seller|dealer|dealership|motor\s+group|motors|car\s+sales|autosales|auto\s+centre|"
+    r"\b(?:trade\s+seller|seller\s*:\s*trade|business\s+seller|registered\s+as\s+a\s+business|"
+    r"dealer|dealership|motor\s+group|motors|car\s+sales|autosales|auto\s+centre|"
     r"showroom|forecourt|in\s+stock|our\s+stock|visit\s+us|open\s+7\s+days|opening\s+hours|"
     r"viewings?\s+by\s+appointment|appointment\s+only|vat\s+inc|plus\s+vat|\+\s*vat|vat\s+qualifying|"
     r"finance\s+available|low\s+rate\s+finance|hp\s+and\s+pcp|part\s+exchange|px\s+welcome|"
@@ -90,6 +90,23 @@ def get_html(url, js=True, proxy=True, wait=0, gb=False):
                 time.sleep(2)
                 continue
             raise
+
+def verify_detail_seller(item):
+    site = (item.get("platforms") or [""])[0]
+    if site == "Autotrader":
+        return True
+    try:
+        html = get_html(item["url"], js=False, proxy=True, gb=(site != "eBay Motors"))
+        soup = BeautifulSoup(html, "lxml")
+        for tag in soup(["script", "style", "footer", "nav"]):
+            tag.decompose()
+        page_txt = soup.get_text(" ", strip=True)
+        if DEALER_BLOCK_RE.search(page_txt):
+            print(f"[BLOCKED TRADER] {site}: {item['title'][:55]}")
+            return False
+    except Exception as e:
+        print(f"[Detail check skipped] {item['url']}: {e}")
+    return True
 
 def is_2005_plus(txt):
     if PRE_2005_PLATE.search(txt.upper()):
@@ -228,6 +245,7 @@ def main():
                 if (
                     item.get("fingerprint")
                     and item.get("sellerType") == "private"
+                    and item.get("sellerVerified")
                     and is_2005_plus(combo)
                     and is_private_seller(combo, site)
                 ):
@@ -240,8 +258,8 @@ def main():
         ("Autotrader", lambda pg: f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords=lhd&page={pg}&postcode=UB9%205AA&seller-type=private&sort=most-recent&year-from={MIN_YEAR}", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, 1800, True, 1800, 8),
         ("eBay Motors", lambda pg: f"https://www.ebay.co.uk/sch/9801/i.html?_nkw=left+hand+drive&LH_Private=1&_sop=10&_ipg=120&_pgn={pg}", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, 0, False, 1800, 4),
         ("eBay Motors", lambda pg: f"https://www.ebay.co.uk/sch/9801/i.html?_nkw=lhd&LH_Private=1&_sop=10&_ipg=120&_pgn={pg}", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, 0, False, 1800, 3),
-        ("Gumtree", lambda pg: "https://www.gumtree.com/cars-vans-motorbikes/cars/uk/srpsearch+left+hand+drive" if pg == 1 else f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/page{pg}/srpsearch+left+hand+drive", "https://www.gumtree.com", "a[href*='/p/']", True, True, True, 1000, True, 1800, 6),
-        ("Gumtree", lambda pg: "https://www.gumtree.com/cars-vans-motorbikes/cars/uk/srpsearch+lhd" if pg == 1 else f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/page{pg}/srpsearch+lhd", "https://www.gumtree.com", "a[href*='/p/']", True, True, True, 1000, True, 1800, 4),
+        ("Gumtree", lambda pg: f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/srpsearch+left+hand+drive?seller_type=private" if pg == 1 else f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/page{pg}/srpsearch+left+hand+drive?seller_type=private", "https://www.gumtree.com", "a[href*='/p/']", True, True, True, 1000, True, 1800, 6),
+        ("Gumtree", lambda pg: f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/srpsearch+lhd?seller_type=private" if pg == 1 else f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/page{pg}/srpsearch+lhd?seller_type=private", "https://www.gumtree.com", "a[href*='/p/']", True, True, True, 1000, True, 1800, 4),
         ("PistonHeads", lambda pg: f"https://www.pistonheads.com/buy/search?lhd=true&seller-type=private&page={pg}&year-from={MIN_YEAR}", "https://www.pistonheads.com", "a[href*='/buy/listing/']", True, True, True, 1200, True, 1800, 5),
         ("Car & Classic", lambda pg: f"https://www.carandclassic.com/cat/3/112/lhd/?page={pg}", "https://www.carandclassic.com", "a[href*='/l/'], a[href*='/car/'], a[href*='/make/']", False, True, True, 1200, True, 1800, 5),
         ("Preloved", lambda pg: f"https://www.preloved.co.uk/classifieds/motoring/cars?keyword=left+hand+drive&page={pg}", "https://www.preloved.co.uk", "a[href*='/adverts/show/']", True, True, True, 1000, True, 1800, 4),
@@ -253,10 +271,29 @@ def main():
         for fut in as_completed(futures):
             raw.extend(fut.result())
 
+    # Verify seller identity on any newly seen listing before accepting it
+    verified_raw = []
+    unverified = []
+    for x in raw:
+        if x["fingerprint"] in prev_map:
+            x["sellerVerified"] = True
+            verified_raw.append(x)
+        else:
+            unverified.append(x)
+
+    if unverified:
+        with ThreadPoolExecutor(max_workers=6) as pool:
+            fut_map = {pool.submit(verify_detail_seller, x): x for x in unverified}
+            for fut in as_completed(fut_map):
+                item = fut_map[fut]
+                if fut.result():
+                    item["sellerVerified"] = True
+                    verified_raw.append(item)
+
     dedup = dict(prev_map) if not DEEP_MODE else {}
     new_count = 0
 
-    for x in raw:
+    for x in verified_raw:
         fp = x["fingerprint"]
         if fp in prev_map:
             x["firstSeen"] = prev_map[fp].get("firstSeen", now_iso)
