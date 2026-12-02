@@ -1,7 +1,871 @@
 {
-  "generatedAt": "2026-12-02T21:14:49.571997+00:00",
-  "totalUnique": 134,
+  "generatedAt": "2026-12-02T21:25:06.856972+00:00",
+  "totalUnique": 140,
   "listings": [
+    {
+      "id": "906da7d5670a",
+      "fingerprint": "URL-906DA7D5670A",
+      "vrm": "LHD-UK",
+      "title": "Left hand drive Jeep Wrangler Sahara, petrol, automatic,",
+      "meta": "2016 \u00b7 Gumtree",
+      "town": "UK Nationwide",
+      "askPrice": 16500,
+      "platforms": [
+        "Gumtree"
+      ],
+      "sellerType": "private",
+      "image": "https://img.gumtree.com/ePR8PyKf84wPHx7_RYmEag/c762dc4e59c540a5a7_f4279da23417/86",
+      "flags": [],
+      "notes": "Featured 1/ 9 Left hand drive Jeep Wrangler Sahara, petrol, automatic, 2016 72,548 miles Trade Petrol 3,604 cc Brentwood, Essex \u00a3 16,500 ( No VAT ) Finance from \u00a3 339 pm",
+      "url": "https://www.gumtree.com/p/jeep/left-hand-drive-jeep-wrangler-sahara-petrol-automatic-/1802031037",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "8c060228ea97",
+      "fingerprint": "URL-8C060228EA97",
+      "vrm": "LHD-UK",
+      "title": "Left hand drive, GMC Terrain Denali, 4x4, Petrol, auto, Air-con, 99410 miles",
+      "meta": "2013 \u00b7 Gumtree",
+      "town": "UK Nationwide",
+      "askPrice": 6000,
+      "platforms": [
+        "Gumtree"
+      ],
+      "sellerType": "private",
+      "image": "https://img.gumtree.com/ePR8PyKf84wPHx7_RYmEag/1cb184e3d75b4eb89b_13265e467f62/86",
+      "flags": [],
+      "notes": "Featured 1/ 11 Left hand drive, GMC Terrain Denali, 4x4, Petrol, auto, Air-con, 99410 miles 2013 99,410 miles Trade Petrol 3,600 cc Brentwood, Essex \u00a3 6,000 ( No VAT ) Finance from \u00a3 126 pm",
+      "url": "https://www.gumtree.com/p/other-cars/left-hand-drive-gmc-terrain-denali-4x4-petrol-auto-air-con-99410-miles/1511817168",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "57e89011ed23",
+      "fingerprint": "URL-57E89011ED23",
+      "vrm": "LHD-UK",
+      "title": "Left hand drive, GMC Terrain, 4x4, Petrol, automatic, Air-con, 104,235 miles",
+      "meta": "2015 \u00b7 Gumtree",
+      "town": "UK Nationwide",
+      "askPrice": 6500,
+      "platforms": [
+        "Gumtree"
+      ],
+      "sellerType": "private",
+      "image": "https://img.gumtree.com/ePR8PyKf84wPHx7_RYmEag/0ce75dd5eac54afdac_73fb49a20a58/86",
+      "flags": [],
+      "notes": "Featured 1/ 7 Left hand drive, GMC Terrain, 4x4, Petrol, automatic, Air-con, 104,235 miles 2015 104,234 miles Trade Petrol 3,600 cc Brentwood, Essex \u00a3 6,500 ( No VAT ) Finance from \u00a3 137 pm",
+      "url": "https://www.gumtree.com/p/other-cars/left-hand-drive-gmc-terrain-4x4-petrol-automatic-air-con-104-235-miles/1506222225",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "20b0599fead8",
+      "fingerprint": "URL-20B0599FEAD8",
+      "vrm": "LHD-UK",
+      "title": "LEFT HAND DRIVE VW T6 MULTIVAN 2.0 TDI 204BHP CARAVELLE TRANSPORTER LHD T5.1 T7",
+      "meta": "2016 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 21995,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/sscAAeSwI7trEF75/s-l500.webp",
+      "flags": [],
+      "notes": "LEFT HAND DRIVE VW T6 MULTIVAN 2.0 TDI 204BHP CARAVELLE TRANSPORTER LHD T5.1 T7 Opens in a new window or tab HIGHLINE TOP SPEC MODEL Pre-owned \u00a321,995.00 Classified Ad Free collection in person Listed 3h ago Miles: 110,000 Brand: Volkswagen lhdvancentreuk 0% positive (158) derosnopS",
+      "url": "https://www.ebay.co.uk/itm/128229725397",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "0a2635dbff23",
+      "fingerprint": "URL-0A2635DBFF23",
+      "vrm": "LHD-UK",
+      "title": "Lhd Vw Golf V",
+      "meta": "2016 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 2750,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/l6QAAeSwjzFrCr6K/s-l500.webp",
+      "flags": [],
+      "notes": "Lhd Vw Golf V Opens in a new window or tab Pre-owned \u00a32,750.00 or Best Offer Free collection in person Listed Nov 28 Miles: 165,000 Brand: Volkswagen mieczyslaw1968 0% positive (651) derosnopS",
+      "url": "https://www.ebay.co.uk/itm/267857050542",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "43633dc92c9a",
+      "fingerprint": "URL-43633DC92C9A",
+      "vrm": "LHD-UK",
+      "title": "2017 \u0160koda Rapid Spaceback 1.2 TSI | LEFT-HAND DRIVE | 71,000 Miles | HPI Clear",
+      "meta": "2017 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 7200,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/YdQAAeSwkONrCEm8/s-l500.webp",
+      "flags": [],
+      "notes": "2017 \u0160koda Rapid Spaceback 1.2 TSI | LEFT-HAND DRIVE | 71,000 Miles | HPI Clear Opens in a new window or tab Pre-owned \u00a37,200.00 Classified Ad with Best Offer Free collection in person Listed Nov 26 Miles: 71,000 Brand: \u0160koda janis52 100% positive (3) derosnopS",
+      "url": "https://www.ebay.co.uk/itm/147699209308",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "d07d032c515c",
+      "fingerprint": "URL-D07D032C515C",
+      "vrm": "LHD-UK",
+      "title": "Left Hand Drive Fiat Doblo 1.6D Easy MJet. 7 seater. 2019 UK REG. LHD.",
+      "meta": "2019 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 9995,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/WIAAAeSwSCFrCDak/s-l500.webp",
+      "flags": [],
+      "notes": "Left Hand Drive Fiat Doblo 1.6D Easy MJet. 7 seater.  2019 UK REG. LHD. Opens in a new window or tab Pre-owned \u00a39,995.00 Classified Ad with Best Offer Free collection in person Listed Nov 26 Miles: 83,000 Brand: Fiat onwheelsltd 100% positive (471) derosnopS",
+      "url": "https://www.ebay.co.uk/itm/168888373884",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "4e70a4a037ac",
+      "fingerprint": "URL-4E70A4A037AC",
+      "vrm": "LHD-UK",
+      "title": "Toyota Tundra 2018 4X4 Automatic Transmission Left-Hand Car Drive 4WD",
+      "meta": "2018 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 17500,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/46YAAeSwynBrB11j/s-l500.webp",
+      "flags": [],
+      "notes": "Toyota Tundra 2018 4X4 Automatic Transmission Left-Hand Car Drive 4WD Opens in a new window or tab Pre-owned \u00a317,500.00 or Best Offer Free collection in person 38 watchers Listed Nov 25 Brand: Toyota husaelsheban0 0% positive (0) derosnopS",
+      "url": "https://www.ebay.co.uk/itm/117542358690",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "e6c38bd316b4",
+      "fingerprint": "URL-E6C38BD316B4",
+      "vrm": "LHD-UK",
+      "title": "2015 Citroen Grand C4 Picasso 1.6 e-HDi 115 Exclusive+ 5dr ETG6 LEFT HAND DRIVE",
+      "meta": "2015 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 5495,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/9oYAAeSwaDRrB1fc/s-l500.webp",
+      "flags": [
+        {
+          "code": "NO_V5C",
+          "label": "Foreign / No UK V5C",
+          "severity": "amber"
+        }
+      ],
+      "notes": "2015 Citroen Grand C4 Picasso 1.6 e-HDi 115 Exclusive+ 5dr ETG6 LEFT HAND DRIVE Opens in a new window or tab Spanish registered left have drive..7 seater..Auto Pre-owned \u00a35,495.00 Classified Ad Free collection in person Listed Nov 25 Miles: 110,000 Brand: Citro\u00ebn 5a_auto 100% positive (460) derosnop",
+      "url": "https://www.ebay.co.uk/itm/880152866241",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "b2dda05b3d5c",
+      "fingerprint": "URL-B2DDA05B3D5C",
+      "vrm": "LHD-UK",
+      "title": "Ford Focus 1.6 TDCi Edge ECOnetic 5dr LEFT HAND DRIVE Estate Diesel Manual",
+      "meta": "2016 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 2795,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/3uwAAeSwgf9rB1fb/s-l500.webp",
+      "flags": [],
+      "notes": "Ford Focus 1.6 TDCi Edge ECOnetic 5dr LEFT HAND DRIVE Estate Diesel Manual Opens in a new window or tab Left hand drive..Drives very well..Spacious estate Pre-owned \u00a32,795.00 Classified Ad Free collection in person Listed Nov 25 Miles: 113,000 Brand: Ford 5a_auto 100% positive (460) derosnopS",
+      "url": "https://www.ebay.co.uk/itm/880152866203",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "666a0cbf43ad",
+      "fingerprint": "URL-666A0CBF43AD",
+      "vrm": "LHD-UK",
+      "title": "2009 Peugeot 207 LHD left hand drive 20k miles",
+      "meta": "2009 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 2495,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/RQsAAeSw49lrB1cd/s-l500.webp",
+      "flags": [],
+      "notes": "2009 Peugeot 207 LHD left hand drive 20k miles Opens in a new window or tab Pre-owned \u00a32,495.00 Classified Ad Free collection in person Listed Nov 25 Miles: 20,000 Brand: Peugeot seskins123 100% positive (1.4K) derosnopS",
+      "url": "https://www.ebay.co.uk/itm/227632314560",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "6c30f1881a40",
+      "fingerprint": "URL-6C30F1881A40",
+      "vrm": "LHD-UK",
+      "title": "2015 Jeep Wrangler Unlimited 3.6 V6 Sport JK LHD SUV Petrol Automatic",
+      "meta": "2015 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 19995,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/-tEAAeSwEaJrDbkF/s-l500.webp",
+      "flags": [],
+      "notes": "2015 Jeep Wrangler Unlimited 3.6 V6 Sport JK LHD SUV Petrol Automatic Opens in a new window or tab Pre-owned \u00a319,995.00 Classified Ad Free collection in person Listed Nov 25 Miles: 96,000 Brand: Jeep enzo-cars-vans 100% positive (766) derosnopS",
+      "url": "https://www.ebay.co.uk/itm/820397565842",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "559c3c3a4b6c",
+      "fingerprint": "URL-559C3C3A4B6C",
+      "vrm": "LHD-UK",
+      "title": "Ford B-MAX 1.6 Ti-VCT POWERSHIFT AUTO EURO 6 (s/s) 5DR PETROL LHD Hatchback Petr",
+      "meta": "2016 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 8995,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/HI4AAeSw18xrCCTh/s-l500.webp",
+      "flags": [
+        {
+          "code": "NO_V5C",
+          "label": "Foreign / No UK V5C",
+          "severity": "amber"
+        }
+      ],
+      "notes": "Ford B-MAX 1.6 Ti-VCT POWERSHIFT AUTO EURO 6 (s/s) 5DR PETROL LHD Hatchback Petr Opens in a new window or tab FULL SERVICE HISTORY + LEFT HAND DRIVE FRENCH REG Pre-owned \u00a38,995.00 Classified Ad Free collection in person Listed Nov 25 Miles: 43,000 Brand: Ford cheshamlhd164 100% positive (42) derosno",
+      "url": "https://www.ebay.co.uk/itm/900121355500",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "58acabcf1724",
+      "fingerprint": "URL-58ACABCF1724",
+      "vrm": "LHD-UK",
+      "title": "Ford Ka+ 1.2 Ti-VCT ZETEC EURO6 (s/s) 5DR UK REG LEFT HAND DRIVE Hatchback Petro",
+      "meta": "2016 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 4995,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/NSMAAeSwkcZrBwqG/s-l500.webp",
+      "flags": [],
+      "notes": "Ford Ka+ 1.2 Ti-VCT ZETEC EURO6 (s/s) 5DR UK REG LEFT HAND DRIVE Hatchback Petro Opens in a new window or tab FULL DOCUMENTED SERVICE HISTORY + LEFT HAND DRIVE Pre-owned \u00a34,995.00 Classified Ad Free collection in person Listed Nov 25 Miles: 77,000 Brand: Ford cheshamlhd164 100% positive (42) derosno",
+      "url": "https://www.ebay.co.uk/itm/900121303989",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "d9d8806d6816",
+      "fingerprint": "URL-D9D8806D6816",
+      "vrm": "LHD-UK",
+      "title": "Opel Zafira 1.7CDTi ecoFLEX 7 SEATER 5DR SPANISH REG LEFT HAND DRIVE MPV Diesel",
+      "meta": "2016 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 6995,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/QBcAAeSw-3FrBwZP/s-l500.webp",
+      "flags": [
+        {
+          "code": "NO_V5C",
+          "label": "Foreign / No UK V5C",
+          "severity": "amber"
+        }
+      ],
+      "notes": "Opel Zafira 1.7CDTi ecoFLEX 7 SEATER 5DR SPANISH REG LEFT HAND DRIVE MPV Diesel Opens in a new window or tab FULL HISTORY + SPANISH REG + LEFT HAND DRIVE Pre-owned \u00a36,995.00 Classified Ad Free collection in person Listed Nov 25 Miles: 66,000 Brand: Opel cheshamlhd164 100% positive (42) derosnopS",
+      "url": "https://www.ebay.co.uk/itm/900121278194",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "db7b22a76353",
+      "fingerprint": "URL-DB7B22A76353",
+      "vrm": "LHD-UK",
+      "title": "2023 Peugeot 3008 1.2 GT e-DSC6 AUTO 5DR EURO 6(s/s) LEFT HAND DRIVE UK REG SUV",
+      "meta": "2023 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 18995,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/TYgAAeSwsYFrBpKN/s-l500.webp",
+      "flags": [],
+      "notes": "2023 Peugeot 3008 1.2 GT e-DSC6 AUTO 5DR EURO 6(s/s) LEFT HAND DRIVE UK REG SUV Opens in a new window or tab FULL HISTORY+AUTO+HYBRID+LEFT HAND DRIVE Pre-owned \u00a318,995.00 Classified Ad Free collection in person Listed Nov 25 Miles: 30,000 Brand: Peugeot cheshamlhd164 100% positive (42) derosnopS",
+      "url": "https://www.ebay.co.uk/itm/900120107594",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "a6c1dc4cab75",
+      "fingerprint": "URL-A6C1DC4CAB75",
+      "vrm": "LHD-UK",
+      "title": "2025 Dacia Bigster 1.2 TCe MHEV MILD HYBRID EURO 6 (s/s) LEFT HAND DRIVE UK REG",
+      "meta": "2025 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 22995,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/6tkAAeSwtzFrBpKA/s-l500.webp",
+      "flags": [],
+      "notes": "2025 Dacia Bigster  1.2 TCe MHEV MILD HYBRID EURO 6 (s/s) LEFT HAND DRIVE UK REG Opens in a new window or tab 9000 MILES + PNE OWNER + LEFT HAND DRIVE + UK REG Pre-owned \u00a322,995.00 Classified Ad Free collection in person Listed Nov 25 Miles: 9,000 Brand: Dacia cheshamlhd164 100% positive (42) derosn",
+      "url": "https://www.ebay.co.uk/itm/900120106617",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "e58b43eb2636",
+      "fingerprint": "URL-E58B43EB2636",
+      "vrm": "LHD-UK",
+      "title": "2020 Ford Puma 1.0T ECOBOOST MHEV TITANIUM FIRST EDITION 5DR LHD Hatchback Petro",
+      "meta": "2020 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 11695,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/P1AAAeSwUfdrBpJ7/s-l500.webp",
+      "flags": [],
+      "notes": "2020 Ford Puma 1.0T ECOBOOST MHEV TITANIUM FIRST EDITION 5DR LHD Hatchback Petro Opens in a new window or tab 17000 MILES + ONE OWNER + LEFT HAND DRIVE Pre-owned \u00a311,695.00 Classified Ad Free collection in person Listed Nov 25 Miles: 17,000 Brand: Ford cheshamlhd164 100% positive (42) derosnopS",
+      "url": "https://www.ebay.co.uk/itm/900120106625",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "95c38aba8861",
+      "fingerprint": "URL-95C38ABA8861",
+      "vrm": "LHD-UK",
+      "title": "2018 Peugeot 208 1.2 PURE TECH ALLURE EURO 6 (s/s) 5DR PETROL MANUAL LHD Hatchba",
+      "meta": "2018 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 7795,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/RTQAAeSwwYVrBpJ8/s-l500.webp",
+      "flags": [],
+      "notes": "2018 Peugeot 208 1.2 PURE TECH ALLURE EURO 6 (s/s) 5DR PETROL MANUAL LHD Hatchba Opens in a new window or tab ONE OWNER + 29000 MILES + PETROL + LEFT HAND DRIVE Pre-owned \u00a37,795.00 Classified Ad Free collection in person Listed Nov 25 Miles: 29,000 Brand: Peugeot cheshamlhd164 100% positive (42) der",
+      "url": "https://www.ebay.co.uk/itm/900120106634",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "087223cccc5b",
+      "fingerprint": "URL-087223CCCC5B",
+      "vrm": "LHD-UK",
+      "title": "MINI Cooper ONE TURBO PETROL 5 SEATER 6 SPEED MANUAL LEFT HAND DRIVE Hatchback P",
+      "meta": "2016 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 8995,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/XGUAAeSwUatrBpJh/s-l500.webp",
+      "flags": [
+        {
+          "code": "NO_V5C",
+          "label": "Foreign / No UK V5C",
+          "severity": "amber"
+        }
+      ],
+      "notes": "MINI Cooper ONE TURBO PETROL 5 SEATER 6 SPEED MANUAL LEFT HAND DRIVE Hatchback P Opens in a new window or tab PETROL + SPANISH REG + LEFT HAND DRIVE Pre-owned \u00a38,995.00 Classified Ad Free collection in person Listed Nov 25 Miles: 78,000 Brand: Mini cheshamlhd164 100% positive (42) derosnopS",
+      "url": "https://www.ebay.co.uk/itm/900120105692",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "687d459f0ee5",
+      "fingerprint": "URL-687D459F0EE5",
+      "vrm": "LHD-UK",
+      "title": "2010 Citroen DS3 1.6 THP 16V 165 DSport 3dr + LHD + LEFT HAND DRIVE Hatchback Pe",
+      "meta": "2010 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 1500,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/WPgAAeSwwYVrDqze/s-l500.webp",
+      "flags": [],
+      "notes": "2010 Citroen DS3 1.6 THP 16V 165 DSport 3dr + LHD + LEFT HAND DRIVE Hatchback Pe Opens in a new window or tab Pre-owned \u00a31,500.00 Classified Ad Free collection in person Listed Nov 24 Miles: 84,994 Brand: Citro\u00ebn ajvans 100% positive (433) derosnopS",
+      "url": "https://www.ebay.co.uk/itm/960239183048",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "40ec36c01f30",
+      "fingerprint": "URL-40EC36C01F30",
+      "vrm": "LHD-UK",
+      "title": "2011 Citroen C3 Picasso 1.6 VTi Exclusive 5dr - LHD - French registered MPV Petr",
+      "meta": "2011 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 3495,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/c9cAAeSwGIhrDqzc/s-l500.webp",
+      "flags": [
+        {
+          "code": "NO_V5C",
+          "label": "Foreign / No UK V5C",
+          "severity": "amber"
+        }
+      ],
+      "notes": "2011 Citroen C3 Picasso 1.6 VTi Exclusive 5dr - LHD - French registered MPV Petr Opens in a new window or tab Pre-owned \u00a33,495.00 Classified Ad Free collection in person Listed Nov 24 Miles: 128,544 Brand: Citro\u00ebn ajvans 100% positive (433) derosnopS",
+      "url": "https://www.ebay.co.uk/itm/960239183049",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "9fce10e48d21",
+      "fingerprint": "URL-9FCE10E48D21",
+      "vrm": "LHD-UK",
+      "title": "2020 Citroen C3 Aircross 1.2 PureTech 130 EAT6 Auto - LHD - French registered Ha",
+      "meta": "2020 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 6995,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/nW4AAeSwT1ZrDqxc/s-l500.webp",
+      "flags": [
+        {
+          "code": "NO_V5C",
+          "label": "Foreign / No UK V5C",
+          "severity": "amber"
+        }
+      ],
+      "notes": "2020 Citroen C3 Aircross 1.2 PureTech 130 EAT6 Auto - LHD - French registered Ha Opens in a new window or tab Pre-owned \u00a36,995.00 Classified Ad Free collection in person Listed Nov 24 Miles: 67,000 Brand: Citro\u00ebn ajvans 100% positive (433) derosnopS",
+      "url": "https://www.ebay.co.uk/itm/960239183045",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "5ff13c31d15e",
+      "fingerprint": "URL-5FF13C31D15E",
+      "vrm": "LHD-UK",
+      "title": "2014 Dacia Duster 1.5 dCi 110 Ambiance 5dr - LHD - French registered 4x4 Diesel",
+      "meta": "2014 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 3495,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/~IEAAeSwUxlrDqmO/s-l500.webp",
+      "flags": [
+        {
+          "code": "NO_V5C",
+          "label": "Foreign / No UK V5C",
+          "severity": "amber"
+        }
+      ],
+      "notes": "2014 Dacia Duster 1.5 dCi 110 Ambiance 5dr - LHD - French registered 4x4 Diesel Opens in a new window or tab Pre-owned \u00a33,495.00 Classified Ad Free collection in person Listed Nov 24 Miles: 129,200 Brand: Dacia ajvans 100% positive (433) derosnopS",
+      "url": "https://www.ebay.co.uk/itm/960239175164",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "c1971f6db423",
+      "fingerprint": "URL-C1971F6DB423",
+      "vrm": "LHD-UK",
+      "title": "2011 Ford Grand C-Max 1.6 TDCi 7 Seater - LHD - Portuguese registered MPV Diesel",
+      "meta": "2011 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 5995,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/l9QAAeSwAg9rDqln/s-l500.webp",
+      "flags": [
+        {
+          "code": "NO_V5C",
+          "label": "Foreign / No UK V5C",
+          "severity": "amber"
+        }
+      ],
+      "notes": "2011 Ford Grand C-Max 1.6 TDCi 7 Seater - LHD - Portuguese registered MPV Diesel Opens in a new window or tab Pre-owned \u00a35,995.00 Classified Ad Free collection in person Listed Nov 24 Miles: 165,950 Brand: Ford ajvans 100% positive (433) derosnopS",
+      "url": "https://www.ebay.co.uk/itm/960239174705",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "509fe00b1325",
+      "fingerprint": "URL-509FE00B1325",
+      "vrm": "LHD-UK",
+      "title": "LHD 2013 [62] BMW X5M 4.4 V8 PETROL AUTO LCI [5DR] SUV BLUE LEFT HAND DRIVE",
+      "meta": "2013 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 13995,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/SPEAAeSwhaRrBdkC/s-l500.webp",
+      "flags": [],
+      "notes": "LHD 2013 [62] BMW X5M 4.4 V8 PETROL AUTO LCI [5DR] SUV BLUE LEFT HAND DRIVE Opens in a new window or tab ONLY 70K + MASSIVE SPEC + PANO + HUD + FSH + LHD/UK REG Pre-owned \u00a313,995.00 Classified Ad with Best Offer Free collection in person Listed Nov 23 Miles: 70,000 Brand: BMW bucks-apex-automotive 1",
+      "url": "https://www.ebay.co.uk/itm/377670952445",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "a246623629a7",
+      "fingerprint": "URL-A246623629A7",
+      "vrm": "LHD-UK",
+      "title": "2023 Toyota Aygo X 1.0 VVT-i EXCLUSIVE X-SHIFT EURO 6 (s/s) LEFT HAND DRIVE SPAN",
+      "meta": "2023 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 16995,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/gDcAAeSwBQprBH92/s-l500.webp",
+      "flags": [],
+      "notes": "2023 Toyota Aygo X 1.0 VVT-i EXCLUSIVE X-SHIFT EURO 6 (s/s) LEFT HAND DRIVE SPAN Opens in a new window or tab FULL HISTORY + ONE OWNER + AUTO + PETROL + LHD Pre-owned \u00a316,995.00 Classified Ad Free collection in person Listed Nov 23 Miles: 8,000 Brand: Toyota cheshamlhd164 100% positive (42) derosnop",
+      "url": "https://www.ebay.co.uk/itm/900115650582",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "c52bc50de5c0",
+      "fingerprint": "URL-C52BC50DE5C0",
+      "vrm": "LHD-UK",
+      "title": "LAND ROVER RANGE ROVER EVOQUE 2.2 TD4 HSE DYNAMIC 4WD - LHD LEFT HAND DRIVE",
+      "meta": "2014 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 11995,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/zysAAeSw-4ZrBFx4/s-l500.webp",
+      "flags": [],
+      "notes": "LAND ROVER RANGE ROVER EVOQUE 2.2 TD4 HSE DYNAMIC 4WD - LHD LEFT HAND DRIVE Opens in a new window or tab 2014 UK REG / 74K FSH / HIGH SPEC / SAT NAV / CAMERA Pre-owned \u00a311,995.00 Classified Ad Free collection in person Listed Nov 23 Miles: 74,000 Brand: Land Rover the_motoring_team 100% positive (29",
+      "url": "https://www.ebay.co.uk/itm/840159173210",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "a5668658cf5c",
+      "fingerprint": "URL-A5668658CF5C",
+      "vrm": "LHD-UK",
+      "title": "BMW X5 3.0D xDrive 7 seat xLine Plus MHEV LHD Spanish IN Spain, Left Hand Drive",
+      "meta": "2016 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 59950,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/PukAAeSwkONrDE7I/s-l500.webp",
+      "flags": [],
+      "notes": "BMW X5 3.0D xDrive 7 seat xLine Plus MHEV LHD  Spanish IN Spain, Left Hand Drive Opens in a new window or tab Pre-owned \u00a359,950.00 Classified Ad Free collection in person Listed Nov 23 Miles: 23,898 Brand: BMW brindersehmi 100% positive (61) derosnopS",
+      "url": "https://www.ebay.co.uk/itm/128212518744",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "a5fa4b105ae4",
+      "fingerprint": "URL-A5FA4B105AE4",
+      "vrm": "LHD-UK",
+      "title": "BMW 750i Left Hand Petrol Auto",
+      "meta": "2011 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 10995,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/BHUAAeSwGlVrBD6y/s-l500.webp",
+      "flags": [],
+      "notes": "BMW 750i Left Hand Petrol Auto Opens in a new window or tab LEFT HAND DRIVE 2011 Pre-owned \u00a310,995.00 Classified Ad with Best Offer Free collection in person Listed Nov 23 Miles: 75,000 Brand: BMW moby4210 98.5% positive (1.1K) derosnopS",
+      "url": "https://www.ebay.co.uk/itm/307297339115",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "e7b3a6b90485",
+      "fingerprint": "URL-E7B3A6B90485",
+      "vrm": "LHD-UK",
+      "title": "VW Golf Mk2 Country LHD 20V Turbo Syncro",
+      "meta": "2016 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 15995,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/f~AAAeSwzGprAvj~/s-l500.webp",
+      "flags": [],
+      "notes": "VW Golf Mk2 Country LHD 20V Turbo Syncro Opens in a new window or tab Pre-owned \u00a315,995.00 Classified Ad with Best Offer Free collection in person Listed Nov 22 Brand: Volkswagen 5yko 100% positive (1.2K) derosnopS",
+      "url": "https://www.ebay.co.uk/itm/137952734596",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "8e25fd352274",
+      "fingerprint": "URL-8E25FD352274",
+      "vrm": "LHD-UK",
+      "title": "2020 McLaren 720S 4.0T V8 COUPE 2dr Petrol SSG LHD (720 ps)",
+      "meta": "2020 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 159995,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/QPsAAeSwIQFrAiBE/s-l500.webp",
+      "flags": [
+        {
+          "code": "NO_V5C",
+          "label": "Foreign / No UK V5C",
+          "severity": "amber"
+        }
+      ],
+      "notes": "2020 McLaren 720S 4.0T V8 COUPE 2dr Petrol SSG LHD (720 ps) Opens in a new window or tab LHD/GERMAN REGISTRATION/ Pre-owned \u00a3159,995.00 Classified Ad with Best Offer Free collection in person Listed Nov 21 Miles: 18,000 Brand: McLaren pressty0 100% positive (58) derosnopS",
+      "url": "https://www.ebay.co.uk/itm/168878709079",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "5304a833ba05",
+      "fingerprint": "URL-5304A833BA05",
+      "vrm": "LHD-UK",
+      "title": "2023 Lamborghini Urus S 4.0 V8 BiTurbo LHD TOP SPEC",
+      "meta": "2023 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 199995,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/Jn8AAeSwBIxrAhiA/s-l500.webp",
+      "flags": [
+        {
+          "code": "NO_V5C",
+          "label": "Foreign / No UK V5C",
+          "severity": "amber"
+        }
+      ],
+      "notes": "2023 Lamborghini Urus S 4.0 V8 BiTurbo LHD TOP SPEC Opens in a new window or tab LHD/60th ANNIVERSARY EDITION/ EU REGISTRATION Pre-owned \u00a3199,995.00 Classified Ad with Best Offer Free collection in person Listed Nov 21 Miles: 10,000 Brand: Lamborghini pressty0 100% positive (58) derosnopS",
+      "url": "https://www.ebay.co.uk/itm/168878679881",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "6eb00bd28a4e",
+      "fingerprint": "URL-6EB00BD28A4E",
+      "vrm": "LHD-UK",
+      "title": "VOLKSWAGEN GOLF GTI 2.0 T FSI PETROL MANUAL 2006 [55] BLACK - LEFT HAND DRIVE",
+      "meta": "2006 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 7990,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/4bgAAeSwwLprAeZ~/s-l500.webp",
+      "flags": [],
+      "notes": "VOLKSWAGEN GOLF GTI 2.0 T FSI PETROL MANUAL 2006 [55] BLACK - LEFT HAND DRIVE Opens in a new window or tab ONLY 55K + 1 OWNER + FULL HISTORY + LHD + SUNROOF Pre-owned \u00a37,990.00 Classified Ad with Best Offer Free collection in person Listed Nov 21 Miles: 55,000 Brand: Volkswagen adp1_32 95% positive ",
+      "url": "https://www.ebay.co.uk/itm/237197342415",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "159a18d7d25a",
+      "fingerprint": "URL-159A18D7D25A",
+      "vrm": "LHD-UK",
+      "title": "VW Golf 2.0 TDI Left Hand Drive LHD",
+      "meta": "2016 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 8000,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/VsoAAeSwS0trAcFX/s-l500.webp",
+      "flags": [],
+      "notes": "VW Golf 2.0 TDI Left Hand Drive LHD Opens in a new window or tab Pre-owned \u00a38,000.00 Classified Ad with Best Offer Free collection in person Listed Nov 21 Miles: 94,000 Brand: Volkswagen sturkuk 0% positive (135) derosnopS",
+      "url": "https://www.ebay.co.uk/itm/128223179926",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "67d468e63b5a",
+      "fingerprint": "URL-67D468E63B5A",
+      "vrm": "LHD-UK",
+      "title": "2026 Ford Bronco Big Bend AWD Automatic LHD US Import SUV Petrol Automatic",
+      "meta": "2026 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 22995,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/kUgAAeSws0BrBERh/s-l500.webp",
+      "flags": [],
+      "notes": "2026 Ford Bronco Big Bend AWD Automatic LHD US Import SUV Petrol Automatic Opens in a new window or tab UK registered, Delivery miles, LHD, Compact SUV Pre-owned \u00a322,995.00 Classified Ad Free collection in person Listed Nov 21 Miles: 100 Brand: Ford thackraycarsales 100% positive (1K) derosnopS",
+      "url": "https://www.ebay.co.uk/itm/327468540584",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "c53c1e7fa4cf",
+      "fingerprint": "URL-C53C1E7FA4CF",
+      "vrm": "LHD-UK",
+      "title": "2026 Ford Bronco Big Bend AWD Automatic LHD US Import SUV Petrol Automatic",
+      "meta": "2026 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 22995,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/jdcAAeSwAjRrAa8K/s-l500.webp",
+      "flags": [],
+      "notes": "2026 Ford Bronco Big Bend AWD Automatic LHD US Import SUV Petrol Automatic Opens in a new window or tab UK registered, Delivery miles, LHD, Compact SUV Pre-owned \u00a322,995.00 Classified Ad Free collection in person Listed Nov 21 Miles: 600 Brand: Ford thackraycarsales 100% positive (1K) derosnopS",
+      "url": "https://www.ebay.co.uk/itm/327468459796",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "5f016f39209b",
+      "fingerprint": "URL-5F016F39209B",
+      "vrm": "LHD-UK",
+      "title": "2023 Mercedes-Benz V Class Marco Polo V250d Marco Polo G-Tronic LHD - UK REG",
+      "meta": "2023 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 49950,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/JjAAAeSwBBxrAYql/s-l500.webp",
+      "flags": [],
+      "notes": "NEW LOW PRICE 2023 Mercedes-Benz V Class Marco Polo V250d Marco Polo G-Tronic LHD -  UK REG Opens in a new window or tab LHD - LEFT HAND DRIVE Pre-owned \u00a349,950.00 Classified Ad Free collection in person Listed Nov 21 Miles: 44,000 Brand: Mercedes-Benz uk-specialist-watches 98.4% positive (378) dero",
+      "url": "https://www.ebay.co.uk/itm/147691136484",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "65e317fc7874",
+      "fingerprint": "URL-65E317FC7874",
+      "vrm": "LHD-UK",
+      "title": "2014 MERCEDES E300 3.5 PETROL AMG LINE 4 MATIC LEFT HAND DRIVE LOW MILEAGE",
+      "meta": "2014 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 14750,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/tFIAAeSw4m5rAN7~/s-l500.webp",
+      "flags": [],
+      "notes": "2014 MERCEDES E300 3.5 PETROL  AMG LINE 4 MATIC LEFT HAND DRIVE LOW MILEAGE Opens in a new window or tab Pre-owned \u00a314,750.00 or Best Offer Free collection in person 12 watchers Listed Nov 21 Miles: 34,000 Brand: Mercedes-Benz miroko-17 0% positive (0) derosnopS",
+      "url": "https://www.ebay.co.uk/itm/920192697012",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "5fa7079d5d26",
+      "fingerprint": "URL-5FA7079D5D26",
+      "vrm": "LHD-UK",
+      "title": "Car for Sale - Left Hand Drive - Jeep Gladiator 3.6L RUBICON",
+      "meta": "2016 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 39999,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/x6QAAeSw0w9rAFKW/s-l500.webp",
+      "flags": [],
+      "notes": "Car for Sale - Left Hand Drive - Jeep Gladiator 3.6L RUBICON Opens in a new window or tab Pre-owned \u00a339,999.00 Classified Ad with Best Offer Free collection in person Listed Nov 20 Miles: 36,100 Brand: Jeep kriss_bo 100% positive (620) derosnopS",
+      "url": "https://www.ebay.co.uk/itm/840149454780",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "e13bba17cd2a",
+      "fingerprint": "URL-E13BBA17CD2A",
+      "vrm": "LHD-UK",
+      "title": "Renault Clio 1.5 dCi 90 Dynamique LEFT HAND DRIVE 5dr Hatchback Diesel Manual",
+      "meta": "2016 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 3295,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/ZT4AAeSw80RrAJ3O/s-l500.webp",
+      "flags": [
+        {
+          "code": "NO_V5C",
+          "label": "Foreign / No UK V5C",
+          "severity": "amber"
+        }
+      ],
+      "notes": "Renault Clio 1.5 dCi 90 Dynamique LEFT HAND DRIVE 5dr  Hatchback Diesel Manual Opens in a new window or tab Portuguese registered left hand drive..Estate Pre-owned \u00a33,295.00 Classified Ad Free collection in person Listed Nov 20 Miles: 150,000 Brand: Renault 5a_auto 100% positive (460) derosnopS",
+      "url": "https://www.ebay.co.uk/itm/880137803513",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
+    {
+      "id": "ef99ba9bc3cd",
+      "fingerprint": "URL-EF99BA9BC3CD",
+      "vrm": "LHD-UK",
+      "title": "LHD LEFT HAND DRIVE + 11/2018 PEUGEOT 3008 + 1.5 BLUE Hdi + 47k MILES",
+      "meta": "2018 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "askPrice": 8995,
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "image": "https://i.ebayimg.com/images/g/Xx4AAeSw0qJrDqL4/s-l500.webp",
+      "flags": [],
+      "notes": "LHD LEFT HAND DRIVE + 11/2018 PEUGEOT 3008 + 1.5 BLUE Hdi + 47k MILES Opens in a new window or tab FREE DELIVERY + LHD + APPOINT ONLY Pre-owned \u00a38,995.00 Classified Ad Free collection in person Listed 1d ago Miles: 47,000 Brand: Peugeot uklefthanddrive 100% positive (57) derosnopS",
+      "url": "https://www.ebay.co.uk/itm/327486680269",
+      "firstSeen": "2026-12-02T21:25:06.856972+00:00",
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
+    },
     {
       "id": "45ce1774b73c",
       "fingerprint": "URL-45CE1774B73C",
@@ -104,44 +968,6 @@
       "lastSeen": "2026-12-02T21:14:49.571997+00:00"
     },
     {
-      "id": "3dd0e5da0436",
-      "fingerprint": "URL-3DD0E5DA0436",
-      "vrm": "LHD-UK",
-      "title": "advert Toggle pictures left Toggle pictures right 1/9 Ford Mustang 4.6,",
-      "meta": "2005 \u00b7 Autotrader",
-      "town": "UK Nationwide",
-      "askPrice": 16000,
-      "platforms": [
-        "Autotrader"
-      ],
-      "sellerType": "private",
-      "image": "https://m.atcdn.co.uk/a/media/w480/d0dcfda815444ca5a02dc1fafb1c12a1.jpg",
-      "flags": [],
-      "notes": "Private seller Image not available Image not available Image not available Image not available Loading... Loading... Save advert Toggle pictures left Toggle pictures right 1/9 Ford Mustang 4.6, \u00a316,000 4.6 52,300 miles 2005 (05 reg) \u00a316,000 Dealer location Gloucester (76 miles)",
-      "url": "https://www.autotrader.co.uk/car-details/202611218107674",
-      "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
-    },
-    {
-      "id": "7cfc3316ddfe",
-      "fingerprint": "URL-7CFC3316DDFE",
-      "vrm": "LHD-UK",
-      "title": "advert Toggle pictures left Toggle pictures right 1/10 Ariel Atom 2.0,",
-      "meta": "2006 \u00b7 Autotrader",
-      "town": "UK Nationwide",
-      "askPrice": 23995,
-      "platforms": [
-        "Autotrader"
-      ],
-      "sellerType": "private",
-      "image": "https://m.atcdn.co.uk/a/media/w480/a0cab93168464314bd3eb6fdb5ce2f21.jpg",
-      "flags": [],
-      "notes": "Private seller Image not available Image not available Image not available Image not available Loading... Loading... Save advert Toggle pictures left Toggle pictures right 1/10 Ariel Atom 2.0, \u00a323,995 2.0 22,000 miles 2006 (06 reg) \u00a323,995 Dealer location Loughborough (90 miles)",
-      "url": "https://www.autotrader.co.uk/car-details/202611218104693",
-      "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
-    },
-    {
       "id": "6c043e0892a0",
       "fingerprint": "URL-6C043E0892A0",
       "vrm": "LHD-UK",
@@ -199,25 +1025,6 @@
       "lastSeen": "2026-12-02T21:14:49.571997+00:00"
     },
     {
-      "id": "3082749e937e",
-      "fingerprint": "URL-3082749E937E",
-      "vrm": "LHD-UK",
-      "title": "advert Toggle pictures left Toggle pictures right 1/18 Ford Bronco OUTER BANKS 60TH ANNIVERSARY",
-      "meta": "2026 \u00b7 Autotrader",
-      "town": "UK Nationwide",
-      "askPrice": 76430,
-      "platforms": [
-        "Autotrader"
-      ],
-      "sellerType": "private",
-      "image": "https://m.atcdn.co.uk/a/media/w480/acc3b4367b914c409aff3d213577a2ac.jpg",
-      "flags": [],
-      "notes": "Private seller Image not available Image not available Loading... Loading... Save advert Toggle pictures left Toggle pictures right 1/18 Ford Bronco OUTER BANKS 60TH ANNIVERSARY 2.7, \u00a376,430 OUTER BANKS 60TH ANNIVERSARY 2.7 MORE SMILES PER GALLON 500 miles 2026 (04 reg) \u00a376,430 Dealer location Derby",
-      "url": "https://www.autotrader.co.uk/car-details/202611167944977",
-      "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
-    },
-    {
       "id": "3aa64cee1124",
       "fingerprint": "URL-3AA64CEE1124",
       "vrm": "LHD-UK",
@@ -233,44 +1040,6 @@
       "flags": [],
       "notes": "Private seller Image not available Image not available Loading... Loading... Save advert Toggle pictures left Toggle pictures right 1/9 Hummer H3 3.7 V6 SE SUV 5dr Petrol Automatic (346 g/km, 244 bhp), \u00a315,200 3.7 V6 SE SUV 5dr Petrol Automatic (346 g/km, 244 bhp) 53,964 miles 2010 (59 reg) \u00a315,200 ",
       "url": "https://www.autotrader.co.uk/car-details/202611167944903",
-      "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
-    },
-    {
-      "id": "ed050594cf8a",
-      "fingerprint": "URL-ED050594CF8A",
-      "vrm": "LHD-UK",
-      "title": "advert Toggle pictures left Toggle pictures right 1/50 Chevrolet Astro STARCRAFT 4.3,",
-      "meta": "2006 \u00b7 Autotrader",
-      "town": "UK Nationwide",
-      "askPrice": 6750,
-      "platforms": [
-        "Autotrader"
-      ],
-      "sellerType": "private",
-      "image": "https://m.atcdn.co.uk/a/media/w480/80bba42e8aa9490f95bf5568b444e1ec.jpg",
-      "flags": [],
-      "notes": "Private seller Image not available Image not available Loading... Loading... Save advert Toggle pictures left Toggle pictures right 1/50 Chevrolet Astro STARCRAFT 4.3, \u00a36,750 STARCRAFT 4.3 stunning Chevrolet GMC 51,000 miles 2006 (N reg) \u00a36,750 Dealer location Waterlooville (51 miles)",
-      "url": "https://www.autotrader.co.uk/car-details/202611147914621",
-      "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
-    },
-    {
-      "id": "7fd796b8b82d",
-      "fingerprint": "URL-7FD796B8B82D",
-      "vrm": "LHD-UK",
-      "title": "advert Toggle pictures left Toggle pictures right 1/22 Ford Mustang 3.7,",
-      "meta": "2014 \u00b7 Autotrader",
-      "town": "UK Nationwide",
-      "askPrice": 16995,
-      "platforms": [
-        "Autotrader"
-      ],
-      "sellerType": "private",
-      "image": "https://m.atcdn.co.uk/a/media/w480/8b35a1540c1440029e632451c3ee535c.jpg",
-      "flags": [],
-      "notes": "Private seller Image not available Image not available Loading... Loading... Save advert Toggle pictures left Toggle pictures right 1/22 Ford Mustang 3.7, \u00a316,995 3.7 53,000 miles 2014 (63 reg) \u00a316,995 Dealer location Epping (28 miles)",
-      "url": "https://www.autotrader.co.uk/car-details/202611147903134",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
       "lastSeen": "2026-12-02T21:14:49.571997+00:00"
     },
@@ -424,7 +1193,7 @@
       "notes": "Featured 1/ 14 Left hand drive BMW X5, 3.0L petrol, Automatic, Fully loaded. UK reg LK61 UBL 2012 78,315 miles Trade Petrol 3,000 cc Brentwood, Essex \u00a3 8,500 ( No VAT ) Finance from \u00a3 179 pm",
       "url": "https://www.gumtree.com/p/bmw/left-hand-drive-bmw-x5-3.0l-petrol-automatic-fully-loaded.-uk-reg-lk61-ubl/1510490723",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "9aa4b298d427",
@@ -443,7 +1212,7 @@
       "notes": "1/ 12 LEFT HAND DRIVE 2011 FORD C MAX 1.6DCI MANUAL DEUTCH REG 140K MILES LHD 2011 140,000 miles Trade Diesel 1,560 cc Chesham, Buckinghamshire \u00a3 2,995 Finance from \u00a3 63 pm",
       "url": "https://www.gumtree.com/p/ford/left-hand-drive-2011-ford-c-max-1.6dci-manual-deutch-reg-140k-miles-lhd/1805615917",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "04fc716e572f",
@@ -468,7 +1237,7 @@
       "notes": "1/ 18 LEFT HAND DRIVE 2013 RENAULT SCENIC 1.5DCI DIESEL AUTO FRENCH REG 85K MILES LHD 2013 85,000 miles Trade Diesel 1,461 cc Chesham, Buckinghamshire \u00a3 5,995 Finance from \u00a3 126 pm",
       "url": "https://www.gumtree.com/p/renault/left-hand-drive-2013-renault-scenic-1.5dci-diesel-auto-french-reg-85k-miles-lhd/1805616212",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "bcd56ec0ff44",
@@ -493,7 +1262,7 @@
       "notes": "1/ 16 LEFT HAND DRIVE 2023 PEUGEOT 208 1.2 PETROL HYBRID 45K MILES BELGIUM REG LHD 2023 45,000 miles Trade Petrol 1,199 cc Chesham, Buckinghamshire \u00a3 9,995 Finance from \u00a3 210 pm",
       "url": "https://www.gumtree.com/p/peugeot/left-hand-drive-2023-peugeot-208-1.2-petrol-hybrid-45k-miles-belgium-reg-lhd/1805615947",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "b1d77b947ead",
@@ -512,7 +1281,7 @@
       "notes": "1/ 14 LEFT HAND DRIVE 2021 TOYOTA AYGO 1.0 VVT-i X-CLUSIV 16K MILES ITALIAN REG LHD 2021 16,000 miles Trade Petrol 998 cc Chesham, Buckinghamshire \u00a3 8,995 Finance from \u00a3 189 pm",
       "url": "https://www.gumtree.com/p/toyota/left-hand-drive-2021-toyota-aygo-1.0-vvt-i-x-clusiv-16k-miles-italian-reg-lhd/1805616438",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "03f326869ffd",
@@ -537,7 +1306,7 @@
       "notes": "1/ 19 LEFT HAND DRIVE 2018 RENAULT SCENIC 1.6DCI DYNAMIQUE NAV FRENCH REG 85K MILE LHD 2018 85,000 miles Trade Diesel 1,600 cc Chesham, Buckinghamshire \u00a3 9,995 Finance from \u00a3 210 pm",
       "url": "https://www.gumtree.com/p/renault/left-hand-drive-2018-renault-scenic-1.6dci-dynamique-nav-french-reg-85k-mile-lhd/1805615918",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "b9bc32da327f",
@@ -556,7 +1325,7 @@
       "notes": "1/ 15 LEFT HAND DRIVE 2012 AUDI A4 AVANT S LINE 2.0TFSI QUATTRO SWISS REG 63K MILES 2012 63,000 miles Trade Petrol 1,984 cc Chesham, Buckinghamshire \u00a3 8,995 Finance from \u00a3 189 pm",
       "url": "https://www.gumtree.com/p/audi/left-hand-drive-2012-audi-a4-avant-s-line-2.0tfsi-quattro-swiss-reg-63k-miles/1805616433",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "2e28a6e17e2c",
@@ -575,7 +1344,7 @@
       "notes": "1/ 21 2020 Skoda Octavia 1.6 TDI SE TECHNOLOGY ESTATE EURO 6 (s/s) 5DR LEFT HAND DRIVE Estate Diesel Ma... 2020 178,000 miles Trade Diesel 1,598 cc Chesham, Buckinghamshire \u00a3 7,995 Finance from \u00a3 168 pm",
       "url": "https://www.gumtree.com/p/skoda/2020-skoda-octavia-1.6-tdi-se-technology-estate-euro-6-s-s-5dr-left-hand-drive-estate-diesel-ma.../1805093044",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "dc40a76ae6a8",
@@ -594,7 +1363,7 @@
       "notes": "1/ 14 LEFT HAND DRIVE 2018 SEAT ALHAMBRA 1.4 TSI AUTO 83K MILES 7 SEATER DEUTCH REG 2018 83,000 miles Trade Petrol 1,390 cc Chesham, Buckinghamshire \u00a3 11,995 Finance from \u00a3 252 pm",
       "url": "https://www.gumtree.com/p/seat/left-hand-drive-2018-seat-alhambra-1.4-tsi-auto-83k-miles-7-seater-deutch-reg/1805615951",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "c7996d21be18",
@@ -613,7 +1382,7 @@
       "notes": "1/ 20 LEFT HAND DRIVE 2018 MINI COUNTRYMAN COOPER S SPORT ALL4 SWISS REG PETROL AUTO 2018 34,000 miles Trade Petrol 1,995 cc Chesham, Buckinghamshire \u00a3 14,995 Finance from \u00a3 315 pm",
       "url": "https://www.gumtree.com/p/mini/left-hand-drive-2018-mini-countryman-cooper-s-sport-all4-swiss-reg-petrol-auto/1805615948",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "59dff5acb093",
@@ -632,7 +1401,7 @@
       "notes": "1/ 19 2012 Skoda Yeti 2.0 TDi AMBITION 5DR MANUAL LEFT HAND DRIVE UK REG Estate Diesel Manual 2012 190,000 miles Trade Diesel 1,968 cc Chesham, Buckinghamshire \u00a3 4,695 Finance from \u00a3 99 pm",
       "url": "https://www.gumtree.com/p/skoda/2012-skoda-yeti-2.0-tdi-ambition-5dr-manual-left-hand-drive-uk-reg-estate-diesel-manual/1805092871",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "ad2c74d9aab3",
@@ -651,7 +1420,7 @@
       "notes": "1/ 19 LEFT HAND DRIVE 2016 RANGE ROVER EVOQUE HSE DYNAMIC 2.0 PETROL UK REG AUTO 2016 39,000 miles Trade Petrol 1,997 cc Chesham, Buckinghamshire \u00a3 14,995 Finance from \u00a3 315 pm",
       "url": "https://www.gumtree.com/p/land-rover/left-hand-drive-2016-range-rover-evoque-hse-dynamic-2.0-petrol-uk-reg-auto/1805616232",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "6187d7c20a47",
@@ -670,7 +1439,7 @@
       "notes": "1/ 22 2014 Volkswagen Golf 1.6 TDI BLUEMOTION TECH SE DSG AUTOMATIC EURO 5 (s/s) 5DR LEFT HAND DRIVE Es... 2014 84,000 miles Trade Diesel 1,598 cc Chesham, Buckinghamshire \u00a3 8,695 Finance from \u00a3 183 pm",
       "url": "https://www.gumtree.com/p/volkswagen/2014-volkswagen-golf-1.6-tdi-bluemotion-tech-se-dsg-automatic-euro-5-s-s-5dr-left-hand-drive-es.../1805092870",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "59e81171a768",
@@ -689,7 +1458,7 @@
       "notes": "1/ 27 2013 Volkswagen Touran 1.4 TSi SE DSG 5DR PETROL AUTOMATIC 7 SEATER LHD MPV Petrol Automatic 2013 88,000 miles Trade Petrol 1,390 cc Chesham, Buckinghamshire \u00a3 8,995 Finance from \u00a3 189 pm",
       "url": "https://www.gumtree.com/p/volkswagen/2013-volkswagen-touran-1.4-tsi-se-dsg-5dr-petrol-automatic-7-seater-lhd-mpv-petrol-automatic/1805093241",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "d343f3732137",
@@ -708,7 +1477,7 @@
       "notes": "1/ 26 2011 Skoda Fabia 1.4 TSi VRS DSG AUTO PETRL 5DR ESTATE LHD Estate Petrol Automatic 2011 107,000 miles Trade Petrol 1,390 cc Chesham, Buckinghamshire \u00a3 5,995 Finance from \u00a3 126 pm",
       "url": "https://www.gumtree.com/p/skoda/2011-skoda-fabia-1.4-tsi-vrs-dsg-auto-petrl-5dr-estate-lhd-estate-petrol-automatic/1805092681",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "049309998182",
@@ -727,7 +1496,7 @@
       "notes": "1/ 16 2010 Citroen DS3 1.6 THP 16V 165 DSport 3dr + LHD + LEFT HAND DRIVE Hatchback Petrol Manual 2010 84,994 miles Trade Petrol 1,598 cc Chesham, Buckinghamshire \u00a3 1,500 Finance from \u00a3 32 pm",
       "url": "https://www.gumtree.com/p/citroen/2010-citroen-ds3-1.6-thp-16v-165-dsport-3dr-lhd-left-hand-drive-hatchback-petrol-manual/1805556361",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "ef3dc42a7af8",
@@ -746,7 +1515,7 @@
       "notes": "1/ 12 Left hand drive, Mitsubishi RVR, Petrol, Automatic, Air-con, 103,159 miles 2013 103,159 miles Trade Petrol 2,000 cc Brentwood, Essex \u00a3 6,000 ( No VAT ) Finance from \u00a3 126 pm",
       "url": "https://www.gumtree.com/p/mitsubishi/left-hand-drive-mitsubishi-rvr-petrol-automatic-air-con-103-159-miles/1802066029",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "cde742ea186c",
@@ -765,7 +1534,7 @@
       "notes": "1/ 11 Left hand drive Nissan Rogue SL, Petrol, automatic, Air-con, 93,587 miles 2014 93,587 miles Trade Petrol 2,500 cc Brentwood, Essex \u00a3 6,000 ( No VAT ) Finance from \u00a3 126 pm",
       "url": "https://www.gumtree.com/p/nissan/left-hand-drive-nissan-rogue-sl-petrol-automatic-air-con-93-587-miles/1802064658",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "820b881992c7",
@@ -784,7 +1553,7 @@
       "notes": "1/ 19 LEFT HAND DRIVE Mercedes-Benz, GLA AMG 2018, 1595 (cc) 2018 92,000 miles Private Petrol 1,595 cc Lambeth, London \u00a3 24,900",
       "url": "https://www.gumtree.com/p/mercedes-benz/left-hand-drive-mercedes-benz-gla-amg-2018-1595-cc-/1456157862",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "346c7808a03b",
@@ -803,7 +1572,7 @@
       "notes": "1/ 15 EXPORT LOW MILES + LHD LEFT HAND DRIVE + TOYOTA AVENSIS D4D ESTATE + FREE DELIV 2005 85,000 miles Trade Diesel 2,000 cc Chesham, Buckinghamshire \u00a3 2,395 Finance from \u00a3 51 pm",
       "url": "https://www.gumtree.com/p/toyota/export-low-miles-lhd-left-hand-drive-toyota-avensis-d4d-estate-free-deliv/1805563740",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "206cae79b22a",
@@ -822,7 +1591,7 @@
       "notes": "1/ 22 2014 Volkswagen Golf 2.0 TDi BLUEMOTION TECH SE 6 SPEED MANUAL LEFT HAND DRIVE Estate Diesel Manual 2014 93,000 miles Trade Diesel 1,968 cc Chesham, Buckinghamshire \u00a3 6,995 Finance from \u00a3 147 pm",
       "url": "https://www.gumtree.com/p/volkswagen/2014-volkswagen-golf-2.0-tdi-bluemotion-tech-se-6-speed-manual-left-hand-drive-estate-diesel-manual/1805128555",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "3ea322794768",
@@ -841,7 +1610,7 @@
       "notes": "1/ 15 LEFT HAND DRIVE/LHD,LEXUS, RX 400,AUTOMATIC,CAMERA,LEATHER,BEAUTIFUL CAR 2009 67,000 miles Private Hybrid Electric 3,311 cc Acton, London \u00a3 6,999",
       "url": "https://www.gumtree.com/p/lexus/left-hand-drive-lhd-lexus-rx-400-automatic-camera-leather-beautiful-car/1513339496",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "0a8a042c6d04",
@@ -860,7 +1629,7 @@
       "notes": "1/ 19 2010 Lexus RX 3.5 450h V6 SE-I CVT 4WD 5DR LEFT HAND DRIVE 4x4 Petrol/Electric Hybrid Automatic 2010 119,000 miles Trade Hybrid Electric 3,456 cc Chesham, Buckinghamshire \u00a3 8,995 Finance from \u00a3 189 pm",
       "url": "https://www.gumtree.com/p/lexus/2010-lexus-rx-3.5-450h-v6-se-i-cvt-4wd-5dr-left-hand-drive-4x4-petrol-electric-hybrid-automatic/1805521575",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "c8f4c9a543d7",
@@ -879,26 +1648,7 @@
       "notes": "1/ 13 LEFT HAND DRIVE 2006 VOLKSWAGEN MULTIVAN 2.5 DIESEL [UK REGISTERED] LHD 2006 193,000 miles Trade Diesel 2,461 cc Slough, Berkshire \u00a3 6,995 Finance from \u00a3 147 pm",
       "url": "https://www.gumtree.com/p/volkswagen/left-hand-drive-2006-volkswagen-multivan-2.5-diesel-uk-registered-lhd/1805591623",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
-    },
-    {
-      "id": "20b0599fead8",
-      "fingerprint": "URL-20B0599FEAD8",
-      "vrm": "LHD-UK",
-      "title": "LEFT HAND DRIVE VW T6 MULTIVAN 2.0 TDI 204BHP CARAVELLE TRANSPORTER LHD T5.1 T7",
-      "meta": "2016 \u00b7 eBay Motors",
-      "town": "UK Nationwide",
-      "askPrice": 21995,
-      "platforms": [
-        "eBay Motors"
-      ],
-      "sellerType": "private",
-      "image": "https://i.ebayimg.com/images/g/sscAAeSwI7trEF75/s-l500.webp",
-      "flags": [],
-      "notes": "LEFT HAND DRIVE VW T6 MULTIVAN 2.0 TDI 204BHP CARAVELLE TRANSPORTER LHD T5.1 T7 Opens in a new window or tab HIGHLINE TOP SPEC MODEL Pre-owned \u00a321,995.00 Classified Ad Free collection in person Listed 2h ago Miles: 110,000 Brand: Volkswagen lhdvancentreuk 0% positive (158) derosnopS",
-      "url": "https://www.ebay.co.uk/itm/128229725397",
-      "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "1dc27c168826",
@@ -923,7 +1673,7 @@
       "notes": "LEFT HAND DRIVE 2023 TOYOTA C-HR 2.0 EXCEL PETROL HYBRID FRENCH REG 9K MILES LHD Opens in a new window or tab 9K MILES - GREAT SPEC - LEFT HAND DRIVE - LHD Pre-owned \u00a320,995.00 Classified Ad Free collection in person Listed 3h ago Miles: 9,000 Brand: Toyota palmprestigeltd 100% positive (164) derosn",
       "url": "https://www.ebay.co.uk/itm/407405495441",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "eacd3da77a5d",
@@ -948,7 +1698,7 @@
       "notes": "LEFT HAND DRIVE 2024 DACIA DUSTER 1.6 HYBRID SPANISH REG 30K MILES AUTO Opens in a new window or tab FULL DACIA HISTORY -  2 KEYS - NEW SHAPE - SPANISH Pre-owned \u00a319,995.00 Classified Ad Free collection in person Listed 3h ago Miles: 30,000 Brand: Dacia palmprestigeltd 100% positive (164) derosnopS",
       "url": "https://www.ebay.co.uk/itm/407405495446",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "d3567ec4afc2",
@@ -973,7 +1723,7 @@
       "notes": "LEFT HAND DRIVE 2018 TOYOTA RAV4 BLACK EDITION 2.5 VVT-i HYBRID 69K MILES AUTO Opens in a new window or tab SUNROOF - BLACK EDITION - FRENCH REG LHD Pre-owned \u00a316,995.00 Classified Ad Free collection in person Listed 3h ago Miles: 69,000 Brand: Toyota palmprestigeltd 100% positive (164) derosnopS",
       "url": "https://www.ebay.co.uk/itm/407405495437",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "c86a2c44844f",
@@ -998,7 +1748,7 @@
       "notes": "LEFT HAND DRIVE 2019 FIAT 500C 1.2 PETROL LOUNGE FRENCH REG 19K MILES LHD MANUAL Opens in a new window or tab FULL HISTORY - 2 KEYS - LOW MILES - CONVERTIBLE Pre-owned \u00a37,995.00 Classified Ad Free collection in person Listed 3h ago Miles: 19,000 Brand: Fiat palmprestigeltd 100% positive (164) derosn",
       "url": "https://www.ebay.co.uk/itm/407405494978",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "52a873852278",
@@ -1017,7 +1767,7 @@
       "notes": "LEFT HAND DRIVE 2018 SEAT ALHAMBRA 1.4 TSI AUTO 83K MILES 7 SEATER DEUTCH REG Opens in a new window or tab 7 SEATER - LEFT HAND DRIVE - AUTOMATIC Pre-owned \u00a311,995.00 Classified Ad Free collection in person Listed 3h ago Miles: 83,000 Brand: Seat palmprestigeltd 100% positive (164) derosnopS",
       "url": "https://www.ebay.co.uk/itm/407405494258",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "7aa968f5badd",
@@ -1036,7 +1786,7 @@
       "notes": "LEFT HAND DRIVE 2018 MINI COUNTRYMAN COOPER S SPORT ALL4 SWISS REG PETROL AUTO Opens in a new window or tab SUNROOF|HEADS UP|ONE OWNER Pre-owned \u00a314,995.00 Classified Ad Free collection in person Listed 3h ago Miles: 34,000 Brand: Mini palmprestigeltd 100% positive (164) derosnopS",
       "url": "https://www.ebay.co.uk/itm/407405494119",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "601f4ab7dc6e",
@@ -1055,7 +1805,7 @@
       "notes": "LEFT HAND DRIVE 2021 TOYOTA AYGO 1.0 VVT-i X-CLUSIV 16K MILES ITALIAN REG LHD Opens in a new window or tab 2 KEYS - FSH - LEFT HAND DRIVE - LHD Pre-owned \u00a38,995.00 Classified Ad Free collection in person Listed 3h ago Miles: 16,000 Brand: Toyota palmprestigeltd 100% positive (164) derosnopS",
       "url": "https://www.ebay.co.uk/itm/407405493920",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "c5ab652a931f",
@@ -1080,7 +1830,7 @@
       "notes": "LEFT HAND DRIVE 2023 PEUGEOT 208 1.2 PETROL HYBRID 45K MILES BELGIUM REG LHD Opens in a new window or tab FULL PEUGEOT SERVICE HIST|2 KEYS|LEFT HAND DRIVE Pre-owned \u00a39,995.00 Classified Ad Free collection in person Listed 3h ago Miles: 45,000 Brand: Peugeot palmprestigeltd 100% positive (164) derosn",
       "url": "https://www.ebay.co.uk/itm/407405493724",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "cacdcbdf7cfb",
@@ -1099,7 +1849,7 @@
       "notes": "LEFT HAND DRIVE 2012 AUDI A4 AVANT S LINE 2.0TFSI QUATTRO SWISS REG 63K MILES Opens in a new window or tab AUTO - QUATTRO - S LINE - LHD - ULEZ Pre-owned \u00a38,995.00 Classified Ad Free collection in person Listed 3h ago Miles: 63,000 Brand: Audi palmprestigeltd 100% positive (164) derosnopS",
       "url": "https://www.ebay.co.uk/itm/407405493155",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "a6987b560b96",
@@ -1118,7 +1868,7 @@
       "notes": "LEFT HAND DRIVE 2018 JEEP WRANGLER 3.6 V6 SAHARA PETROL AUTO UK REG CONVERTIBLE Opens in a new window or tab LEFT HAND DRIVE  UK REG  AUTO  ULEZ Pre-owned \u00a321,995.00 Classified Ad Free collection in person Listed 3h ago Miles: 145,000 Brand: Jeep palmprestigeltd 100% positive (164) derosnopS",
       "url": "https://www.ebay.co.uk/itm/407405493102",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "1d5e68346a88",
@@ -1137,7 +1887,7 @@
       "notes": "LEFT HAND DRIVE LEXUS GX460 4.6 LITRE PETROL UK REG LHD 1.8K MILES AUTOMATIC Opens in a new window or tab LOW MILES - AUTOMATIC - UK REG - LEFT HAND DRIVE - Pre-owned \u00a359,995.00 Classified Ad Free collection in person Listed 3h ago Miles: 1,700 Brand: Lexus palmprestigeltd 100% positive (164) derosn",
       "url": "https://www.ebay.co.uk/itm/407405493103",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "41ddacf5ea82",
@@ -1156,7 +1906,7 @@
       "notes": "LEFT HAND DRIVE BMW M2 CS 2026- BMW WARRANTY- 1342 MILES Opens in a new window or tab LEFT HAND DRIVE BMW M2 CS- BMW WARRANTY TILL 2029 Pre-owned \u00a369,995.00 Classified Ad Free collection in person Listed 3h ago Miles: 1,342 Brand: BMW palmprestigeltd 100% positive (164) derosnopS",
       "url": "https://www.ebay.co.uk/itm/407405493107",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "310f0b0f5e42",
@@ -1175,7 +1925,7 @@
       "notes": "LEFT HAND DRIVE 2016 RANGE ROVER EVOQUE HSE DYNAMIC 2.0 PETROL UK REG AUTO Opens in a new window or tab UK REG - LHD - PAN ROOF - LOW MILES Pre-owned \u00a314,995.00 Classified Ad Free collection in person Listed 3h ago Miles: 39,000 Brand: Land Rover palmprestigeltd 100% positive (164) derosnopS",
       "url": "https://www.ebay.co.uk/itm/407405493079",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "65ae930b9a7e",
@@ -1194,7 +1944,7 @@
       "notes": "LEFT HAND DRIVE 2016 RANGE ROVER EVOQUE HSE DYNAMIC LUX AUTO UK REG 52K MILES Opens in a new window or tab LOW MILES - LEFT HAND DRIVE - AUTOMATIC Pre-owned \u00a315,995.00 Classified Ad Free collection in person Listed 4h ago Miles: 52,000 Brand: Land Rover palmprestigeltd 100% positive (164) derosnopS",
       "url": "https://www.ebay.co.uk/itm/407405490079",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "91c3499e01c3",
@@ -1219,7 +1969,7 @@
       "notes": "LEFT HAND DRIVE 2013 RENAULT SCENIC 1.5DCI DIESEL AUTO FRENCH REG 85K MILES LHD Opens in a new window or tab AUTO - FRENCH REG - PAN ROOF - BOSE SOUND Pre-owned \u00a35,995.00 Classified Ad Free collection in person Listed 4h ago Miles: 85,000 Brand: Renault palmprestigeltd 100% positive (164) derosnopS",
       "url": "https://www.ebay.co.uk/itm/407405489896",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "42475d5414f8",
@@ -1244,7 +1994,7 @@
       "notes": "LEFT HAND DRIVE 2018 RENAULT SCENIC 1.6DCI DYNAMIQUE NAV FRENCH REG 85K MILE LHD Opens in a new window or tab 2 KEYS|FRENCH REG|LHD|FSH Pre-owned \u00a39,995.00 Classified Ad Free collection in person Listed 4h ago Miles: 85,000 Brand: Renault palmprestigeltd 100% positive (164) derosnopS",
       "url": "https://www.ebay.co.uk/itm/407405489877",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "b9dee091f606",
@@ -1263,7 +2013,7 @@
       "notes": "LEFT HAND DRIVE 2011 FORD C MAX 1.6DCI MANUAL DEUTCH REG 140K MILES LHD Opens in a new window or tab LHD|MANUAL|5SEATS|BLUETOOTH Pre-owned \u00a32,995.00 Classified Ad Free collection in person Listed 4h ago Miles: 140,000 Brand: Ford palmprestigeltd 100% positive (164) derosnopS",
       "url": "https://www.ebay.co.uk/itm/407405489881",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "4e8797b7d4f2",
@@ -1282,26 +2032,7 @@
       "notes": "mercedes clk convertible  kompressor auto  left hand drive Opens in a new window or tab LHD project stars and drives Pre-owned \u00a32,950.00 Classified Ad Free collection in person Listed 7h ago Brand: Mercedes-Benz aegeansunseeker 100% positive (106) derosnopS",
       "url": "https://www.ebay.co.uk/itm/407405005716",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
-    },
-    {
-      "id": "e978f1b143c1",
-      "fingerprint": "URL-E978F1B143C1",
-      "vrm": "LHD-UK",
-      "title": "PEUGEOT 206 SW ESTATE SPANISH LHD IN SPAIN ONLY 123000 MILES SUPERB 2006",
-      "meta": "2006 \u00b7 eBay Motors",
-      "town": "UK Nationwide",
-      "askPrice": 2475,
-      "platforms": [
-        "eBay Motors"
-      ],
-      "sellerType": "private",
-      "image": "https://i.ebayimg.com/images/g/-voAAeSwVodrD9Oe/s-l500.webp",
-      "flags": [],
-      "notes": "PEUGEOT 206 SW ESTATE SPANISH LHD IN SPAIN ONLY 123000 MILES SUPERB 2006 Opens in a new window or tab MORE CARS AVAILABLE ON MY WEBSITE WWW.CARSINSPAIN.ES Pre-owned \u00a32,475.00 Classified Ad with Best Offer from Spain Free collection in person Listed 12h ago Miles: 123,000 Brand: Peugeot carsinspainsl",
-      "url": "https://www.ebay.co.uk/itm/137980682398",
-      "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "401386f0a8e5",
@@ -1320,7 +2051,7 @@
       "notes": "2013 Ford Edge LEFT HAND DRIVE  Mpv PETROL Automatic Opens in a new window or tab LEFT HAND DRIVE 09 FORD EDGE 3.5 Petrol AUTOMATIC Pre-owned \u00a33,999.00 Classified Ad Free collection in person Listed 20h ago Miles: 86,350 Brand: Ford geanymotors 100% positive (96) derosnopS",
       "url": "https://www.ebay.co.uk/itm/860195285078",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "806e9074f014",
@@ -1339,480 +2070,7 @@
       "notes": "2014 Mercedes-Benz GL Class 550 4WD 7 SEATER LEFT HAND DRIVE SUV Petrol Automati Opens in a new window or tab HISTORY,MOT,SERVICE,WARRANTY Pre-owned \u00a317,495.00 Classified Ad Free collection in person Listed 21h ago Miles: 65,000 Brand: Mercedes-Benz jmsusedcarsltd 100% positive (294) derosnopS",
       "url": "https://www.ebay.co.uk/itm/800991071325",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
-    },
-    {
-      "id": "d11ad828398b",
-      "fingerprint": "URL-D11AD828398B",
-      "vrm": "LHD-UK",
-      "title": "LEFT HAND DRIVE 2016 FORD ECOSPORT 1.0 PETROL | ECONOMICAL | MANUAL | LHD",
-      "meta": "2016 \u00b7 eBay Motors",
-      "town": "UK Nationwide",
-      "askPrice": 5495,
-      "platforms": [
-        "eBay Motors"
-      ],
-      "sellerType": "private",
-      "image": "https://i.ebayimg.com/images/g/oWIAAeSwsHJrD2EA/s-l500.webp",
-      "flags": [],
-      "notes": "LEFT HAND DRIVE 2016 FORD ECOSPORT 1.0 PETROL | ECONOMICAL | MANUAL | LHD Opens in a new window or tab Italian Plates + 30k Miles + Ecoboost Engine + LHD Pre-owned \u00a35,495.00 Classified Ad Free collection in person Listed 21h ago Miles: 30,000 Brand: Ford prestige.lhd.london 100% positive (169) deros",
-      "url": "https://www.ebay.co.uk/itm/820423794439",
-      "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
-    },
-    {
-      "id": "ece7d088bc33",
-      "fingerprint": "URL-ECE7D088BC33",
-      "vrm": "LHD-UK",
-      "title": "LEFT HAND DRIVE 2007 LAMBORGHINI GALLARDO 5.0 V10 SPYDER | E GEAR | UK REG | LHD",
-      "meta": "2007 \u00b7 eBay Motors",
-      "town": "UK Nationwide",
-      "askPrice": 89995,
-      "platforms": [
-        "eBay Motors"
-      ],
-      "sellerType": "private",
-      "image": "https://i.ebayimg.com/images/g/pxwAAeSwkeRrD2ED/s-l500.webp",
-      "flags": [],
-      "notes": "LEFT HAND DRIVE 2007 LAMBORGHINI GALLARDO 5.0 V10 SPYDER | E GEAR | UK REG | LHD Opens in a new window or tab Only 25k Miles! + UK Plates + EU Supplied + LHD Pre-owned \u00a389,995.00 Classified Ad Free collection in person Listed 21h ago Miles: 25,000 Brand: Lamborghini prestige.lhd.london 100% positive",
-      "url": "https://www.ebay.co.uk/itm/820423794403",
-      "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
-    },
-    {
-      "id": "d328b52eed28",
-      "fingerprint": "URL-D328B52EED28",
-      "vrm": "LHD-UK",
-      "title": "LEFT HAND DRIVE LAMBORGHINI GALLARDO 5.0 [V10] E GEAR | ONLY 19K MILES! | LHD",
-      "meta": "2016 \u00b7 eBay Motors",
-      "town": "UK Nationwide",
-      "askPrice": 69995,
-      "platforms": [
-        "eBay Motors"
-      ],
-      "sellerType": "private",
-      "image": "https://i.ebayimg.com/images/g/W0AAAeSwJVdrD2EA/s-l500.webp",
-      "flags": [],
-      "notes": "LEFT HAND DRIVE LAMBORGHINI GALLARDO 5.0 [V10] E GEAR | ONLY 19K MILES! | LHD Opens in a new window or tab UK Registered + Only 19k Miles! + V10 + Auto + LHD Pre-owned \u00a369,995.00 Classified Ad Free collection in person Listed 21h ago Miles: 19,000 Brand: Lamborghini prestige.lhd.london 100% positive",
-      "url": "https://www.ebay.co.uk/itm/820423794419",
-      "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
-    },
-    {
-      "id": "77be95a1a781",
-      "fingerprint": "URL-77BE95A1A781",
-      "vrm": "LHD-UK",
-      "title": "LEFT HAND DRIVE 2017 KIA PICANTO 1.0 PETROL | UK REG | MANUAL | ECONOMICAL | LHD",
-      "meta": "2017 \u00b7 eBay Motors",
-      "town": "UK Nationwide",
-      "askPrice": 4495,
-      "platforms": [
-        "eBay Motors"
-      ],
-      "sellerType": "private",
-      "image": "https://i.ebayimg.com/images/g/IOkAAeSwbc1rD2D-/s-l500.webp",
-      "flags": [],
-      "notes": "LEFT HAND DRIVE 2017 KIA PICANTO 1.0 PETROL | UK REG | MANUAL | ECONOMICAL | LHD Opens in a new window or tab Only 91k Miles! + Economical Engine + UK Reg + LHD Pre-owned \u00a34,495.00 Classified Ad Free collection in person Listed 21h ago Miles: 91,000 Brand: Kia prestige.lhd.london 100% positive (169)",
-      "url": "https://www.ebay.co.uk/itm/820423794237",
-      "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
-    },
-    {
-      "id": "64b175105486",
-      "fingerprint": "URL-64B175105486",
-      "vrm": "LHD-UK",
-      "title": "LEFT HAND DRIVE 2019 FERRARI 488 SPIDER 3.9 [V8] F1 | UK REG | HUGE SPEC | LHD",
-      "meta": "2019 \u00b7 eBay Motors",
-      "town": "UK Nationwide",
-      "askPrice": 299995,
-      "platforms": [
-        "eBay Motors"
-      ],
-      "sellerType": "private",
-      "image": "https://i.ebayimg.com/images/g/7akAAeSw4HJrD2EA/s-l500.webp",
-      "flags": [],
-      "notes": "LEFT HAND DRIVE 2019 FERRARI 488 SPIDER 3.9 [V8] F1 | UK REG | HUGE SPEC | LHD Opens in a new window or tab DEPOSIT PAID | CONTACT US TO SELL YOUR LHD CAR ! Pre-owned \u00a3299,995.00 Classified Ad Free collection in person Listed 21h ago Miles: 1,200 Brand: Ferrari prestige.lhd.london 100% positive (169",
-      "url": "https://www.ebay.co.uk/itm/820423794257",
-      "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
-    },
-    {
-      "id": "67391b06ff5a",
-      "fingerprint": "URL-67391B06FF5A",
-      "vrm": "LHD-UK",
-      "title": "LEFT HAND DRIVE 2017 MINI S JOHN COOPER WORKS 2.0 PETROL [French Registered] LHD",
-      "meta": "2017 \u00b7 eBay Motors",
-      "town": "UK Nationwide",
-      "askPrice": 14995,
-      "platforms": [
-        "eBay Motors"
-      ],
-      "sellerType": "private",
-      "image": "https://i.ebayimg.com/images/g/uWYAAeSwd5JrD2EB/s-l500.webp",
-      "flags": [
-        {
-          "code": "NO_V5C",
-          "label": "Foreign / No UK V5C",
-          "severity": "amber"
-        }
-      ],
-      "notes": "LEFT HAND DRIVE 2017 MINI S JOHN COOPER WORKS 2.0 PETROL [French Registered] LHD Opens in a new window or tab JCW Rare Model - FDSH- LHD - FREE DELIVERY IN UK - Pre-owned \u00a314,995.00 Classified Ad Free collection in person Listed 21h ago Miles: 125,000 Brand: Mini prestige.lhd.london 100% positive (1",
-      "url": "https://www.ebay.co.uk/itm/820423794259",
-      "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
-    },
-    {
-      "id": "8383cfcaeb9c",
-      "fingerprint": "URL-8383CFCAEB9C",
-      "vrm": "LHD-UK",
-      "title": "LEFT HAND DRIVE 2006 FERRARI F430 4.3 [V8] F1 COUPE |UK REG |ONLY 34K MILES!|LHD",
-      "meta": "2006 \u00b7 eBay Motors",
-      "town": "UK Nationwide",
-      "askPrice": 109995,
-      "platforms": [
-        "eBay Motors"
-      ],
-      "sellerType": "private",
-      "image": "https://i.ebayimg.com/images/g/ekIAAeSwMKJrD2D7/s-l500.webp",
-      "flags": [],
-      "notes": "LEFT HAND DRIVE 2006 FERRARI F430 4.3 [V8] F1 COUPE |UK REG |ONLY 34K MILES!|LHD Opens in a new window or tab 430 Scuderia Sport Exhaust + 1/1 Example Worldwide Pre-owned \u00a3109,995.00 Classified Ad Free collection in person Listed 21h ago Miles: 34,000 Brand: Ferrari prestige.lhd.london 100% positive",
-      "url": "https://www.ebay.co.uk/itm/820423793905",
-      "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
-    },
-    {
-      "id": "291caa785ebf",
-      "fingerprint": "URL-291CAA785EBF",
-      "vrm": "LHD-UK",
-      "title": "LEFT HAND DRIVE 2016 BMW 3 SERIES 1.5 PETROL [AUTOMATIC] ONLY 72K MILES! | LHD",
-      "meta": "2016 \u00b7 eBay Motors",
-      "town": "UK Nationwide",
-      "askPrice": 9995,
-      "platforms": [
-        "eBay Motors"
-      ],
-      "sellerType": "private",
-      "image": "https://i.ebayimg.com/images/g/XYAAAeSwBllrD2D8/s-l500.webp",
-      "flags": [],
-      "notes": "LEFT HAND DRIVE 2016 BMW 3 SERIES 1.5 PETROL [AUTOMATIC] ONLY 72K MILES! | LHD Opens in a new window or tab Full BMW History + Auto + Low Miles + UK Reg + LHD Pre-owned \u00a39,995.00 Classified Ad Free collection in person Listed 21h ago Miles: 72,000 Brand: BMW prestige.lhd.london 100% positive (169) d",
-      "url": "https://www.ebay.co.uk/itm/820423793918",
-      "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
-    },
-    {
-      "id": "348cab5d0e23",
-      "fingerprint": "URL-348CAB5D0E23",
-      "vrm": "LHD-UK",
-      "title": "LEFT HAND DRIVE 2019 VOLKSWAGEN POLO 1.0 TSI PETROL | ONLY 46K MILES! | ECO |LHD",
-      "meta": "2019 \u00b7 eBay Motors",
-      "town": "UK Nationwide",
-      "askPrice": 7995,
-      "platforms": [
-        "eBay Motors"
-      ],
-      "sellerType": "private",
-      "image": "https://i.ebayimg.com/images/g/KDYAAeSwiDNrD2D3/s-l500.webp",
-      "flags": [],
-      "notes": "LEFT HAND DRIVE 2019 VOLKSWAGEN POLO 1.0 TSI PETROL | ONLY 46K MILES! | ECO |LHD Opens in a new window or tab German Plates + Low Miles! + Eco + Manual + LHD Pre-owned \u00a37,995.00 Classified Ad Free collection in person Listed 21h ago Miles: 46,000 Brand: Volkswagen prestige.lhd.london 100% positive (",
-      "url": "https://www.ebay.co.uk/itm/820423793852",
-      "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
-    },
-    {
-      "id": "7feb7e2edba1",
-      "fingerprint": "URL-7FEB7E2EDBA1",
-      "vrm": "LHD-UK",
-      "title": "LEFT HAND DRIVE 2019 VOLKSWAGEN T-CROSS 1.0 PETROL [DSG] ONLY 53K MILES! | LHD",
-      "meta": "2019 \u00b7 eBay Motors",
-      "town": "UK Nationwide",
-      "askPrice": 14995,
-      "platforms": [
-        "eBay Motors"
-      ],
-      "sellerType": "private",
-      "image": "https://i.ebayimg.com/images/g/7uUAAeSwjq9rD2Du/s-l500.webp",
-      "flags": [],
-      "notes": "LEFT HAND DRIVE 2019 VOLKSWAGEN T-CROSS 1.0 PETROL [DSG] ONLY 53K MILES! | LHD Opens in a new window or tab Automatic + UK Reg +  FREE DELIVERY IN UK + LHD Pre-owned \u00a314,995.00 Classified Ad Free collection in person Listed 21h ago Miles: 55,000 Brand: Volkswagen prestige.lhd.london 100% positive (1",
-      "url": "https://www.ebay.co.uk/itm/820423793470",
-      "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
-    },
-    {
-      "id": "678828410ab9",
-      "fingerprint": "VRM-SL63AMG",
-      "vrm": "SL63 AMG",
-      "title": "LEFT HAND DRIVE 2025 MERCEDES-BENZ SL63 AMG 4.0 [V8] BI-TURBO 4MATIC MCT | LHD",
-      "meta": "2025 \u00b7 eBay Motors",
-      "town": "UK Nationwide",
-      "askPrice": 249995,
-      "platforms": [
-        "eBay Motors"
-      ],
-      "sellerType": "private",
-      "image": "https://i.ebayimg.com/images/g/KxgAAeSwe3trD2Ds/s-l500.webp",
-      "flags": [],
-      "notes": "LEFT HAND DRIVE 2025 MERCEDES-BENZ SL63 AMG 4.0 [V8] BI-TURBO 4MATIC MCT | LHD Opens in a new window or tab DEPOSIT PAID | CONTACT US TO SELL YOUR LHD CAR ! Pre-owned \u00a3249,995.00 Classified Ad Free collection in person Listed 21h ago Miles: 99 Brand: Mercedes-Benz prestige.lhd.london 100% positive (",
-      "url": "https://www.ebay.co.uk/itm/820423793440",
-      "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
-    },
-    {
-      "id": "569117c0425e",
-      "fingerprint": "URL-569117C0425E",
-      "vrm": "LHD-UK",
-      "title": "LEFT HAND DRIVE 2010 PORSCHE CAYENNE S 3.0 [PETROL | HYBRID] UK PLATES |4x4| LHD",
-      "meta": "2010 \u00b7 eBay Motors",
-      "town": "UK Nationwide",
-      "askPrice": 14995,
-      "platforms": [
-        "eBay Motors"
-      ],
-      "sellerType": "private",
-      "image": "https://i.ebayimg.com/images/g/Cl8AAeSwSI1rD2Ds/s-l500.webp",
-      "flags": [],
-      "notes": "LEFT HAND DRIVE 2010 PORSCHE CAYENNE S 3.0 [PETROL | HYBRID] UK PLATES |4x4| LHD Opens in a new window or tab Free Delivery Across The UK Pre-owned \u00a314,995.00 Classified Ad Free collection in person Listed 21h ago Miles: 128,500 Brand: Porsche prestige.lhd.london 100% positive (169) derosnopS",
-      "url": "https://www.ebay.co.uk/itm/820423793417",
-      "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
-    },
-    {
-      "id": "a8b341432d72",
-      "fingerprint": "URL-A8B341432D72",
-      "vrm": "LHD-UK",
-      "title": "LEFT HAND DRIVE 2014 PEUGEOT 3008 2.0 E-HDI DIESEL HYBRID [AUTOMATIC] ECO | LHD",
-      "meta": "2014 \u00b7 eBay Motors",
-      "town": "UK Nationwide",
-      "askPrice": 5995,
-      "platforms": [
-        "eBay Motors"
-      ],
-      "sellerType": "private",
-      "image": "https://i.ebayimg.com/images/g/NWEAAeSweXhrD2Dy/s-l500.webp",
-      "flags": [],
-      "notes": "LEFT HAND DRIVE 2014 PEUGEOT 3008 2.0 E-HDI DIESEL HYBRID [AUTOMATIC] ECO | LHD Opens in a new window or tab Automatic + Diesel Hybrid + French Plates + LHD Pre-owned \u00a35,995.00 Classified Ad Free collection in person Listed 21h ago Miles: 109,000 Brand: Peugeot prestige.lhd.london 100% positive (169",
-      "url": "https://www.ebay.co.uk/itm/820423793359",
-      "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
-    },
-    {
-      "id": "9a7caacce258",
-      "fingerprint": "URL-9A7CAACCE258",
-      "vrm": "LHD-UK",
-      "title": "LEFT HAND DRIVE 2019 CITROEN C3 1.5 DIESEL [FRENCH PLATES] CT 2027 | ECO | LHD",
-      "meta": "2019 \u00b7 eBay Motors",
-      "town": "UK Nationwide",
-      "askPrice": 5495,
-      "platforms": [
-        "eBay Motors"
-      ],
-      "sellerType": "private",
-      "image": "https://i.ebayimg.com/images/g/WeEAAeSwSjVrD2Dn/s-l500.webp",
-      "flags": [],
-      "notes": "LEFT HAND DRIVE 2019 CITROEN C3 1.5 DIESEL [FRENCH PLATES] CT 2027 | ECO | LHD Opens in a new window or tab Economical Engine +CT 03/06/2027+French Plates+LHD Pre-owned \u00a35,495.00 Classified Ad Free collection in person Listed 21h ago Miles: 119,000 Brand: Citro\u00ebn prestige.lhd.london 100% positive (1",
-      "url": "https://www.ebay.co.uk/itm/820423793232",
-      "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
-    },
-    {
-      "id": "d9a6ea1a894a",
-      "fingerprint": "URL-D9A6EA1A894A",
-      "vrm": "LHD-UK",
-      "title": "LEFT HAND DRIVE 2017 FORD KUGA 2.0 DIESEL - ST LINE - French Registered [AUTO]",
-      "meta": "2017 \u00b7 eBay Motors",
-      "town": "UK Nationwide",
-      "askPrice": 8995,
-      "platforms": [
-        "eBay Motors"
-      ],
-      "sellerType": "private",
-      "image": "https://i.ebayimg.com/images/g/eSUAAeSwQslrD2Dp/s-l500.webp",
-      "flags": [
-        {
-          "code": "NO_V5C",
-          "label": "Foreign / No UK V5C",
-          "severity": "amber"
-        }
-      ],
-      "notes": "LEFT HAND DRIVE 2017 FORD KUGA 2.0 DIESEL - ST LINE - French Registered [AUTO] Opens in a new window or tab Economic - ST - French Registered - LHD Pre-owned \u00a38,995.00 Classified Ad Free collection in person Listed 21h ago Miles: 106,000 Brand: Ford prestige.lhd.london 100% positive (169) derosnopS",
-      "url": "https://www.ebay.co.uk/itm/820423793233",
-      "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
-    },
-    {
-      "id": "a8cebab32ec4",
-      "fingerprint": "URL-A8CEBAB32EC4",
-      "vrm": "LHD-UK",
-      "title": "LEFT HAND DRIVE 2017 VOLKSWAGEN TIGUAN 2.0 DIESEL MANUAL [FRENCH REGISTERED] LHD",
-      "meta": "2017 \u00b7 eBay Motors",
-      "town": "UK Nationwide",
-      "askPrice": 12995,
-      "platforms": [
-        "eBay Motors"
-      ],
-      "sellerType": "private",
-      "image": "https://i.ebayimg.com/images/g/BNYAAeSwkONrD2DM/s-l500.webp",
-      "flags": [
-        {
-          "code": "NO_V5C",
-          "label": "Foreign / No UK V5C",
-          "severity": "amber"
-        }
-      ],
-      "notes": "LEFT HAND DRIVE 2017 VOLKSWAGEN TIGUAN 2.0 DIESEL MANUAL [FRENCH REGISTERED] LHD Opens in a new window or tab Economic - French Registered - Motorway mileage - Pre-owned \u00a312,995.00 Classified Ad Free collection in person Listed 21h ago Miles: 110,000 Brand: Volkswagen prestige.lhd.london 100% positi",
-      "url": "https://www.ebay.co.uk/itm/820423792096",
-      "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
-    },
-    {
-      "id": "a59e2a296cfc",
-      "fingerprint": "URL-A59E2A296CFC",
-      "vrm": "LHD-UK",
-      "title": "LEFT HAND DRIVE VOLVO V40 2.0 Diesel - French Registered - LHD",
-      "meta": "2016 \u00b7 eBay Motors",
-      "town": "UK Nationwide",
-      "askPrice": 6995,
-      "platforms": [
-        "eBay Motors"
-      ],
-      "sellerType": "private",
-      "image": "https://i.ebayimg.com/images/g/~b4AAeSwdEhrD2DM/s-l500.webp",
-      "flags": [
-        {
-          "code": "NO_V5C",
-          "label": "Foreign / No UK V5C",
-          "severity": "amber"
-        }
-      ],
-      "notes": "LEFT HAND DRIVE VOLVO V40 2.0 Diesel - French Registered - LHD Opens in a new window or tab Only 78k Miles - French Registered- LHD - Economic Pre-owned \u00a36,995.00 Classified Ad Free collection in person Listed 21h ago Miles: 78,500 Brand: Volvo prestige.lhd.london 100% positive (169) derosnopS",
-      "url": "https://www.ebay.co.uk/itm/820423792117",
-      "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
-    },
-    {
-      "id": "7d234c99f4c0",
-      "fingerprint": "URL-7D234C99F4C0",
-      "vrm": "LHD-UK",
-      "title": "LEFT HAND DRIVE 2014 PEUGEOT 308 1.6 DIESEL [FRENCH REGISTERED] LHD",
-      "meta": "2014 \u00b7 eBay Motors",
-      "town": "UK Nationwide",
-      "askPrice": 5995,
-      "platforms": [
-        "eBay Motors"
-      ],
-      "sellerType": "private",
-      "image": "https://i.ebayimg.com/images/g/zCYAAeSwjBNrD2DP/s-l500.webp",
-      "flags": [
-        {
-          "code": "NO_V5C",
-          "label": "Foreign / No UK V5C",
-          "severity": "amber"
-        }
-      ],
-      "notes": "LEFT HAND DRIVE 2014 PEUGEOT 308 1.6 DIESEL [FRENCH REGISTERED] LHD Opens in a new window or tab Economic - CT 08/27 - Only 61k Miles - FSH - LHD Pre-owned \u00a35,995.00 Classified Ad Free collection in person Listed 21h ago Miles: 61,000 Brand: Peugeot prestige.lhd.london 100% positive (169) derosnopS",
-      "url": "https://www.ebay.co.uk/itm/820423792120",
-      "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
-    },
-    {
-      "id": "5fa9e5518142",
-      "fingerprint": "URL-5FA9E5518142",
-      "vrm": "LHD-UK",
-      "title": "LEFT HAND DRIVE 2019 RANGE ROVER EVOQUE 2.0 DIESEL [AUTO] SPANISH PLATES | LHD",
-      "meta": "2019 \u00b7 eBay Motors",
-      "town": "UK Nationwide",
-      "askPrice": 17995,
-      "platforms": [
-        "eBay Motors"
-      ],
-      "sellerType": "private",
-      "image": "https://i.ebayimg.com/images/g/NEoAAeSwETNrD2DT/s-l500.webp",
-      "flags": [],
-      "notes": "LEFT HAND DRIVE 2019 RANGE ROVER EVOQUE 2.0 DIESEL [AUTO] SPANISH PLATES | LHD Opens in a new window or tab Spanish Plates + 4X4 + Only 86k Miles! + Eco+ LHD Pre-owned \u00a317,995.00 Classified Ad Free collection in person Listed 21h ago Miles: 86,000 Brand: Land Rover prestige.lhd.london 100% positive ",
-      "url": "https://www.ebay.co.uk/itm/820423791947",
-      "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
-    },
-    {
-      "id": "b5343361125f",
-      "fingerprint": "URL-B5343361125F",
-      "vrm": "LHD-UK",
-      "title": "LEFT HAND DRIVE 2012 DACIA DUSTER 1.5 DCI [DIESEL] FRENCH PLATES | MANUAL | LHD",
-      "meta": "2012 \u00b7 eBay Motors",
-      "town": "UK Nationwide",
-      "askPrice": 3995,
-      "platforms": [
-        "eBay Motors"
-      ],
-      "sellerType": "private",
-      "image": "https://i.ebayimg.com/images/g/v84AAeSwkcZrD2DK/s-l500.webp",
-      "flags": [],
-      "notes": "LEFT HAND DRIVE 2012 DACIA DUSTER 1.5 DCI [DIESEL] FRENCH PLATES | MANUAL | LHD Opens in a new window or tab French Plates + CT Until 2028 + Economical + LHD Pre-owned \u00a33,995.00 Classified Ad Free collection in person Listed 21h ago Miles: 123,000 Brand: Dacia prestige.lhd.london 100% positive (169)",
-      "url": "https://www.ebay.co.uk/itm/820423791952",
-      "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
-    },
-    {
-      "id": "150dd9251caf",
-      "fingerprint": "URL-150DD9251CAF",
-      "vrm": "LHD-UK",
-      "title": "LEFT HAND DRIVE 2012 RENAULT MEGANE GT-Line 1.5 DIESEL [French Registered] LHD",
-      "meta": "2012 \u00b7 eBay Motors",
-      "town": "UK Nationwide",
-      "askPrice": 3995,
-      "platforms": [
-        "eBay Motors"
-      ],
-      "sellerType": "private",
-      "image": "https://i.ebayimg.com/images/g/AdkAAeSwTlNrD2DK/s-l500.webp",
-      "flags": [
-        {
-          "code": "NO_V5C",
-          "label": "Foreign / No UK V5C",
-          "severity": "amber"
-        }
-      ],
-      "notes": "LEFT HAND DRIVE 2012 RENAULT MEGANE GT-Line 1.5 DIESEL [French Registered] LHD Opens in a new window or tab Motorway Mileage - FREE DELIVERY -French Reg - LHD Pre-owned \u00a33,995.00 Classified Ad Free collection in person Listed 21h ago Miles: 132,000 Brand: Renault prestige.lhd.london 100% positive (1",
-      "url": "https://www.ebay.co.uk/itm/820423791962",
-      "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
-    },
-    {
-      "id": "e8dac615222d",
-      "fingerprint": "URL-E8DAC615222D",
-      "vrm": "LHD-UK",
-      "title": "LEFT HAND DRIVE 2018 VOLKSWAGEN T-ROC 2.0 TDI [DSG] DIESEL [LIMITED EDITION] LHD",
-      "meta": "2018 \u00b7 eBay Motors",
-      "town": "UK Nationwide",
-      "askPrice": 15995,
-      "platforms": [
-        "eBay Motors"
-      ],
-      "sellerType": "private",
-      "image": "https://i.ebayimg.com/images/g/7YIAAeSwJvtrD2DU/s-l500.webp",
-      "flags": [],
-      "notes": "LEFT HAND DRIVE 2018 VOLKSWAGEN T-ROC 2.0 TDI [DSG] DIESEL [LIMITED EDITION] LHD Opens in a new window or tab Spanish Plates + Auto + 4Motion + 4X4 + Eco + LHD Pre-owned \u00a315,995.00 Classified Ad Free collection in person Listed 21h ago Miles: 95,000 Brand: Volkswagen prestige.lhd.london 100% positiv",
-      "url": "https://www.ebay.co.uk/itm/820423791967",
-      "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
-    },
-    {
-      "id": "35f9208f085d",
-      "fingerprint": "URL-35F9208F085D",
-      "vrm": "LHD-UK",
-      "title": "LEFT HAND DRIVE 2006 VOLKSWAGEN MULTIVAN 2.5 DIESEL [UK REGISTERED] LHD",
-      "meta": "2006 \u00b7 eBay Motors",
-      "town": "UK Nationwide",
-      "askPrice": 6995,
-      "platforms": [
-        "eBay Motors"
-      ],
-      "sellerType": "private",
-      "image": "https://i.ebayimg.com/images/g/hfAAAeSwRmFrD2DE/s-l500.webp",
-      "flags": [],
-      "notes": "LEFT HAND DRIVE 2006 VOLKSWAGEN MULTIVAN 2.5 DIESEL [UK REGISTERED] LHD Opens in a new window or tab 7 Seater - FSH - Sunroof - AppleCarplay - Economic Pre-owned \u00a36,995.00 Classified Ad Free collection in person Listed 21h ago Miles: 193,000 Brand: Volkswagen prestige.lhd.london 100% positive (169) ",
-      "url": "https://www.ebay.co.uk/itm/820423791782",
-      "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "8f78f81c0004",
@@ -1831,7 +2089,7 @@
       "notes": "2016 BMW 216i Series Gran Tourer - 1.4l 1 Keeper - Left hand drive Opens in a new window or tab Pre-owned \u00a36,100.00 35 bids Free collection in person Listed 1d ago Miles: 75,329 Brand: BMW a1moviecars 100% positive (1.8K) derosnopS",
       "url": "https://www.ebay.co.uk/itm/257880716131",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "216f94ad5cee",
@@ -1850,7 +2108,7 @@
       "notes": "SPAIN SPANISH + LHD LEFT HAND DRIVE + 2019 DACIA DUSTER + ITV 2027 +WITH TOW BAR Opens in a new window or tab SPANISH +TOW BAR +FREE DELIVERY+ LHD+ APPOINT ONLY Pre-owned \u00a38,495.00 Classified Ad Free collection in person Listed 1d ago Miles: 71,000 Brand: Dacia uklefthanddrive 100% positive (57) der",
       "url": "https://www.ebay.co.uk/itm/327486681648",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "ed1d875e55c4",
@@ -1869,7 +2127,7 @@
       "notes": "FRENCH FRANCE +LHD LEFT HAND DRIVE + 2015 RENAULT GRAND SCENIC +7 SEATS +TOW BAR Opens in a new window or tab 7 SEATS + FREE DELIVERY + LHD + APPOINT ONLY Pre-owned \u00a35,995.00 Classified Ad Free collection in person Listed 1d ago Miles: 134,000 Brand: Renault uklefthanddrive 100% positive (57) derosn",
       "url": "https://www.ebay.co.uk/itm/327486681525",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "620235839128",
@@ -1888,7 +2146,7 @@
       "notes": "AUTO +LHD LEFT HAND DRIVE +MERCEDES GLA220 SPORT+4x4+FULL MERC SERV/HIST+LOW Mls Opens in a new window or tab AUTO + LOW MILES + FREE DELIVERY + LHD + F/M/S/H Pre-owned \u00a317,995.00 Classified Ad Free collection in person Listed 1d ago Miles: 22,700 Brand: Mercedes-Benz uklefthanddrive 100% positive (",
       "url": "https://www.ebay.co.uk/itm/327486681484",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "42b869621a1c",
@@ -1907,7 +2165,7 @@
       "notes": "AUTO + LHD LEFT HAND DRIVE + RENAULT LAGUNA + FULL RENAULT SERVICE + NICE SPEC Opens in a new window or tab AUTOMATIC + FREE DELIVERY + LHD + APPOINT ONLY Pre-owned \u00a32,995.00 Classified Ad Free collection in person Listed 1d ago Miles: 86,000 Brand: Renault uklefthanddrive 100% positive (57) derosno",
       "url": "https://www.ebay.co.uk/itm/327486681435",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "07d660516683",
@@ -1926,7 +2184,7 @@
       "notes": "AUTO + LHD LEFT HAND DRIVE LHD + 2011 CITROEN C4 PICASSO 1.6 HDi + TOW BAR Opens in a new window or tab AUTOMATIC + TOW BAR + FREE DELIVERY + LHD Pre-owned \u00a32,995.00 Classified Ad Free collection in person Listed 1d ago Miles: 151,000 Brand: Citro\u00ebn uklefthanddrive 100% positive (57) derosnopS",
       "url": "https://www.ebay.co.uk/itm/327486681363",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "6fbab2dc6d67",
@@ -1945,7 +2203,7 @@
       "notes": "AUTO + SPAIN SPANISH + LHD LEFT HAND DRIVE + PEUGEOT 508 ESTATE + ITV SEPT 2027 Opens in a new window or tab AUTO - SPANISH - LHD LEFT HAND DRIVE-FREE DELIVERY Pre-owned \u00a38,995.00 Classified Ad Free collection in person Listed 1d ago Miles: 106,000 Brand: Peugeot uklefthanddrive 100% positive (57) d",
       "url": "https://www.ebay.co.uk/itm/327486681310",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "21e52144964e",
@@ -1964,7 +2222,7 @@
       "notes": "LEFT HAND DRIVE LHD - VAUXHALL ZAFIRA - 7 Seats - VERSATILE 1.9 CDTi Diesel Opens in a new window or tab 7 SEATS - LEFT HAND DRIVE - LHD - FREE DELIVERY Pre-owned \u00a31,995.00 Classified Ad Free collection in person Listed 1d ago Miles: 128,000 Brand: Vauxhall/ Opel uklefthanddrive 100% positive (57) d",
       "url": "https://www.ebay.co.uk/itm/327486681254",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "e2a619d50c5b",
@@ -1983,7 +2241,7 @@
       "notes": "LEFT HAND DRIVE LHD - LOW MILES - CITROEN C4 GRAND PICASSO -7 SEATS 1.6 HDi Opens in a new window or tab 7 SEATS-LEFT HAND DRIVE - CITREON C4 GRAND PICASSO Pre-owned \u00a39,495.00 Classified Ad Free collection in person Listed 1d ago Miles: 65,700 Brand: Citro\u00ebn uklefthanddrive 100% positive (57) derosn",
       "url": "https://www.ebay.co.uk/itm/327486681179",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "3f899fdb1336",
@@ -2002,7 +2260,7 @@
       "notes": "AUTOMATIC LEFT HAND DRIVE RENAULT TWINGO + UK REG + with coc +LHD + 5 door Opens in a new window or tab AUTO - LEFT HAND DRIVE - with coc - RENAULT TWINGO Pre-owned \u00a38,995.00 Classified Ad Free collection in person Listed 1d ago Miles: 18,500 Brand: Renault uklefthanddrive 100% positive (57) derosno",
       "url": "https://www.ebay.co.uk/itm/327486681129",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "a288ab01a05d",
@@ -2021,7 +2279,7 @@
       "notes": "EXPORT LOW MILES + LHD LEFT HAND DRIVE + TOYOTA AVENSIS D4D ESTATE + FREE DELIV Opens in a new window or tab TOYOTA + LHD LEFT HAND DRIVE LHD + FREE DELIVERY Pre-owned \u00a32,395.00 Classified Ad Free collection in person Listed 1d ago Miles: 85,000 Brand: Toyota uklefthanddrive 100% positive (57) deros",
       "url": "https://www.ebay.co.uk/itm/327486681093",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "802fc2e55c29",
@@ -2040,7 +2298,7 @@
       "notes": "PETROL VAN + LHD LEFT HAND DRIVE + 2013 VOLKSWAGEN TRANSPORTER T5.1 + A/C + VAN Opens in a new window or tab PETROL 2013 VAN with A/C + FREE DELIVERY + LHD Pre-owned \u00a34,995.00 Classified Ad Free collection in person Listed 1d ago Miles: 89,600 Brand: Volkswagen uklefthanddrive 100% positive (57) der",
       "url": "https://www.ebay.co.uk/itm/327486681038",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "dbb79bf9d8b5",
@@ -2065,7 +2323,7 @@
       "notes": "GERMAN REG+ 50k Miles +LHD LEFT HAND DRIVE+ VW VOLKSWAGEN GOLF PLUS Opens in a new window or tab LOW MILES +VW GOLF + FREE DEL + LHD + APPOINT ONLY Pre-owned \u00a34,795.00 Classified Ad Free collection in person Listed 1d ago Miles: 50,300 Brand: Volkswagen uklefthanddrive 100% positive (57) derosnopS",
       "url": "https://www.ebay.co.uk/itm/327486680996",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "c507f65e3804",
@@ -2084,7 +2342,7 @@
       "notes": "FRENCH FRANCE + LHD LEFT HAND DRIVE + FORD ECOSPORT + CT 05/2027 + INSUR ARRANGE Opens in a new window or tab ST LINE + LHD LEFT HAND DRIVE + FREE DELIVERY Pre-owned \u00a37,995.00 Classified Ad Free collection in person Listed 1d ago Miles: 79,500 Brand: Ford uklefthanddrive 100% positive (57) derosnopS",
       "url": "https://www.ebay.co.uk/itm/327486680862",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "38bcdd4c914d",
@@ -2109,7 +2367,7 @@
       "notes": "FRENCH (OR SPANISH REG) +LHD LEFT HAND DRIVE+36k miles ALFA ROMEO 159 2.0 DIESEL Opens in a new window or tab CAN SPANISH REG - FREE DELIVERY+ LHD+ APPOINT ONLY Pre-owned \u00a37,495.00 Classified Ad Free collection in person Listed 1d ago Miles: 36,000 Brand: Alfa Romeo uklefthanddrive 100% positive (57",
       "url": "https://www.ebay.co.uk/itm/327486680755",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "fcb0d965556f",
@@ -2128,7 +2386,7 @@
       "notes": "FRENCH FRANCE (SPANISH) +LHD LEFT HAND DRIVE+2016 PEUGEOT 2008+CT APRIL 27+SAT N Opens in a new window or tab FRENCH (SPANISH) + FREE DELIV + LHD + APPOINT ONLY Pre-owned \u00a35,995.00 Classified Ad Free collection in person Listed 1d ago Miles: 68,000 Brand: Peugeot uklefthanddrive 100% positive (57) d",
       "url": "https://www.ebay.co.uk/itm/327486680642",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "dda733f51ff1",
@@ -2153,7 +2411,7 @@
       "notes": "LEFT HAND DRIVE LHD VAN + RENAULT KANGOO 1.5 dCi + WITH COC + EU Reg (Belgium) Opens in a new window or tab VAN + 2012 + 107k miles + with EU COC + FREE DELIV Pre-owned \u00a31,995.00 Classified Ad Free collection in person Listed 1d ago Miles: 108,000 Brand: Renault uklefthanddrive 100% positive (57) de",
       "url": "https://www.ebay.co.uk/itm/327486680523",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "c7dbf99b40ee",
@@ -2172,7 +2430,7 @@
       "notes": "2019 Volkswagen Tiguan AUTO+SPAIN SPANISH+LHD LEFT HAND DRIVE+RIGHT HAND+2019 VW Opens in a new window or tab UK REG APPLIED FOR +LHD LEFT HAND DRIVE+FREE DELIV Pre-owned \u00a316,995.00 Classified Ad Free collection in person Listed 1d ago Miles: 81,000 Brand: Volkswagen uklefthanddrive 100% positive (5",
       "url": "https://www.ebay.co.uk/itm/327486680381",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "19a19d924d55",
@@ -2191,26 +2449,7 @@
       "notes": "UK REG + LHD LEFT HAND DRIVE + AUTO + 2015 VW VOLKSWAGEN PASSAT Opens in a new window or tab AUTO + UK REG + FREE DELIVERY + LHD + APPOINT ONLY Pre-owned \u00a36,995.00 Classified Ad Free collection in person Listed 1d ago Miles: 107,300 Brand: Volkswagen uklefthanddrive 100% positive (57) derosnopS",
       "url": "https://www.ebay.co.uk/itm/327486680316",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
-    },
-    {
-      "id": "ef99ba9bc3cd",
-      "fingerprint": "URL-EF99BA9BC3CD",
-      "vrm": "LHD-UK",
-      "title": "LHD LEFT HAND DRIVE + 11/2018 PEUGEOT 3008 + 1.5 BLUE Hdi + 47k MILES",
-      "meta": "2018 \u00b7 eBay Motors",
-      "town": "UK Nationwide",
-      "askPrice": 8995,
-      "platforms": [
-        "eBay Motors"
-      ],
-      "sellerType": "private",
-      "image": "https://i.ebayimg.com/images/g/Xx4AAeSw0qJrDqL4/s-l500.webp",
-      "flags": [],
-      "notes": "LHD LEFT HAND DRIVE + 11/2018 PEUGEOT 3008 + 1.5 BLUE Hdi + 47k MILES Opens in a new window or tab FREE DELIVERY + LHD + APPOINT ONLY Pre-owned \u00a38,995.00 Classified Ad Free collection in person Listed 1d ago Miles: 47,000 Brand: Peugeot uklefthanddrive 100% positive (57) derosnopS",
-      "url": "https://www.ebay.co.uk/itm/327486680269",
-      "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "ea53b8612114",
@@ -2229,7 +2468,7 @@
       "notes": "UK REG + LHD LEFT HAND DRIVE + 2014 FORD FIESTA + 1.0 PETROL + LOW MILES Opens in a new window or tab UK REG APPLIED FOR+FREE DELIVERY+ LHD+APPOINT ONLY Pre-owned \u00a34,495.00 Classified Ad Free collection in person Listed 1d ago Miles: 77,800 Brand: Ford uklefthanddrive 100% positive (57) derosnopS",
       "url": "https://www.ebay.co.uk/itm/327486680222",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "3d305b0ce36c",
@@ -2248,7 +2487,7 @@
       "notes": "UK REG APPLIED + LHD LEFT HAND DRIVE + VAUXHALL ASTRA 1.7 CDTi DIESEL + COC Opens in a new window or tab APPLIED FOR UK REG+FREE DELIVERY+LHD+ APPOINT ONLY Pre-owned \u00a34,000.00 Classified Ad Free collection in person Listed 1d ago Miles: 75,500 Brand: Vauxhall/ Opel uklefthanddrive 100% positive (57)",
       "url": "https://www.ebay.co.uk/itm/327486680177",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "143d494b36fc",
@@ -2267,7 +2506,7 @@
       "notes": "LEFT HAND DRIVE PORSCHE CAYENNE S 4.8 V8 PETROL 4X4 AUTO 2011 [61] WHITE LHD Opens in a new window or tab | UK REG | FSH | HIGH SPEC | SAT NAV | PANO ROOF | Pre-owned \u00a317,990.00 Classified Ad Free collection in person Listed 1d ago Miles: 89,000 Brand: Porsche online_vehicle_solutions 100% positive ",
       "url": "https://www.ebay.co.uk/itm/840181192438",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "522975c31dfd",
@@ -2286,7 +2525,7 @@
       "notes": "LEFT HAND DRIVE MITSUBISHI OUTLANDER 2010 2400CC LPG 5 SPEED MANUAL LHD Opens in a new window or tab Pre-owned \u00a31,800.00 1 bid Free collection in person Listed 2d ago Miles: 165,000 Brand: Mitsubishi iqmoha_16 100% positive (2) derosnopS",
       "url": "https://www.ebay.co.uk/itm/407400171545",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "dd23b95d8511",
@@ -2305,7 +2544,7 @@
       "notes": "Toyota RAV4 2025 LHD AWD 2.5 Petrol 4WD Automatic Panorama Opens in a new window or tab Pre-owned \u00a329,000.00 or Best Offer Free collection in person Listed 2d ago Miles: 15,000 Brand: Toyota lakar3142 100% positive (2) derosnopS",
       "url": "https://www.ebay.co.uk/itm/168896330592",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "f305212fc16e",
@@ -2324,7 +2563,7 @@
       "notes": "2010 Lexus RX 3.5 450h V6 SE-I CVT 4WD 5DR LEFT HAND DRIVE 4x4 Petrol/Electric H Opens in a new window or tab PETROL ELECTRIC HYBRID+AUTOMATIC+LEFT HAND DRIVE Pre-owned \u00a38,995.00 Classified Ad Free collection in person Listed 2d ago Miles: 119,000 Brand: Lexus cheshamlhd164 100% positive (42) derosn",
       "url": "https://www.ebay.co.uk/itm/900134609349",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "36a065b58cc0",
@@ -2343,7 +2582,7 @@
       "notes": "CHRYSLER 300C SRT-8, 59,000 MILES, LEFT HAND DRIVE,  6.1 HEMI, EX EMBASSY CAR! Opens in a new window or tab DECEMBER 2010, DELIVERED MID 2011, RARE LHD! ULEZ OK! Pre-owned \u00a311,850.00 Classified Ad with Best Offer Free collection in person Listed 2d ago Miles: 59,000 Brand: Chrysler oakcrestspecialis",
       "url": "https://www.ebay.co.uk/itm/267858878433",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "b1469979924a",
@@ -2368,7 +2607,7 @@
       "notes": "Spanish Registered 7 Seats LHD Opel Zafira - Left Hand Drive Spanish LHD Opens in a new window or tab Ideal for Spain/France/EU - Large Boot Space - 7 Seater Pre-owned \u00a32,995.00 Classified Ad with Best Offer Free collection in person Listed 2d ago Miles: 140,000 Brand: Opel asfand_9211 100% positive",
       "url": "https://www.ebay.co.uk/itm/407399392779",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "fd524c8cc99f",
@@ -2387,26 +2626,7 @@
       "notes": "Left hand drive, Ford Escape / Kuga, 2016, Petrol, 4x4, Automatic, air-con, Opens in a new window or tab ##SEE MY OTHER ITEMS, DOWN & TO THE RIGHT## Pre-owned \u00a37,000.00 Classified Ad with Best Offer Free collection in person Listed 2d ago Miles: 89,313 Brand: Ford quinton_leigh 100% positive (1.5K) ",
       "url": "https://www.ebay.co.uk/itm/880165015606",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
-    },
-    {
-      "id": "2d75212d48b8",
-      "fingerprint": "URL-2D75212D48B8",
-      "vrm": "LHD-UK",
-      "title": "SUZUKI SX4 1.6 GLX 4X4 SPANISH LHD IN SPAIN 96000 MILES SUPERB 2013",
-      "meta": "2013 \u00b7 eBay Motors",
-      "town": "UK Nationwide",
-      "askPrice": 5875,
-      "platforms": [
-        "eBay Motors"
-      ],
-      "sellerType": "private",
-      "image": "https://i.ebayimg.com/images/g/EAEAAeSwvG9q-t6d/s-l500.webp",
-      "flags": [],
-      "notes": "SUZUKI SX4 1.6 GLX 4X4 SPANISH LHD IN SPAIN 96000 MILES SUPERB 2013 Opens in a new window or tab MORE CARS AVAILABLE ON MY WEBSITE WWW.CARSINSPAIN.ES Pre-owned \u00a35,875.00 Classified Ad with Best Offer from Spain Free collection in person Listed Nov 28 Miles: 96,000 Brand: Suzuki carsinspainsl 100% po",
-      "url": "https://www.ebay.co.uk/itm/137970164832",
-      "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "ff369fa75d0f",
@@ -2425,26 +2645,7 @@
       "notes": "2010 SEAT Altea XL 1.2 TSi ECOMOTIVE 5DR PETROL LEFT HAND DRIVE Estate Petrol Ma Opens in a new window or tab UK REGISTERED LEFT HAND DRIVE Pre-owned \u00a32,995.00 Classified Ad Free collection in person Listed Nov 27 Miles: 114,000 Brand: Seat cheshamlhd164 100% positive (42) derosnopS",
       "url": "https://www.ebay.co.uk/itm/900126654330",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
-    },
-    {
-      "id": "d285865ffdc1",
-      "fingerprint": "URL-D285865FFDC1",
-      "vrm": "LHD-UK",
-      "title": "PEUGEOT 3008 ALLURE 1.6 PHEV AUTO SPANISH LHD IN SPAIN 102000 MILES SUPERB 2022",
-      "meta": "2022 \u00b7 eBay Motors",
-      "town": "UK Nationwide",
-      "askPrice": 15175,
-      "platforms": [
-        "eBay Motors"
-      ],
-      "sellerType": "private",
-      "image": "https://i.ebayimg.com/images/g/bR4AAeSwyPxrCsiK/s-l500.webp",
-      "flags": [],
-      "notes": "PEUGEOT 3008 ALLURE 1.6 PHEV AUTO SPANISH LHD IN SPAIN 102000 MILES SUPERB 2022 Opens in a new window or tab MORE CARS AVAILABLE ON MY WEBSITE WWW.CARSINSPAIN.ES Pre-owned \u00a315,175.00 Classified Ad with Best Offer from Spain Free collection in person Listed Nov 27 Miles: 102,000 Brand: Peugeot carsin",
-      "url": "https://www.ebay.co.uk/itm/137967582991",
-      "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "05498dd404c4",
@@ -2463,7 +2664,7 @@
       "notes": "Left hand drive, Ford Edge, Petrol, Auto, Air-con,  85k miles, 2016 Opens in a new window or tab ##SEE MY OTHER ITEMS, DOWN & TO THE RIGHT## Pre-owned \u00a38,500.00 Classified Ad with Best Offer Free collection in person Listed Nov 27 Miles: 85,415 Brand: Ford quinton_leigh 100% positive (1.5K) derosnop",
       "url": "https://www.ebay.co.uk/itm/880156700216",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "b8a3de25c8c3",
@@ -2482,7 +2683,7 @@
       "notes": "Porsche Cayenne Left Hand Drive Petrol 3.6 S Automatic Opens in a new window or tab Pre-owned \u00a37,495.00 or Best Offer Free collection in person Free returns 31 watchers Listed Nov 27 Miles: 85,000 Brand: Porsche prestigelefthanddrive 100% positive (174) derosnopS",
       "url": "https://www.ebay.co.uk/itm/840169806729",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "5a09ce2c7789",
@@ -2501,7 +2702,7 @@
       "notes": "LEFT HAND DRIVE VOLKSWAGEN CADDY LIFE 2.0 TDI 4MOTION 2012 LWB DAY VAN AWD LHD\u2705 Opens in a new window or tab RARE LHD 4MOTION\u2705NEW CLUTCH\u2705TOWBAR\u2705LED BAR\u2705AC\u2705CRUISE\u2705 Pre-owned \u00a35,995.00 Classified Ad Free collection in person Listed Nov 26 Miles: 160,000 Brand: Volkswagen marvelousltd 100% positive (24",
       "url": "https://www.ebay.co.uk/itm/257873592386",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "389353ac3751",
@@ -2520,7 +2721,7 @@
       "notes": "Land Rover Defender 110 Wolf HardTop FFR Left Hand Drive Van Diesel Manual Opens in a new window or tab 65000 Miles Pre-owned \u00a314,995.00 Classified Ad Free collection in person Listed Nov 26 Miles: 65,000 Brand: Land Rover edwtuc1017 0% positive (12) derosnopS",
       "url": "https://www.ebay.co.uk/itm/407391186689",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "11564478e0c7",
@@ -2539,64 +2740,7 @@
       "notes": "2021 Dodge Charger GT 8 Speed Automatic Saloon 5-seats LHD 300hp SALOON Petrol A Opens in a new window or tab UK Registered, Full service history, Great spec! Pre-owned \u00a322,995.00 Classified Ad Free collection in person Listed 1d ago Miles: 31,000 Brand: Dodge thackraycarsales 100% positive (1K) der",
       "url": "https://www.ebay.co.uk/itm/327487284443",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
-    },
-    {
-      "id": "195233e94c7a",
-      "fingerprint": "URL-195233E94C7A",
-      "vrm": "LHD-UK",
-      "title": "Dacia Duster 1.5 Blue dCi Prestige 5DR LHD SUV Diesel Manual",
-      "meta": "2016 \u00b7 eBay Motors",
-      "town": "UK Nationwide",
-      "askPrice": 8950,
-      "platforms": [
-        "eBay Motors"
-      ],
-      "sellerType": "private",
-      "image": "https://i.ebayimg.com/images/g/CbYAAeSw9ZFrDYbn/s-l500.webp",
-      "flags": [],
-      "notes": "Dacia Duster 1.5 Blue dCi Prestige 5DR LHD  SUV Diesel Manual Opens in a new window or tab DIESEL, CLIMATE, APPLE CAR PLAY, FRENCH PLATES,LHD Pre-owned \u00a38,950.00 Classified Ad Free collection in person Listed 2d ago Miles: 99,880 Brand: Dacia lhdplace 0% positive (59) derosnopS",
-      "url": "https://www.ebay.co.uk/itm/117550618167",
-      "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
-    },
-    {
-      "id": "a0f515353062",
-      "fingerprint": "URL-A0F515353062",
-      "vrm": "LHD-UK",
-      "title": "2017 Land Rover Range Rover AUTOBIOGRAPHY LWB LHD MPV PETROL Automatic",
-      "meta": "2017 \u00b7 eBay Motors",
-      "town": "UK Nationwide",
-      "askPrice": 25750,
-      "platforms": [
-        "eBay Motors"
-      ],
-      "sellerType": "private",
-      "image": "https://i.ebayimg.com/images/g/ea0AAeSwMztrCukH/s-l500.webp",
-      "flags": [],
-      "notes": "2017 Land Rover Range Rover AUTOBIOGRAPHY LWB LHD MPV PETROL Automatic Opens in a new window or tab UK PLATES, V8 SUPERCHARGED, LWB, LEFT HAND DRIVE Pre-owned \u00a325,750.00 Classified Ad Free collection in person Listed Nov 28 Miles: 84,145 Brand: Land Rover lhdplace 0% positive (59) derosnopS",
-      "url": "https://www.ebay.co.uk/itm/117547408478",
-      "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
-    },
-    {
-      "id": "0a2635dbff23",
-      "fingerprint": "URL-0A2635DBFF23",
-      "vrm": "LHD-UK",
-      "title": "Lhd Vw Golf V",
-      "meta": "2016 \u00b7 eBay Motors",
-      "town": "UK Nationwide",
-      "askPrice": 2750,
-      "platforms": [
-        "eBay Motors"
-      ],
-      "sellerType": "private",
-      "image": "https://i.ebayimg.com/images/g/l6QAAeSwjzFrCr6K/s-l500.webp",
-      "flags": [],
-      "notes": "Lhd Vw Golf V Opens in a new window or tab Pre-owned \u00a32,750.00 or Best Offer Free collection in person Listed Nov 28 Miles: 165,000 Brand: Volkswagen mieczyslaw1968 0% positive (651) derosnopS",
-      "url": "https://www.ebay.co.uk/itm/267857050542",
-      "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "94a4ef7c112a",
@@ -2615,7 +2759,7 @@
       "notes": "2025 Citroen Ami 5.4kWh Auto 2dr (LHD) Electric Automatic Opens in a new window or tab ONE OWNER + AMI POP PACK Pre-owned \u00a36,250.00 Classified Ad Free collection in person Listed Nov 28 Miles: 35 Brand: Citro\u00ebn hkprestig-0 0% positive (0) derosnopS",
       "url": "https://www.ebay.co.uk/itm/336920269838",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "fcf2172d3f63",
@@ -2634,7 +2778,7 @@
       "notes": "Navigate left Navigate right \u00a327,950 2013 PORSCHE BOXSTER (981) 24V S manual 2013 Convertible 72,500 miles 3.4L 315 BHP Manual Petrol Private seller Leeds",
       "url": "https://www.pistonheads.com/buy/listing/21434219",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "913c755b46cc",
@@ -2653,7 +2797,7 @@
       "notes": "Navigate left Navigate right \u00a323,000 2017 FORD FOCUS  RS 2017 SABRE 400 BHP HPI CLEAR FSH SUPERB CONDITION 2017 Hatchback 59,365 miles 2.3L 345 BHP Manual Petrol Private seller Ripley",
       "url": "https://www.pistonheads.com/buy/listing/21434218",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     },
     {
       "id": "376d2c46679f",
@@ -2672,7 +2816,7 @@
       "notes": "Navigate left Navigate right \u00a369,000 2009 Tesla Roadster Signature 250 2009 Coupe 3,512 miles Auto Electric Private seller Craven Arms",
       "url": "https://www.pistonheads.com/buy/listing/21434215",
       "firstSeen": "2026-12-02T21:14:49.571997+00:00",
-      "lastSeen": "2026-12-02T21:14:49.571997+00:00"
+      "lastSeen": "2026-12-02T21:25:06.856972+00:00"
     }
   ]
 }
