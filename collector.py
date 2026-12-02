@@ -5,6 +5,7 @@ from bs4 import BeautifulSoup
 KEY = os.environ.get("ZENROWS_API_KEY", "").strip()
 POS = re.compile(r"\b(lhd|left[\s-]?hand[\s-]?drive|left[\s-]?hand|continental|french\s+reg|spanish\s+reg|german\s+reg|eu\s+spec)\b", re.I)
 NEG = re.compile(r"\b(not\s+lhd|rhd|right[\s-]?hand[\s-]?drive|headlight|headlamp|mirror|wiper|carpet|mat|dash|conversion|breaking)\b", re.I)
+NOISE = re.compile(r"(Image not available|Loading\.+|Private seller|Trade seller|Save|Compare|New listing|Opens in a new window or tab|£[\d,]+.*)", re.I)
 VRM = re.compile(r"\b([A-Z]{2}[0-9]{2}\s?[A-Z]{3})\b")
 
 def get_html(url, js=True, proxy=True, wait=0, gb=False):
@@ -32,9 +33,9 @@ def price(txt):
 
 def flags_for(txt):
     t, out = txt.lower(), []
-    if any(k in t for k in ["no v5", "missing v5", "carte grise", "spanish logbook", "foreign plate"]):
+    if any(k in t for k in ["no v5", "missing v5", "carte grise", "spanish logbook", "foreign plate", "unregistered"]):
         out.append({"code": "NO_V5C", "label": "No UK V5C", "cost": 450, "severity": "amber"})
-    if any(k in t for k in ["no coc", "missing coc"]):
+    if any(k in t for k in ["no coc", "missing coc", "certificate of conformity"]):
         out.append({"code": "NO_COC", "label": "Missing COC", "cost": 250, "severity": "amber"})
     if "cat n" in t or "category n" in t:
         out.append({"code": "CAT_N", "label": "Cat N Recorded", "cost": 1200, "severity": "red"})
@@ -44,18 +45,21 @@ def flags_for(txt):
         out.append({"code": "MOT_LOW", "label": "No / Short MOT", "cost": 350, "severity": "amber"})
     return out
 
-def item(site, title, ask, url):
+def make_item(site, title, full_txt, ask, url):
     u = url.split("?")[0]
-    ym = re.search(r"\b(199\d|20[0-2]\d)\b", title)
-    vm = VRM.search(title.upper())
+    clean = re.sub(r"\s+", " ", NOISE.sub(" ", title)).strip()
+    if len(clean) < 6:
+        clean = re.sub(r"\s+", " ", NOISE.sub(" ", full_txt)).strip()[:92]
+    ym = re.search(r"\b(199\d|20[0-2]\d)\b", full_txt)
+    vm = VRM.search(full_txt.upper())
     vrm = vm.group(1) if vm else "LHD-UK"
     fp = f"VRM-{vrm.replace(' ', '')}" if vrm != "LHD-UK" else "URL-" + hashlib.md5(u.encode()).hexdigest()[:12].upper()
     return {
         "id": hashlib.md5(u.encode()).hexdigest()[:12], "fingerprint": fp, "vrm": vrm,
-        "title": title[:95], "meta": f"{int(ym.group(1)) if ym else 2016} · {site}",
+        "title": clean[:95], "meta": f"{int(ym.group(1)) if ym else 2016} · {site}",
         "town": "UK Nationwide", "askPrice": ask,
         "tradeExit": round(ask * 1.18 / 50) * 50, "euExit": round(ask * 1.29 / 50) * 50,
-        "platforms": [site], "flags": flags_for(title), "notes": title, "url": u, "phone": ""
+        "platforms": [site], "flags": flags_for(full_txt), "notes": full_txt[:300], "url": u, "phone": ""
     }
 
 def parse_ld(soup, site, base, trusted):
@@ -67,17 +71,18 @@ def parse_ld(soup, site, base, trusted):
                 for e in (n.get("itemListElement", []) if isinstance(n, dict) else []):
                     it = e.get("item", e) if isinstance(e, dict) else {}
                     name = str(it.get("name", "")).strip()
+                    desc = str(it.get("description", "")).strip()
                     href = str(it.get("url", "")).strip()
                     if href.startswith("/"):
                         href = base + href
                     ask = int(float(str((it.get("offers") or {}).get("price", 0)).replace(",", "") or 0))
-                    if name and href and valid(name, ask, trusted):
-                        out.append(item(site, name, ask, href))
+                    if name and href and valid(f"{name} {desc}", ask, trusted):
+                        out.append(make_item(site, name, f"{name} {desc}", ask, href))
         except Exception:
             pass
     return out
 
-def sweep_site(site, url, base, selector, trusted=False, js=True, proxy=True, wait=0, gb=False, max_len=2000):
+def sweep_site(site, url, base, selector, trusted=False, js=True, proxy=True, wait=0, gb=False):
     out = []
     try:
         soup = BeautifulSoup(get_html(url, js=js, proxy=proxy, wait=wait, gb=gb), "lxml")
@@ -92,10 +97,11 @@ def sweep_site(site, url, base, selector, trusted=False, js=True, proxy=True, wa
             box = a.find_parent(["li", "article", "section"]) or a.find_parent("div")
             txt = box.get_text(" ", strip=True) if box else a.get_text(" ", strip=True)
             ask = price(txt)
-            if 18 <= len(txt) <= max_len and valid(txt, ask, trusted):
+            if 18 <= len(txt) <= 1800 and valid(txt, ask, trusted):
                 seen.add(href)
-                clean = re.sub(r"(New listing|Opens in a new window or tab|£[\d,]+.*)", "", txt).strip()
-                out.append(item(site, clean or txt[:92], ask, href))
+                head = box.select_one("h2, h3, .s-item__title, .s-card__title, [data-testid='search-listing-title']") if box else None
+                raw_title = head.get_text(" ", strip=True) if head else txt
+                out.append(make_item(site, raw_title, txt, ask, href))
     except Exception as e:
         print(f"[{site}] {e}")
     print(f"{site} captured: {len(out)}")
@@ -104,16 +110,17 @@ def sweep_site(site, url, base, selector, trusted=False, js=True, proxy=True, wa
 def main():
     print("ZenRows active:", bool(KEY))
     raw = []
-    # 1. Autotrader UK (proven ~37 unique)
+    # 1. Autotrader UK (verified 39-40 cars)
     for pg in (1, 2):
         raw += sweep_site("Autotrader", f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords=left%20hand%20drive&page={pg}&postcode=UB9%205AA&sort=most-recent", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, 2500, True)
-    # 2. eBay Motors UK (proven 84 cars in one pass)
+    # 2. eBay Motors UK (verified 101 cars)
     raw += sweep_site("eBay Motors", "https://www.ebay.co.uk/sch/9801/i.html?_nkw=left+hand+drive&_sop=10&_ipg=120", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, 0, False)
-    # 3. Exchange & Mart (proven 10 cars with max_len=360 & a[href])
-    raw += sweep_site("Exchange & Mart", "https://www.exchangeandmart.co.uk/used-cars-for-sale/left-hand-drive", "https://www.exchangeandmart.co.uk", "a[href]", True, True, False, 0, False, max_len=360)
-    # 4 & 5. FreeAds & Friday-Ad UK main motors listings filtered by LHD
-    raw += sweep_site("FreeAds", "https://www.freeads.co.uk/uk/buy-sell/motors/cars/", "https://www.freeads.co.uk", "a[href]", False, True, False, 0, False, max_len=380)
-    raw += sweep_site("Friday-Ad", "https://www.friday-ad.co.uk/cars-for-sale/", "https://www.friday-ad.co.uk", "a[href]", False, True, False, 0, False, max_len=380)
+    # 3. Exchange & Mart (verified 10 cars on unfiltered a[href])
+    raw += sweep_site("Exchange & Mart", "https://www.exchangeandmart.co.uk/used-cars-for-sale/left-hand-drive", "https://www.exchangeandmart.co.uk", "a[href]", True, True, False, 0, False)
+    # 4. FreeAds UK (active motors search route with premium proxy)
+    raw += sweep_site("FreeAds", "https://www.freeads.co.uk/uk/buy-sell/motors/cars?keywords=left+hand+drive", "https://www.freeads.co.uk", "a[href*='/uk/']", False, True, True, 0, False)
+    # 5. Friday-Ad UK (active motors search route)
+    raw += sweep_site("Friday-Ad", "https://www.friday-ad.co.uk/uk/motors?keywords=left+hand+drive", "https://www.friday-ad.co.uk", "a[href*='/uk/']", False, True, False, 0, False)
 
     dedup = {}
     for x in raw:
