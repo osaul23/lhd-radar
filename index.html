@@ -78,6 +78,7 @@
     }
     .icon-btn { width: 32px; }
     .pill-btn { padding: 0 12px; gap: 5px; }
+    .pill-btn.active-filter { background: var(--blue-bg); color: var(--blue); border-color: var(--blue); }
     .seg {
       display: grid; grid-template-columns: repeat(3, 1fr);
       background: var(--pill-bg); padding: 3px; border-radius: 10px; margin-bottom: 10px;
@@ -106,15 +107,21 @@
       background: var(--card); border: 0.5px solid var(--border); border-radius: 18px;
       padding: 15px 16px; margin-bottom: 11px; box-shadow: var(--shadow);
     }
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-    .car-name { font-size: 16px; font-weight: 650; line-height: 1.3; margin-bottom: 6px; word-break: break-word; }
-    .car-sub { font-size: 12.5px; color: var(--sub); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 11px; }
+    .thumb {
+      width: 78px; height: 58px; border-radius: 10px; object-fit: cover;
+      background: var(--pill-bg); flex-shrink: 0; border: 0.5px solid var(--border);
+    }
+    .card-info { flex: 1; min-width: 0; }
+    .car-name { font-size: 15.5px; font-weight: 650; line-height: 1.3; margin-bottom: 6px; word-break: break-word; }
+    .car-sub { font-size: 12px; color: var(--sub); display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
     .badge { font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 6px; background: var(--pill-bg); color: var(--text); }
     .badge.just-in { background: var(--blue-bg); color: var(--blue); font-weight: 700; letter-spacing: 0.3px; }
     .badge.new { background: var(--green-bg); color: var(--green); font-weight: 700; letter-spacing: 0.3px; }
+    .badge.priv { background: var(--green-bg); color: var(--green); }
     .hero { text-align: right; flex-shrink: 0; }
     .hero-lbl { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
-    .hero-val { font-family: ui-monospace, "SF Mono", monospace; font-size: 20px; font-weight: 700; margin-top: 2px; }
+    .hero-val { font-family: ui-monospace, "SF Mono", monospace; font-size: 19px; font-weight: 700; margin-top: 2px; }
     .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 0.5px solid var(--border); }
     .f-pill { font-size: 11.5px; font-weight: 600; padding: 4px 9px; border-radius: 8px; }
     .f-pill.clean { background: var(--green-bg); color: var(--green); }
@@ -148,6 +155,7 @@
     <div class="top-row">
       <div class="title"><span class="dot"></span><span>LHD Radar</span></div>
       <div class="top-actions">
+        <button class="pill-btn" id="privBtn" type="button">Private Only</button>
         <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle theme">☾</button>
         <button class="pill-btn" id="syncBtn" type="button">↻ <span id="syncLbl">Sync</span></button>
       </div>
@@ -185,13 +193,14 @@
 
   <script>
     const KEY = "lhd_radar_v11";
-    let st = { listings: [], generatedAt: "", shortlist: [], passed: [], tier: "all", tab: "radar", sort: "latest", theme: "light", status: "Ready" };
+    let st = { listings: [], generatedAt: "", shortlist: [], passed: [], tier: "all", tab: "radar", sort: "latest", privateOnly: false, theme: "light", status: "Ready" };
     try {
       const saved = JSON.parse(localStorage.getItem(KEY) || localStorage.getItem("lhd_radar_v10") || "null");
       if (saved) {
         st.shortlist = Array.isArray(saved.shortlist) ? saved.shortlist : [];
         st.passed = Array.isArray(saved.passed) ? saved.passed : [];
         if (saved.sort) st.sort = saved.sort;
+        if (typeof saved.privateOnly === "boolean") st.privateOnly = saved.privateOnly;
       }
     } catch (e) {}
 
@@ -199,11 +208,15 @@
       document.documentElement.classList.toggle("dark", st.theme === "dark");
       document.getElementById("themeBtn").textContent = st.theme === "dark" ? "☀" : "☾";
     }
+    function applyPrivateBtn() {
+      document.getElementById("privBtn").classList.toggle("active-filter", st.privateOnly);
+    }
     applyTheme();
+    applyPrivateBtn();
 
     function save() {
       try {
-        localStorage.setItem(KEY, JSON.stringify({ shortlist: st.shortlist, passed: st.passed, sort: st.sort }));
+        localStorage.setItem(KEY, JSON.stringify({ shortlist: st.shortlist, passed: st.passed, sort: st.sort, privateOnly: st.privateOnly }));
         localStorage.removeItem("lhd_radar_v10");
       } catch (e) {}
     }
@@ -262,7 +275,8 @@
     function render() {
       const q = document.getElementById("qInput").value.trim().toLowerCase();
       const feed = document.getElementById("feed");
-      const radar = st.listings.filter(c => !st.shortlist.includes(c.id) && !st.passed.includes(c.id));
+      const basePool = st.privateOnly ? st.listings.filter(c => c.sellerType === "private") : st.listings;
+      const radar = basePool.filter(c => !st.shortlist.includes(c.id) && !st.passed.includes(c.id));
       document.getElementById("cShort").textContent = st.shortlist.length;
       document.getElementById("cPass").textContent = st.passed.length;
 
@@ -271,8 +285,8 @@
       document.getElementById("cFlags").textContent = radar.filter(c => c.flags && c.flags.length > 0).length;
 
       let pool = radar;
-      if (st.tab === "shortlist") pool = st.listings.filter(c => st.shortlist.includes(c.id));
-      if (st.tab === "passed") pool = st.listings.filter(c => st.passed.includes(c.id));
+      if (st.tab === "shortlist") pool = basePool.filter(c => st.shortlist.includes(c.id));
+      if (st.tab === "passed") pool = basePool.filter(c => st.passed.includes(c.id));
 
       let list = pool.filter(c => {
         const hasFlags = c.flags && c.flags.length > 0;
@@ -281,7 +295,7 @@
           if (st.tier === "flags" && !hasFlags) return false;
         }
         if (!q) return true;
-        return (c.title + " " + c.vrm + " " + (c.platforms || []).join(" ")).toLowerCase().includes(q);
+        return (c.title + " " + c.vrm + " " + (c.sellerType || "") + " " + (c.platforms || []).join(" ")).toLowerCase().includes(q);
       });
 
       if (st.sort === "low") list = [...list].sort((a, b) => a.askPrice - b.askPrice);
@@ -296,6 +310,11 @@
           const title = esc(cleanTitle(c.title, site));
           const flags = Array.isArray(c.flags) ? c.flags : [];
           const ageBadge = freshnessBadge(c.firstSeen);
+          const isPriv = c.sellerType === "private";
+          const sellerBadge = `<span class="badge ${isPriv ? "priv" : ""}">${isPriv ? "Private" : "Trade"}</span>`;
+          const thumbHtml = c.image
+            ? `<img class="thumb" src="${esc(c.image)}" alt="${title}" loading="lazy" onerror="this.style.display='none'" />`
+            : "";
           const pills = flags.length
             ? flags.map(f => `<span class="f-pill ${esc(f.severity || "amber")}">${esc(f.label)}</span>`).join("")
             : `<span class="f-pill clean">No Paperwork Flags</span>`;
@@ -303,9 +322,10 @@
           return `
             <div class="card">
               <div class="card-top">
-                <div>
+                ${thumbHtml}
+                <div class="card-info">
                   <div class="car-name">${title}</div>
-                  <div class="car-sub"><span class="badge">${esc(site)}</span>${ageBadge}<span>${esc(c.vrm || "LHD-UK")}</span></div>
+                  <div class="car-sub"><span class="badge">${esc(site)}</span>${sellerBadge}${ageBadge}<span>${esc(c.vrm || "LHD-UK")}</span></div>
                 </div>
                 <div class="hero">
                   <div class="hero-lbl">Asking</div>
@@ -323,6 +343,10 @@
         }).join("");
     }
 
+    document.getElementById("privBtn").addEventListener("click", function () {
+      st.privateOnly = !st.privateOnly;
+      applyPrivateBtn(); save(); render();
+    });
     document.getElementById("themeBtn").addEventListener("click", function () {
       st.theme = st.theme === "dark" ? "light" : "dark";
       applyTheme();
