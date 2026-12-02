@@ -35,8 +35,8 @@ jobs:
         env:
           ZENROWS_API_KEY: ${{ secrets.ZENROWS_API_KEY }}
         run: |
-          if [[ "${{ github.event.schedule }}" == "*/30 8-21 * * *" ]]; then
-            python -u collector.py --fast
+          if [[ "${{ github.event.schedule }}" == "10 6,18 * * *" ]]; then
+            python -u collector.py --deep
           else
             python -u collector.py
           fi
