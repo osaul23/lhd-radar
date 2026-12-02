@@ -1,8 +1,10 @@
-import os, json, re, hashlib, requests
+import os, sys, json, re, hashlib, requests
 from datetime import datetime, timezone, timedelta
 from bs4 import BeautifulSoup
 
 KEY = os.environ.get("ZENROWS_API_KEY", "").strip()
+FAST_MODE = "--fast" in sys.argv
+
 POS = re.compile(r"\b(lhd|left[\s-]?hand[\s-]?drive|left[\s-]?hand|continental|french\s+reg|spanish\s+reg|german\s+reg|eu\s+spec)\b", re.I)
 NEG = re.compile(r"\b(not\s+lhd|rhd|right[\s-]?hand[\s-]?drive|headlight|headlamp|mirror|wiper|carpet|mat|dash|conversion|breaking)\b", re.I)
 PREFIX = re.compile(r"^(?:ad\s+)?(?:reserve\s+online\s+)?advert\s+Toggle pictures left\s+Toggle pictures right\s+\d+/\d+\s*", re.I)
@@ -81,8 +83,9 @@ def parse_ld(soup, site, base, trusted, now_iso):
     return out
 
 def sweep_paginated(site, url_fn, base, selector, now_iso, trusted=False, js=True, proxy=True, wait=0, gb=False, max_len=1800, max_pages=20):
+    limit = 1 if FAST_MODE else max_pages
     site_items, seen_urls = [], set()
-    for pg in range(1, max_pages + 1):
+    for pg in range(1, limit + 1):
         url = url_fn(pg)
         added = 0
         try:
@@ -111,45 +114,44 @@ def sweep_paginated(site, url_fn, base, selector, now_iso, trusted=False, js=Tru
             break
         if added == 0:
             break
-    print(f"{site} captured: {len(site_items)} (stopped at p{pg})")
+    print(f"{site} captured: {len(site_items)} (mode={'FAST' if FAST_MODE else 'DEEP'}, stopped at p{pg})")
     return site_items
 
 def main():
-    print("ZenRows active:", bool(KEY))
+    print("ZenRows active:", bool(KEY), "| Fast mode:", FAST_MODE)
     now = datetime.now(timezone.utc)
     now_iso = now.isoformat()
     cutoff = now - timedelta(days=14)
 
-    prev_first_seen = {}
+    prev_map = {}
     try:
         with open("listings.json", "r", encoding="utf-8") as f:
             for item in json.load(f).get("listings", []):
-                if item.get("fingerprint") and item.get("firstSeen"):
-                    prev_first_seen[item["fingerprint"]] = item["firstSeen"]
+                if item.get("fingerprint"):
+                    prev_map[item["fingerprint"]] = item
     except Exception:
         pass
 
     raw = []
-    # 1. Autotrader UK: crawl until empty for both "left hand drive" and "lhd"
     for kw in ("left%20hand%20drive", "lhd"):
         raw += sweep_paginated("Autotrader", lambda pg, k=kw: f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords={k}&page={pg}&postcode=UB9%205AA&sort=most-recent", "https://www.autotrader.co.uk", "a[href*='/car-details/']", now_iso, True, True, True, 2000, True)
-    # 2. eBay Motors UK: crawl until empty for both "left hand drive" and "lhd"
     for kw in ("left+hand+drive", "lhd"):
         raw += sweep_paginated("eBay Motors", lambda pg, k=kw: f"https://www.ebay.co.uk/sch/9801/i.html?_nkw={k}&_sop=10&_ipg=120&_pgn={pg}", "https://www.ebay.co.uk", "a[href*='/itm/']", now_iso, False, True, True, 0, False)
-    # 3. Gumtree UK: crawl until empty
     raw += sweep_paginated("Gumtree", lambda pg: f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/page{pg}/srpsearch+left+hand+drive", "https://www.gumtree.com", "a[href*='/p/']", now_iso, True, True, True, 1200, True)
-    # 4. PistonHeads UK LHD: crawl until empty
     raw += sweep_paginated("PistonHeads", lambda pg: f"https://www.pistonheads.com/buy/search?lhd=true&page={pg}", "https://www.pistonheads.com", "a[href*='/buy/listing/']", now_iso, True, True, True, 1200, True)
-    # 5. Car & Classic UK LHD: crawl until empty
     raw += sweep_paginated("Car & Classic", lambda pg: f"https://www.carandclassic.com/list/0/lhd/?page={pg}", "https://www.carandclassic.com", "a[href*='/l/'], a[href*='/car/']", now_iso, False, True, True, 1200, True)
-    # 6. Exchange & Mart UK LHD: crawl until empty
     raw += sweep_paginated("Exchange & Mart", lambda pg: f"https://www.exchangeandmart.co.uk/used-cars-for-sale?keyword=left+hand+drive&page={pg}", "https://www.exchangeandmart.co.uk", "a[href*='/used-cars-for-sale/']", now_iso, True, True, True, 1200, True, max_len=1400)
 
-    dedup = {}
+    dedup = dict(prev_map) if FAST_MODE else {}
+    new_count = 0
+
     for x in raw:
         fp = x["fingerprint"]
-        if fp in prev_first_seen:
-            x["firstSeen"] = prev_first_seen[fp]
+        if fp in prev_map:
+            x["firstSeen"] = prev_map[fp].get("firstSeen", now_iso)
+        else:
+            new_count += 1
+
         if fp not in dedup:
             dedup[fp] = x
         else:
@@ -157,8 +159,8 @@ def main():
                 if p not in dedup[fp]["platforms"]:
                     dedup[fp]["platforms"].append(p)
             dedup[fp]["askPrice"] = min(dedup[fp]["askPrice"], x["askPrice"])
+            dedup[fp]["lastSeen"] = now_iso
 
-    # Keep active listings first seen within the last 14 days, sorted newest first
     final = []
     for x in dedup.values():
         try:
@@ -175,7 +177,7 @@ def main():
 
     with open("listings.json", "w", encoding="utf-8") as f:
         json.dump({"generatedAt": now_iso, "totalUnique": len(final), "listings": final}, f, indent=2)
-    print("Total unique active UK LHD vehicles written:", len(final))
+    print(f"Total active written: {len(final)} | Brand new arrivals: {new_count}")
 
 if __name__ == "__main__":
     main()
