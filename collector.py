@@ -1,9 +1,10 @@
 import os, sys, json, re, hashlib, requests
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone, timedelta
 from bs4 import BeautifulSoup
 
 KEY = os.environ.get("ZENROWS_API_KEY", "").strip()
-FAST_MODE = "--fast" in sys.argv
+DEEP_MODE = "--deep" in sys.argv
 MIN_YEAR = 2005
 
 POS = re.compile(r"\b(lhd|left[\s-]?hand[\s-]?drive|left[\s-]?hand|continental|french\s+reg|spanish\s+reg|german\s+reg|eu\s+spec)\b", re.I)
@@ -16,24 +17,21 @@ PRE_2005_PLATE = re.compile(r"\b[A-Z]{2}(?:51|02|52|03|53|04|54)\s?[A-Z]{3}\b|\b
 
 def get_html(url, js=True, proxy=True, wait=0, gb=False):
     if not KEY:
-        return requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=25).text
+        return requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=20).text
     p = {"url": url, "apikey": KEY}
     if js: p["js_render"] = "true"
     if wait: p["wait"] = str(wait)
     if proxy: p["premium_proxy"] = "true"
     if gb: p["proxy_country"] = "gb"
-    r = requests.get("https://api.zenrows.com/v1/", params=p, timeout=35)
+    r = requests.get("https://api.zenrows.com/v1/", params=p, timeout=30)
     r.raise_for_status()
     return r.text
 
 def is_2005_plus(txt):
-    up = txt.upper()
-    if PRE_2005_PLATE.search(up):
+    if PRE_2005_PLATE.search(txt.upper()):
         return False
     years = [int(y) for y in YEAR_RE.findall(txt)]
-    if years and max(years) < MIN_YEAR:
-        return False
-    return True
+    return not (years and max(years) < MIN_YEAR)
 
 def valid(txt, ask, trusted=False):
     return (1200 <= ask <= 350000) and not NEG.search(txt) and is_2005_plus(txt) and (trusted or bool(POS.search(txt)))
@@ -58,11 +56,9 @@ def flags_for(txt):
 
 def make_item(site, title, full_txt, ask, url, now_iso):
     u = url.split("?")[0]
-    clean = PREFIX.sub("", title).strip()
-    clean = re.sub(r"\s+", " ", NOISE.sub(" ", clean)).strip()
+    clean = re.sub(r"\s+", " ", NOISE.sub(" ", PREFIX.sub("", title).strip())).strip()
     if len(clean) < 6:
-        fallback = PREFIX.sub("", full_txt).strip()
-        clean = re.sub(r"\s+", " ", NOISE.sub(" ", fallback)).strip()[:92]
+        clean = re.sub(r"\s+", " ", NOISE.sub(" ", PREFIX.sub("", full_txt).strip())).strip()[:92]
     years = [int(y) for y in YEAR_RE.findall(full_txt) if int(y) >= MIN_YEAR]
     vm = VRM.search(full_txt.upper())
     vrm = vm.group(1) if vm else "LHD-UK"
@@ -94,19 +90,21 @@ def parse_ld(soup, site, base, trusted, now_iso):
             pass
     return out
 
-def sweep_paginated(site, url_fn, base, selector, now_iso, trusted=False, js=True, proxy=True, wait=0, gb=False, max_len=1800, max_pages=15):
-    limit = 1 if FAST_MODE else max_pages
+def sweep_source(cfg, now_iso):
+    site, url_fn, base, selector, trusted, js, proxy, wait, gb, max_len, max_pages = cfg
+    limit = max_pages if DEEP_MODE else 1
     site_items, seen_urls = [], set()
+    stopped_pg = 1
     for pg in range(1, limit + 1):
+        stopped_pg = pg
         url = url_fn(pg)
-        added = 0
+        before = len(seen_urls)
         try:
             soup = BeautifulSoup(get_html(url, js=js, proxy=proxy, wait=wait, gb=gb), "lxml")
             for item in parse_ld(soup, site, base, trusted, now_iso):
                 if item["url"] not in seen_urls:
                     seen_urls.add(item["url"])
                     site_items.append(item)
-                    added += 1
             for a in soup.select(selector):
                 href = a["href"].split("?")[0]
                 if href.startswith("/"): href = base + href
@@ -120,17 +118,17 @@ def sweep_paginated(site, url_fn, base, selector, now_iso, trusted=False, js=Tru
                     head = box.select_one("h2, h3, .s-item__title, .s-card__title") if box else None
                     raw_title = head.get_text(" ", strip=True) if head else txt
                     site_items.append(make_item(site, raw_title, txt, ask, href, now_iso))
-                    added += 1
         except Exception as e:
             print(f"[{site} p{pg}] {e}")
             break
-        if added == 0:
+        # Stop immediately if page yielded zero NEW unique URLs (catches repeated end-of-list pages)
+        if len(seen_urls) == before:
             break
-    print(f"{site} captured: {len(site_items)} (mode={'FAST' if FAST_MODE else 'DEEP'}, stopped at p{pg})")
+    print(f"{site} captured: {len(site_items)} (mode={'DEEP' if DEEP_MODE else 'FAST'}, stopped p{stopped_pg})")
     return site_items
 
 def main():
-    print("ZenRows active:", bool(KEY), "| Fast mode:", FAST_MODE, "| Min year:", MIN_YEAR)
+    print("ZenRows active:", bool(KEY), "| Mode:", "DEEP" if DEEP_MODE else "FAST", "| Min year:", MIN_YEAR)
     now = datetime.now(timezone.utc)
     now_iso = now.isoformat()
     cutoff = now - timedelta(days=14)
@@ -144,23 +142,24 @@ def main():
     except Exception:
         pass
 
-    raw = []
-    # 1. Autotrader UK (2005+ floor in URL + parser)
-    for kw in ("left%20hand%20drive", "lhd"):
-        raw += sweep_paginated("Autotrader", lambda pg, k=kw: f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords={k}&page={pg}&postcode=UB9%205AA&sort=most-recent&year-from={MIN_YEAR}", "https://www.autotrader.co.uk", "a[href*='/car-details/']", now_iso, True, True, True, 2000, True)
-    # 2. eBay Motors UK
-    for kw in ("left+hand+drive", "lhd"):
-        raw += sweep_paginated("eBay Motors", lambda pg, k=kw: f"https://www.ebay.co.uk/sch/9801/i.html?_nkw={k}&_sop=10&_ipg=120&_pgn={pg}", "https://www.ebay.co.uk", "a[href*='/itm/']", now_iso, False, True, True, 0, False)
-    # 3. Gumtree UK
-    raw += sweep_paginated("Gumtree", lambda pg: "https://www.gumtree.com/cars-vans-motorbikes/cars/uk/srpsearch+left+hand+drive" if pg == 1 else f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/page{pg}/srpsearch+left+hand+drive", "https://www.gumtree.com", "a[href*='/p/']", now_iso, True, True, True, 1200, True)
-    # 4. PistonHeads UK LHD (2005+ floor in URL + parser)
-    raw += sweep_paginated("PistonHeads", lambda pg: f"https://www.pistonheads.com/buy/search?lhd=true&page={pg}&year-from={MIN_YEAR}", "https://www.pistonheads.com", "a[href*='/buy/listing/']", now_iso, True, True, True, 1200, True)
-    # 5. Car & Classic UK LHD
-    raw += sweep_paginated("Car & Classic", lambda pg: f"https://www.carandclassic.com/list/0/lhd/?page={pg}", "https://www.carandclassic.com", "a[href*='/l/'], a[href*='/car/']", now_iso, False, True, True, 1200, True)
-    # 6. Exchange & Mart UK LHD
-    raw += sweep_paginated("Exchange & Mart", lambda pg: f"https://www.exchangeandmart.co.uk/used-cars-for-sale?keyword=left+hand+drive&page={pg}", "https://www.exchangeandmart.co.uk", "a[href*='/used-cars-for-sale/']", now_iso, True, True, True, 1200, True, max_len=1400)
+    sources = [
+        ("Autotrader", lambda pg: f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords=left%20hand%20drive&page={pg}&postcode=UB9%205AA&sort=most-recent&year-from={MIN_YEAR}", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, 1800, True, 1800, 12),
+        ("Autotrader", lambda pg: f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords=lhd&page={pg}&postcode=UB9%205AA&sort=most-recent&year-from={MIN_YEAR}", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, 1800, True, 1800, 12),
+        ("eBay Motors", lambda pg: f"https://www.ebay.co.uk/sch/9801/i.html?_nkw=left+hand+drive&_sop=10&_ipg=120&_pgn={pg}", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, 0, False, 1800, 4),
+        ("eBay Motors", lambda pg: f"https://www.ebay.co.uk/sch/9801/i.html?_nkw=lhd&_sop=10&_ipg=120&_pgn={pg}", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, 0, False, 1800, 3),
+        ("Gumtree", lambda pg: "https://www.gumtree.com/cars-vans-motorbikes/cars/uk/srpsearch+left+hand+drive" if pg == 1 else f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/page{pg}/srpsearch+left+hand+drive", "https://www.gumtree.com", "a[href*='/p/']", True, True, True, 1000, True, 1800, 6),
+        ("PistonHeads", lambda pg: f"https://www.pistonheads.com/buy/search?lhd=true&page={pg}&year-from={MIN_YEAR}", "https://www.pistonheads.com", "a[href*='/buy/listing/']", True, True, True, 1000, True, 1800, 5),
+        ("Car & Classic", lambda pg: f"https://www.carandclassic.com/list/0/lhd/?page={pg}", "https://www.carandclassic.com", "a[href*='/l/'], a[href*='/car/']", False, True, True, 1000, True, 1800, 5),
+        ("Exchange & Mart", lambda pg: f"https://www.exchangeandmart.co.uk/used-cars-for-sale?keyword=left+hand+drive&page={pg}", "https://www.exchangeandmart.co.uk", "a[href*='/used-cars-for-sale/']", True, True, True, 1000, True, 1400, 3),
+    ]
 
-    dedup = dict(prev_map) if FAST_MODE else {}
+    raw = []
+    with ThreadPoolExecutor(max_workers=6) as pool:
+        futures = [pool.submit(sweep_source, cfg, now_iso) for cfg in sources]
+        for fut in as_completed(futures):
+            raw.extend(fut.result())
+
+    dedup = dict(prev_map) if not DEEP_MODE else {}
     new_count = 0
 
     for x in raw:
