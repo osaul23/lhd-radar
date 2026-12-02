@@ -4,6 +4,8 @@ from datetime import datetime, timezone, timedelta
 from bs4 import BeautifulSoup
 
 KEY = os.environ.get("ZENROWS_API_KEY", "").strip()
+TG_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
+TG_CHAT_ID = os.environ.get("TELEGRAM_CHAT_ID", "").strip()
 DEEP_MODE = "--deep" in sys.argv
 MIN_YEAR = 2005
 
@@ -14,6 +16,61 @@ NOISE = re.compile(r"(Image not available|Loading\.+|Private seller|Trade seller
 VRM = re.compile(r"\b([A-Z]{2}[0-9]{2}\s?[A-Z]{3})\b")
 YEAR_RE = re.compile(r"\b(19[5-9]\d|20[0-2]\d)\b")
 PRE_2005_PLATE = re.compile(r"\b[A-Z]{2}(?:51|02|52|03|53|04|54)\s?[A-Z]{3}\b|\b[A-HJ-NP-TV-Y]\d{1,3}\s?[A-Z]{3}\b")
+TRADE_RE = re.compile(r"\b(trade\s+seller|dealer|dealership|motor\s+group|motors|car\s+sales|vat\s+inc|plus\s+vat|finance\s+available|part\s+exchange|warranty\s+included)\b", re.I)
+PRIVATE_RE = re.compile(r"\b(private\s+seller|private\s+sale|my\s+car|owned\s+by\s+me|reluctant\s+sale)\b", re.I)
+
+def detect_seller_type(txt, site):
+    if PRIVATE_RE.search(txt) and not TRADE_RE.search(txt):
+        return "private"
+    if TRADE_RE.search(txt):
+        return "trade"
+    if site in ("Gumtree", "eBay Motors"):
+        return "private"
+    return "trade"
+
+def extract_img(box, base):
+    if not box:
+        return ""
+    for img in box.select("img"):
+        src = (img.get("src") or img.get("data-src") or img.get("data-lazy-src") or "").strip()
+        if not src or src.startswith("data:") or "placeholder" in src.lower() or "blank" in src.lower():
+            continue
+        if src.startswith("//"):
+            src = "https:" + src
+        elif src.startswith("/"):
+            src = base + src
+        if src.startswith("http"):
+            return src
+    return ""
+
+def send_tg_private_alert(item):
+    if not TG_TOKEN or not TG_CHAT_ID:
+        return
+    site = item["platforms"][0] if item.get("platforms") else "UK"
+    flags = ", ".join(f["label"] for f in item.get("flags", [])) or "Clean"
+    caption = (
+        f"🆕 PRIVATE LHD: {item['title'][:80]}\n"
+        f"£{item['askPrice']:,} · {site} · {item.get('vrm', 'LHD-UK')}\n"
+        f"Checks: {flags}\n"
+        f"{item['url']}"
+    )
+    try:
+        img_url = item.get("image", "")
+        if img_url:
+            r = requests.post(
+                f"https://api.telegram.org/bot{TG_TOKEN}/sendPhoto",
+                data={"chat_id": TG_CHAT_ID, "photo": img_url, "caption": caption[:1024]},
+                timeout=12
+            )
+            if r.ok:
+                return
+        requests.post(
+            f"https://api.telegram.org/bot{TG_TOKEN}/sendMessage",
+            data={"chat_id": TG_CHAT_ID, "text": caption, "disable_web_page_preview": "false"},
+            timeout=12
+        )
+    except Exception as e:
+        print(f"[tg] {e}")
 
 def get_html(url, js=True, proxy=True, wait=0, gb=False):
     if not KEY:
@@ -54,7 +111,7 @@ def flags_for(txt):
         out.append({"code": "MOT_LOW", "label": "No / Short MOT", "severity": "amber"})
     return out
 
-def make_item(site, title, full_txt, ask, url, now_iso):
+def make_item(site, title, full_txt, ask, url, now_iso, image=""):
     u = url.split("?")[0]
     clean = re.sub(r"\s+", " ", NOISE.sub(" ", PREFIX.sub("", title).strip())).strip()
     if len(clean) < 6:
@@ -67,6 +124,8 @@ def make_item(site, title, full_txt, ask, url, now_iso):
         "id": hashlib.md5(u.encode()).hexdigest()[:12], "fingerprint": fp, "vrm": vrm,
         "title": clean[:95], "meta": f"{years[0] if years else 2016} · {site}",
         "town": "UK Nationwide", "askPrice": ask, "platforms": [site],
+        "sellerType": detect_seller_type(full_txt, site),
+        "image": image,
         "flags": flags_for(full_txt), "notes": full_txt[:300], "url": u,
         "firstSeen": now_iso, "lastSeen": now_iso
     }
@@ -82,10 +141,17 @@ def parse_ld(soup, site, base, trusted, now_iso):
                     name = str(it.get("name", "")).strip()
                     desc = str(it.get("description", "")).strip()
                     href = str(it.get("url", "")).strip()
+                    img = it.get("image", "")
+                    if isinstance(img, list):
+                        img = img[0] if img else ""
+                    if isinstance(img, dict):
+                        img = img.get("url", "")
+                    img_str = str(img or "").strip()
                     if href.startswith("/"): href = base + href
+                    if img_str.startswith("/"): img_str = base + img_str
                     ask = int(float(str((it.get("offers") or {}).get("price", 0)).replace(",", "") or 0))
                     if name and href and valid(f"{name} {desc}", ask, trusted):
-                        out.append(make_item(site, name, f"{name} {desc}", ask, href, now_iso))
+                        out.append(make_item(site, name, f"{name} {desc}", ask, href, now_iso, img_str))
         except Exception:
             pass
     return out
@@ -117,11 +183,11 @@ def sweep_source(cfg, now_iso):
                     seen_urls.add(href)
                     head = box.select_one("h2, h3, .s-item__title, .s-card__title") if box else None
                     raw_title = head.get_text(" ", strip=True) if head else txt
-                    site_items.append(make_item(site, raw_title, txt, ask, href, now_iso))
+                    img_url = extract_img(box, base)
+                    site_items.append(make_item(site, raw_title, txt, ask, href, now_iso, img_url))
         except Exception as e:
             print(f"[{site} p{pg}] {e}")
             break
-        # Stop immediately if page yielded zero NEW unique URLs (catches repeated end-of-list pages)
         if len(seen_urls) == before:
             break
     print(f"{site} captured: {len(site_items)} (mode={'DEEP' if DEEP_MODE else 'FAST'}, stopped p{stopped_pg})")
@@ -160,14 +226,17 @@ def main():
             raw.extend(fut.result())
 
     dedup = dict(prev_map) if not DEEP_MODE else {}
-    new_count = 0
+    new_private = []
 
     for x in raw:
         fp = x["fingerprint"]
         if fp in prev_map:
             x["firstSeen"] = prev_map[fp].get("firstSeen", now_iso)
+            if not x.get("image"):
+                x["image"] = prev_map[fp].get("image", "")
         else:
-            new_count += 1
+            if x.get("sellerType") == "private":
+                new_private.append(x)
 
         if fp not in dedup:
             dedup[fp] = x
@@ -175,6 +244,10 @@ def main():
             for p in x["platforms"]:
                 if p not in dedup[fp]["platforms"]:
                     dedup[fp]["platforms"].append(p)
+            if not dedup[fp].get("image") and x.get("image"):
+                dedup[fp]["image"] = x["image"]
+            if x.get("sellerType") == "private":
+                dedup[fp]["sellerType"] = "private"
             dedup[fp]["askPrice"] = min(dedup[fp]["askPrice"], x["askPrice"])
             dedup[fp]["lastSeen"] = now_iso
 
@@ -194,7 +267,11 @@ def main():
 
     with open("listings.json", "w", encoding="utf-8") as f:
         json.dump({"generatedAt": now_iso, "totalUnique": len(final), "listings": final}, f, indent=2)
-    print(f"Total active 2005+ written: {len(final)} | Brand new arrivals: {new_count}")
+    print(f"Total active 2005+ written: {len(final)} | New private alerts: {len(new_private)}")
+
+    if prev_map and new_private:
+        for item in new_private[:8]:
+            send_tg_private_alert(item)
 
 if __name__ == "__main__":
     main()
