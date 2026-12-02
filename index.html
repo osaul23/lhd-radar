@@ -67,17 +67,17 @@
       backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
       border-bottom: 0.5px solid var(--border);
     }
-    .top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
-    .title { font-size: 25px; font-weight: 700; letter-spacing: -0.5px; display: flex; align-items: center; gap: 8px; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); }
-    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 6px; }
+    .title { font-size: 23px; font-weight: 700; letter-spacing: -0.5px; display: flex; align-items: center; gap: 7px; flex-shrink: 0; white-space: nowrap; }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .icon-btn, .pill-btn {
-      height: 32px; border-radius: 16px; background: var(--pill-bg); border: 0.5px solid var(--border);
-      color: var(--text); font-size: 13px; font-weight: 600;
+      height: 30px; border-radius: 15px; background: var(--pill-bg); border: 0.5px solid var(--border);
+      color: var(--text); font-size: 12px; font-weight: 600;
       display: inline-flex; align-items: center; justify-content: center; cursor: pointer; white-space: nowrap;
     }
-    .icon-btn { width: 32px; }
-    .pill-btn { padding: 0 12px; gap: 5px; }
+    .icon-btn { width: 30px; }
+    .pill-btn { padding: 0 10px; gap: 4px; }
     .pill-btn.active-filter { background: var(--blue-bg); color: var(--blue); border-color: var(--blue); }
     .seg {
       display: grid; grid-template-columns: repeat(3, 1fr);
@@ -109,7 +109,7 @@
     }
     .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 11px; }
     .thumb {
-      width: 78px; height: 58px; border-radius: 10px; object-fit: cover;
+      width: 76px; height: 58px; border-radius: 10px; object-fit: cover;
       background: var(--pill-bg); flex-shrink: 0; border: 0.5px solid var(--border);
     }
     .card-info { flex: 1; min-width: 0; }
