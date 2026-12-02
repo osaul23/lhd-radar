@@ -100,7 +100,8 @@
       color: var(--text); font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer;
     }
     main { flex: 1; padding: 12px 16px calc(var(--safe-bottom) + 74px); }
-    .meta-bar { display: flex; justify-content: space-between; font-size: 12px; color: var(--sub); margin-bottom: 10px; }
+    .meta-bar { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--sub); margin-bottom: 10px; }
+    .fb-link { color: var(--blue); text-decoration: none; font-weight: 600; }
     .card {
       background: var(--card); border: 0.5px solid var(--border); border-radius: 18px;
       padding: 15px 16px; margin-bottom: 11px; box-shadow: var(--shadow);
@@ -181,7 +182,7 @@
   </nav>
 
   <script>
-    const KEY = "lhd_radar_v9";
+    const KEY = "lhd_radar_v10";
     const sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
     let st = { listings: [], shortlist: [], passed: [], tier: "all", tab: "radar", sort: "latest", theme: sysDark ? "dark" : "light", status: "Ready" };
     try { const saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved) st = { ...st, ...saved }; } catch (e) {}
@@ -197,7 +198,7 @@
 
     function cleanTitle(raw, site) {
       let t = String(raw || "")
-        .replace(/^(?:ad\s+)?advert\s+Toggle pictures left\s+Toggle pictures right\s+\d+\/\d+\s*/i, "")
+        .replace(/^(?:ad\s+)?(?:reserve\s+online\s+)?advert\s+Toggle pictures left\s+Toggle pictures right\s+\d+\/\d+\s*/i, "")
         .replace(/(Image not available|Loading\.+|Private seller|Trade seller|Save|Compare|New listing)/gi, " ")
         .replace(/\s+/g, " ")
         .trim();
@@ -256,7 +257,7 @@
       if (!list.length) { feed.innerHTML = `<div class="empty">0 matching vehicles.<br/><small>${st.status}</small></div>`; return; }
 
       feed.innerHTML =
-        `<div class="meta-bar"><span>${list.length} UK LHD listings</span><span>Auto-refreshed daily 06:10</span></div>` +
+        `<div class="meta-bar"><span>${list.length} UK LHD listings</span><a class="fb-link" href="https://www.facebook.com/marketplace/london/search/?query=left%20hand%20drive&sortBy=creation_time_descend" target="_blank">FB Marketplace ↗</a></div>` +
         list.map(c => {
           const site = (c.platforms && c.platforms[0]) || "UK Site";
           const title = cleanTitle(c.title, site);
