@@ -33,8 +33,6 @@ jobs:
       - name: Run UK LHD Collector
         env:
           ZENROWS_API_KEY: ${{ secrets.ZENROWS_API_KEY }}
-          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           if [[ "${{ github.event.schedule }}" == "10 6 * * *" ]]; then
             python -u collector.py --deep
