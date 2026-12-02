@@ -5,26 +5,22 @@ from bs4 import BeautifulSoup
 KEY = os.environ.get("ZENROWS_API_KEY", "").strip()
 POS = re.compile(r"\b(lhd|left[\s-]?hand[\s-]?drive|left[\s-]?hand|continental|french\s+reg|spanish\s+reg|german\s+reg|eu\s+spec)\b", re.I)
 NEG = re.compile(r"\b(not\s+lhd|rhd|right[\s-]?hand[\s-]?drive|headlight|headlamp|mirror|wiper|carpet|mat|dash|conversion|breaking)\b", re.I)
-PREFIX = re.compile(r"^(?:ad\s+)?advert\s+Toggle pictures left\s+Toggle pictures right\s+\d+/\d+\s*", re.I)
+PREFIX = re.compile(r"^(?:ad\s+)?(?:reserve\s+online\s+)?advert\s+Toggle pictures left\s+Toggle pictures right\s+\d+/\d+\s*", re.I)
 NOISE = re.compile(r"(Image not available|Loading\.+|Private seller|Trade seller|Save|Compare|New listing|Opens in a new window or tab|£[\d,]+.*)", re.I)
 VRM = re.compile(r"\b([A-Z]{2}[0-9]{2}\s?[A-Z]{3})\b")
 
-def get_html(url, js=True, proxy=True, wait=0, gb=False, block=False, instructions=None):
+def get_html(url, js=True, proxy=True, wait=0, gb=False):
     if not KEY:
         return requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=25).text
     p = {"url": url, "apikey": KEY}
     if js:
         p["js_render"] = "true"
-    if block:
-        p["block_resources"] = "image,media,font"
     if wait:
         p["wait"] = str(wait)
     if proxy:
         p["premium_proxy"] = "true"
     if gb:
         p["proxy_country"] = "gb"
-    if instructions:
-        p["js_instructions"] = json.dumps(instructions)
     r = requests.get("https://api.zenrows.com/v1/", params=p, timeout=65)
     r.raise_for_status()
     return r.text
@@ -38,8 +34,8 @@ def price(txt):
 
 def flags_for(txt):
     t, out = txt.lower(), []
-    if any(k in t for k in ["no v5", "missing v5", "carte grise", "spanish logbook", "foreign plate", "unregistered"]):
-        out.append({"code": "NO_V5C", "label": "No UK V5C", "severity": "amber"})
+    if any(k in t for k in ["no v5", "missing v5", "carte grise", "spanish logbook", "spanish reg", "french reg", "german reg", "foreign plate", "unregistered"]):
+        out.append({"code": "NO_V5C", "label": "Foreign / No UK V5C", "severity": "amber"})
     if any(k in t for k in ["no coc", "missing coc", "certificate of conformity"]):
         out.append({"code": "NO_COC", "label": "Missing COC", "severity": "amber"})
     if "cat n" in t or "category n" in t:
@@ -68,10 +64,10 @@ def make_item(site, title, full_txt, ask, url):
         "flags": flags_for(full_txt), "notes": full_txt[:300], "url": u
     }
 
-def sweep_site(site, url, base, selector, trusted=False, js=True, proxy=True, wait=0, gb=False, block=False, max_len=1800, instructions=None):
+def sweep_site(site, url, base, selector, trusted=False, js=True, proxy=True, wait=0, gb=False, max_len=1800):
     out = []
     try:
-        soup = BeautifulSoup(get_html(url, js=js, proxy=proxy, wait=wait, gb=gb, block=block, instructions=instructions), "lxml")
+        soup = BeautifulSoup(get_html(url, js=js, proxy=proxy, wait=wait, gb=gb), "lxml")
         seen = set()
         for a in soup.select(selector):
             href = a["href"].split("?")[0]
@@ -97,16 +93,17 @@ def main():
     raw = []
     # 1. Autotrader UK
     for pg in (1, 2):
-        raw += sweep_site("Autotrader", f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords=left%20hand%20drive&page={pg}&postcode=UB9%205AA&sort=most-recent", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, 2500, True, False)
+        raw += sweep_site("Autotrader", f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords=left%20hand%20drive&page={pg}&postcode=UB9%205AA&sort=most-recent", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, 2500, True)
     # 2. eBay Motors UK
-    raw += sweep_site("eBay Motors", "https://www.ebay.co.uk/sch/9801/i.html?_nkw=left+hand+drive&_sop=10&_ipg=120", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, 0, False, False)
-    # 3. Exchange & Mart UK (no resource blocking so React cards render cleanly)
-    raw += sweep_site("Exchange & Mart", "https://www.exchangeandmart.co.uk/used-cars-for-sale/left-hand-drive", "https://www.exchangeandmart.co.uk", "a[href]", True, True, False, 1500, False, False, max_len=1200)
-    # 4. FreeAds UK (single selector in fill avoids 400 error)
-    steps = [{"fill": ["input[type='text']", "left hand drive"]}, {"press": "Enter"}, {"wait": 2500}]
-    raw += sweep_site("FreeAds", "https://www.freeads.co.uk/uk/buy-sell/motors/", "https://www.freeads.co.uk", "a[href]", False, True, True, 1500, True, True, max_len=600, instructions=steps)
-    # 5. Friday-Ad UK (single selector in fill avoids 400 error)
-    raw += sweep_site("Friday-Ad", "https://www.friday-ad.co.uk/uk/motors/", "https://www.friday-ad.co.uk", "a[href]", False, True, True, 1500, True, True, max_len=600, instructions=steps)
+    raw += sweep_site("eBay Motors", "https://www.ebay.co.uk/sch/9801/i.html?_nkw=left+hand+drive&_sop=10&_ipg=120", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, 0, False)
+    # 3. Gumtree UK (150+ UK LHD listings)
+    raw += sweep_site("Gumtree", "https://www.gumtree.com/cars-vans-motorbikes/cars/uk/srpsearch+left+hand+drive", "https://www.gumtree.com", "a[href*='/p/']", True, True, True, 1500, True)
+    # 4. Exchange & Mart UK
+    raw += sweep_site("Exchange & Mart", "https://www.exchangeandmart.co.uk/used-cars-for-sale/left-hand-drive", "https://www.exchangeandmart.co.uk", "a[href]", True, True, False, 0, False, max_len=360)
+    # 5. Car & Classic UK LHD
+    raw += sweep_site("Car & Classic", "https://www.carandclassic.com/list/lhd/", "https://www.carandclassic.com", "a[href*='/car/']", True, True, True, 1500, True)
+    # 6. PistonHeads UK LHD
+    raw += sweep_site("PistonHeads", "https://www.pistonheads.com/buy/search?lhd=true", "https://www.pistonheads.com", "a[href*='/buy/listing/']", True, True, True, 1500, True)
 
     dedup = {}
     for x in raw:
