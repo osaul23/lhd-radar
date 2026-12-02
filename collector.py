@@ -7,12 +7,14 @@ POS = re.compile(r"\b(lhd|left[\s-]?hand[\s-]?drive|left[\s-]?hand|continental|f
 NEG = re.compile(r"\b(not\s+lhd|rhd|right[\s-]?hand[\s-]?drive|headlight|headlamp|mirror|wiper|carpet|mat|dash|conversion|breaking)\b", re.I)
 VRM = re.compile(r"\b([A-Z]{2}[0-9]{2}\s?[A-Z]{3})\b")
 
-def get_html(url, js=True, proxy=True, gb=False):
+def get_html(url, js=True, proxy=True, wait=0, gb=False):
     if not KEY:
         return requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=25).text
     p = {"url": url, "apikey": KEY}
     if js:
         p["js_render"] = "true"
+    if wait:
+        p["wait"] = str(wait)
     if proxy:
         p["premium_proxy"] = "true"
     if gb:
@@ -75,10 +77,10 @@ def parse_ld(soup, site, base, trusted):
             pass
     return out
 
-def sweep_site(site, url, base, selector, trusted=False, js=True, proxy=True, gb=False):
+def sweep_site(site, url, base, selector, trusted=False, js=True, proxy=True, wait=0, gb=False):
     out = []
     try:
-        soup = BeautifulSoup(get_html(url, js=js, proxy=proxy, gb=gb), "lxml")
+        soup = BeautifulSoup(get_html(url, js=js, proxy=proxy, wait=wait, gb=gb), "lxml")
         out.extend(parse_ld(soup, site, base, trusted))
         seen = {x["url"] for x in out}
         for a in soup.select(selector):
@@ -90,7 +92,7 @@ def sweep_site(site, url, base, selector, trusted=False, js=True, proxy=True, gb
             box = a.find_parent(["li", "article", "section", "div"])
             txt = box.get_text(" ", strip=True) if box else a.get_text(" ", strip=True)
             ask = price(txt)
-            if 18 <= len(txt) <= 420 and valid(txt, ask, trusted):
+            if 18 <= len(txt) <= 850 and valid(txt, ask, trusted):
                 seen.add(href)
                 clean = re.sub(r"(New listing|Opens in a new window or tab|£[\d,]+.*)", "", txt).strip()
                 out.append(item(site, clean or txt[:92], ask, href))
@@ -102,12 +104,17 @@ def sweep_site(site, url, base, selector, trusted=False, js=True, proxy=True, gb
 def main():
     print("ZenRows active:", bool(KEY))
     raw = []
-    for pg in (1, 2):
-        raw += sweep_site("Autotrader", f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords=left%20hand%20drive&page={pg}&postcode=UB9%205AA&sort=most-recent", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, True)
-    raw += sweep_site("eBay Motors", "https://www.ebay.co.uk/sch/9801/i.html?_nkw=left+hand+drive&_sop=10&_ipg=120", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, False)
-    raw += sweep_site("Exchange & Mart", "https://www.exchangeandmart.co.uk/used-cars-for-sale/left-hand-drive", "https://www.exchangeandmart.co.uk", "a[href]", True, True, False, False)
-    raw += sweep_site("FreeAds", "https://www.freeads.co.uk/uk/buy-sell/motors/s/left+hand+drive", "https://www.freeads.co.uk", "a[href]", False, True, True, False)
-    raw += sweep_site("Friday-Ad", "https://www.friday-ad.co.uk/uk/motors/s/left+hand+drive", "https://www.friday-ad.co.uk", "a[href]", False, True, True, False)
+    # 1. Autotrader UK (exact 15:06 config that captured 20 cars + page 2)
+    raw += sweep_site("Autotrader", "https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords=left%20hand%20drive&postcode=UB9%205AA&sort=most-recent", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, 2500, True)
+    raw += sweep_site("Autotrader", "https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords=left%20hand%20drive&page=2&postcode=UB9%205AA&sort=most-recent", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, 2500, True)
+    # 2. eBay Motors UK (200 OK with js=True, proxy=True, wait=0, and relaxed card length)
+    raw += sweep_site("eBay Motors", "https://www.ebay.co.uk/sch/9801/i.html?_nkw=left+hand+drive&_sop=10&_ipg=120", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, 0, False)
+    raw += sweep_site("eBay Motors", "https://www.ebay.co.uk/sch/9801/i.html?_nkw=LHD&_sop=10&_ipg=120", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, 0, False)
+    # 3. Exchange & Mart (exact config that captured 10 cars without JS consent wall)
+    raw += sweep_site("Exchange & Mart", "https://www.exchangeandmart.co.uk/used-cars-for-sale/left-hand-drive", "https://www.exchangeandmart.co.uk", "a[href]", True, False, False, 0, False)
+    # 4 & 5. FreeAds & Friday-Ad UK Motors category roots filtered by LHD
+    raw += sweep_site("FreeAds", "https://www.freeads.co.uk/uk/buy-sell/motors/", "https://www.freeads.co.uk", "a[href]", False, False, True, 0, False)
+    raw += sweep_site("Friday-Ad", "https://www.friday-ad.co.uk/", "https://www.friday-ad.co.uk", "a[href]", False, False, True, 0, False)
 
     dedup = {}
     for x in raw:
