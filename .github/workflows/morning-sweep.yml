@@ -4,25 +4,21 @@ on:
   schedule:
     - cron: "10 6 * * *"
   workflow_dispatch:
-
-concurrency:
-  group: lhd-morning-sweep
-  cancel-in-progress: true
+  push:
+    paths:
+      - "collector.py"
+      - ".github/workflows/morning-sweep.yml"
 
 permissions:
   contents: write
 
 jobs:
-  scrape-uk-lhd:
+  sweep:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
-
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - uses: actions/checkout@v4
 
-      - name: Set up Python 3.11
-        uses: actions/setup-python@v5
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
 
@@ -34,15 +30,10 @@ jobs:
           ZENROWS_API_KEY: ${{ secrets.ZENROWS_API_KEY }}
         run: python collector.py
 
-      - name: Commit updated listings.json
+      - name: Commit updated listings
         run: |
-          git config user.name "LHD Radar Bot"
-          git config user.email "bot@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add listings.json
-          if git diff --staged --quiet; then
-            echo "No changes to listings.json"
-          else
-            git commit -m "Morning LHD sweep $(date -u +'%Y-%m-%d %H:%M UTC')"
-            git pull --rebase origin main
-            git push
-          fi
+          git diff --staged --quiet || git commit -m "Update UK LHD listings"
+          git push
