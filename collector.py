@@ -96,7 +96,7 @@ def verify_detail_seller(item):
     if site == "Autotrader":
         return True
     try:
-        html = get_html(item["url"], js=False, proxy=True, gb=(site != "eBay Motors"))
+        html = get_html(item["url"], js=True, proxy=True, wait=1200, gb=(site != "eBay Motors"))
         soup = BeautifulSoup(html, "lxml")
         for tag in soup(["script", "style", "footer", "nav"]):
             tag.decompose()
@@ -104,9 +104,13 @@ def verify_detail_seller(item):
         if DEALER_BLOCK_RE.search(page_txt):
             print(f"[BLOCKED TRADER] {site}: {item['title'][:55]}")
             return False
+        if site == "Gumtree" and "send seller a message" not in page_txt.lower() and "posting for" not in page_txt.lower():
+            print(f"[UNVERIFIED GUMTREE SHELL] {item['url']}")
+            return False
+        return True
     except Exception as e:
-        print(f"[Detail check skipped] {item['url']}: {e}")
-    return True
+        print(f"[Detail check failed - rejected] {item['url']}: {e}")
+        return False
 
 def is_2005_plus(txt):
     if PRE_2005_PLATE.search(txt.upper()):
@@ -159,6 +163,7 @@ def make_item(site, title, full_txt, ask, url, now_iso, image=""):
         "title": clean[:95], "meta": f"{years[0] if years else 2016} · {site}",
         "town": "UK Nationwide", "askPrice": ask, "platforms": [site],
         "sellerType": "private",
+        "sellerVerified": (site == "Autotrader"),
         "image": image,
         "flags": flags_for(full_txt), "notes": full_txt[:300], "url": u,
         "firstSeen": now_iso, "lastSeen": now_iso
@@ -245,7 +250,7 @@ def main():
                 if (
                     item.get("fingerprint")
                     and item.get("sellerType") == "private"
-                    and item.get("sellerVerified")
+                    and item.get("sellerVerified") is True
                     and is_2005_plus(combo)
                     and is_private_seller(combo, site)
                 ):
@@ -271,11 +276,10 @@ def main():
         for fut in as_completed(futures):
             raw.extend(fut.result())
 
-    # Verify seller identity on any newly seen listing before accepting it
     verified_raw = []
     unverified = []
     for x in raw:
-        if x["fingerprint"] in prev_map:
+        if x["fingerprint"] in prev_map or x.get("sellerVerified") is True:
             x["sellerVerified"] = True
             verified_raw.append(x)
         else:
