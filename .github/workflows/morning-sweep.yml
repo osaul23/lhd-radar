@@ -27,7 +27,9 @@ jobs:
           python-version: "3.11"
 
       - name: Install dependencies
-        run: pip install requests curl_cffi beautifulsoup4 lxml
+        run: |
+          pip install requests curl_cffi beautifulsoup4 lxml playwright
+          playwright install chromium --with-deps
 
       - name: Run UK LHD Collector
         run: python collector.py
