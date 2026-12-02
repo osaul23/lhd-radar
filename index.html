@@ -110,6 +110,7 @@
     .car-name { font-size: 16px; font-weight: 650; line-height: 1.3; margin-bottom: 6px; word-break: break-word; }
     .car-sub { font-size: 12.5px; color: var(--sub); display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
     .badge { font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 6px; background: var(--pill-bg); color: var(--text); }
+    .badge.new { background: var(--green-bg); color: var(--green); font-weight: 700; letter-spacing: 0.3px; }
     .hero { text-align: right; flex-shrink: 0; }
     .hero-lbl { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
     .hero-val { font-family: ui-monospace, "SF Mono", monospace; font-size: 20px; font-weight: 700; margin-top: 2px; }
@@ -146,7 +147,7 @@
     <div class="top-row">
       <div class="title"><span class="dot"></span><span>LHD Radar</span></div>
       <div class="top-actions">
-        <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle theme">☀</button>
+        <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle theme">☾</button>
         <button class="pill-btn" id="syncBtn" type="button">↻ <span id="syncLbl">Sync</span></button>
       </div>
     </div>
@@ -182,10 +183,16 @@
   </nav>
 
   <script>
-    const KEY = "lhd_radar_v10";
-    const sysDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-    let st = { listings: [], shortlist: [], passed: [], tier: "all", tab: "radar", sort: "latest", theme: sysDark ? "dark" : "light", status: "Ready" };
-    try { const saved = JSON.parse(localStorage.getItem(KEY) || "null"); if (saved) st = { ...st, ...saved }; } catch (e) {}
+    const KEY = "lhd_radar_v11";
+    let st = { listings: [], shortlist: [], passed: [], tier: "all", tab: "radar", sort: "latest", theme: "light", status: "Ready" };
+    try {
+      const saved = JSON.parse(localStorage.getItem(KEY) || localStorage.getItem("lhd_radar_v10") || "null");
+      if (saved) {
+        st.shortlist = Array.isArray(saved.shortlist) ? saved.shortlist : [];
+        st.passed = Array.isArray(saved.passed) ? saved.passed : [];
+        if (saved.sort) st.sort = saved.sort;
+      }
+    } catch (e) {}
 
     function applyTheme() {
       document.documentElement.classList.toggle("dark", st.theme === "dark");
@@ -193,8 +200,22 @@
     }
     applyTheme();
 
-    function save() { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} }
+    function save() {
+      try {
+        localStorage.setItem(KEY, JSON.stringify({ shortlist: st.shortlist, passed: st.passed, sort: st.sort }));
+        localStorage.removeItem("lhd_radar_v10");
+      } catch (e) {}
+    }
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
+    }
     function gbp(n) { return "\u00A3" + Math.round(Number(n) || 0).toLocaleString("en-GB"); }
+
+    function isNew24h(iso) {
+      if (!iso) return false;
+      const t = Date.parse(iso);
+      return !Number.isNaN(t) && (Date.now() - t) <= 86400000;
+    }
 
     function cleanTitle(raw, site) {
       let t = String(raw || "")
@@ -216,7 +237,7 @@
           st.listings = data.listings;
           const now = new Date();
           lbl.textContent = "Live " + String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
-          save(); render(); return;
+          render(); return;
         }
         lbl.textContent = "Empty";
       } catch (err) {
@@ -254,16 +275,17 @@
       if (st.sort === "low") list = [...list].sort((a, b) => a.askPrice - b.askPrice);
       if (st.sort === "high") list = [...list].sort((a, b) => b.askPrice - a.askPrice);
 
-      if (!list.length) { feed.innerHTML = `<div class="empty">0 matching vehicles.<br/><small>${st.status}</small></div>`; return; }
+      if (!list.length) { feed.innerHTML = `<div class="empty">0 matching vehicles.<br/><small>${esc(st.status)}</small></div>`; return; }
 
       feed.innerHTML =
         `<div class="meta-bar"><span>${list.length} UK LHD listings</span><a class="fb-link" href="https://www.facebook.com/marketplace/london/search/?query=left%20hand%20drive&sortBy=creation_time_descend" target="_blank">FB Marketplace ↗</a></div>` +
         list.map(c => {
           const site = (c.platforms && c.platforms[0]) || "UK Site";
-          const title = cleanTitle(c.title, site);
+          const title = esc(cleanTitle(c.title, site));
           const flags = Array.isArray(c.flags) ? c.flags : [];
+          const newBadge = isNew24h(c.firstSeen) ? `<span class="badge new">NEW</span>` : "";
           const pills = flags.length
-            ? flags.map(f => `<span class="f-pill ${f.severity || "amber"}">${f.label}</span>`).join("")
+            ? flags.map(f => `<span class="f-pill ${esc(f.severity || "amber")}">${esc(f.label)}</span>`).join("")
             : `<span class="f-pill clean">No Paperwork Flags</span>`;
 
           return `
@@ -271,7 +293,7 @@
               <div class="card-top">
                 <div>
                   <div class="car-name">${title}</div>
-                  <div class="car-sub"><span class="badge">${site}</span><span>${c.vrm || "LHD-UK"}</span></div>
+                  <div class="car-sub"><span class="badge">${esc(site)}</span>${newBadge}<span>${esc(c.vrm || "LHD-UK")}</span></div>
                 </div>
                 <div class="hero">
                   <div class="hero-lbl">Asking</div>
@@ -280,9 +302,9 @@
               </div>
               <div class="pills">${pills}</div>
               <div class="card-actions">
-                <button type="button" class="mini-btn" data-short="${c.id}">★ Shortlist</button>
-                <button type="button" class="mini-btn" data-pass="${c.id}">✕ Pass</button>
-                <a class="mini-btn primary" href="${c.url || "#"}" target="_blank">Open Ad ↗</a>
+                <button type="button" class="mini-btn" data-short="${esc(c.id)}">★ Shortlist</button>
+                <button type="button" class="mini-btn" data-pass="${esc(c.id)}">✕ Pass</button>
+                <a class="mini-btn primary" href="${esc(c.url || "#")}" target="_blank">Open Ad ↗</a>
               </div>
             </div>
           `;
@@ -291,7 +313,7 @@
 
     document.getElementById("themeBtn").addEventListener("click", function () {
       st.theme = st.theme === "dark" ? "light" : "dark";
-      applyTheme(); save();
+      applyTheme();
     });
     document.getElementById("syncBtn").addEventListener("click", syncLive);
     document.getElementById("sortBtn").addEventListener("click", function () {
@@ -335,6 +357,8 @@
       }
     });
 
+    const sortLabels = { latest: "Sort: Latest", low: "Price: Low-High", high: "Price: High-Low" };
+    document.getElementById("sortBtn").textContent = sortLabels[st.sort] || "Sort: Latest";
     render();
     syncLive();
   </script>
