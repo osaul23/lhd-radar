@@ -4,12 +4,15 @@ from bs4 import BeautifulSoup
 
 KEY = os.environ.get("ZENROWS_API_KEY", "").strip()
 FAST_MODE = "--fast" in sys.argv
+MIN_YEAR = 2005
 
 POS = re.compile(r"\b(lhd|left[\s-]?hand[\s-]?drive|left[\s-]?hand|continental|french\s+reg|spanish\s+reg|german\s+reg|eu\s+spec)\b", re.I)
 NEG = re.compile(r"\b(not\s+lhd|rhd|right[\s-]?hand[\s-]?drive|headlight|headlamp|mirror|wiper|carpet|mat|dash|conversion|breaking)\b", re.I)
 PREFIX = re.compile(r"^(?:ad\s+)?(?:reserve\s+online\s+)?advert\s+Toggle pictures left\s+Toggle pictures right\s+\d+/\d+\s*", re.I)
 NOISE = re.compile(r"(Image not available|Loading\.+|Private seller|Trade seller|Save|Compare|New listing|Opens in a new window or tab|£[\d,]+.*)", re.I)
 VRM = re.compile(r"\b([A-Z]{2}[0-9]{2}\s?[A-Z]{3})\b")
+YEAR_RE = re.compile(r"\b(19[5-9]\d|20[0-2]\d)\b")
+PRE_2005_PLATE = re.compile(r"\b[A-Z]{2}(?:51|02|52|03|53|04|54)\s?[A-Z]{3}\b|\b[A-HJ-NP-TV-Y]\d{1,3}\s?[A-Z]{3}\b")
 
 def get_html(url, js=True, proxy=True, wait=0, gb=False):
     if not KEY:
@@ -23,8 +26,17 @@ def get_html(url, js=True, proxy=True, wait=0, gb=False):
     r.raise_for_status()
     return r.text
 
+def is_2005_plus(txt):
+    up = txt.upper()
+    if PRE_2005_PLATE.search(up):
+        return False
+    years = [int(y) for y in YEAR_RE.findall(txt)]
+    if years and max(years) < MIN_YEAR:
+        return False
+    return True
+
 def valid(txt, ask, trusted=False):
-    return (1200 <= ask <= 350000) and not NEG.search(txt) and (trusted or bool(POS.search(txt)))
+    return (1200 <= ask <= 350000) and not NEG.search(txt) and is_2005_plus(txt) and (trusted or bool(POS.search(txt)))
 
 def price(txt):
     m = re.search(r"£\s?([\d,]+)", txt)
@@ -51,13 +63,13 @@ def make_item(site, title, full_txt, ask, url, now_iso):
     if len(clean) < 6:
         fallback = PREFIX.sub("", full_txt).strip()
         clean = re.sub(r"\s+", " ", NOISE.sub(" ", fallback)).strip()[:92]
-    ym = re.search(r"\b(199\d|20[0-2]\d)\b", full_txt)
+    years = [int(y) for y in YEAR_RE.findall(full_txt) if int(y) >= MIN_YEAR]
     vm = VRM.search(full_txt.upper())
     vrm = vm.group(1) if vm else "LHD-UK"
     fp = f"VRM-{vrm.replace(' ', '')}" if vrm != "LHD-UK" else "URL-" + hashlib.md5(u.encode()).hexdigest()[:12].upper()
     return {
         "id": hashlib.md5(u.encode()).hexdigest()[:12], "fingerprint": fp, "vrm": vrm,
-        "title": clean[:95], "meta": f"{int(ym.group(1)) if ym else 2016} · {site}",
+        "title": clean[:95], "meta": f"{years[0] if years else 2016} · {site}",
         "town": "UK Nationwide", "askPrice": ask, "platforms": [site],
         "flags": flags_for(full_txt), "notes": full_txt[:300], "url": u,
         "firstSeen": now_iso, "lastSeen": now_iso
@@ -118,7 +130,7 @@ def sweep_paginated(site, url_fn, base, selector, now_iso, trusted=False, js=Tru
     return site_items
 
 def main():
-    print("ZenRows active:", bool(KEY), "| Fast mode:", FAST_MODE)
+    print("ZenRows active:", bool(KEY), "| Fast mode:", FAST_MODE, "| Min year:", MIN_YEAR)
     now = datetime.now(timezone.utc)
     now_iso = now.isoformat()
     cutoff = now - timedelta(days=14)
@@ -127,22 +139,22 @@ def main():
     try:
         with open("listings.json", "r", encoding="utf-8") as f:
             for item in json.load(f).get("listings", []):
-                if item.get("fingerprint"):
+                if item.get("fingerprint") and is_2005_plus(f"{item.get('title', '')} {item.get('vrm', '')} {item.get('notes', '')}"):
                     prev_map[item["fingerprint"]] = item
     except Exception:
         pass
 
     raw = []
-    # 1. Autotrader UK ("left hand drive" + "lhd")
+    # 1. Autotrader UK (2005+ floor in URL + parser)
     for kw in ("left%20hand%20drive", "lhd"):
-        raw += sweep_paginated("Autotrader", lambda pg, k=kw: f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords={k}&page={pg}&postcode=UB9%205AA&sort=most-recent", "https://www.autotrader.co.uk", "a[href*='/car-details/']", now_iso, True, True, True, 2000, True)
-    # 2. eBay Motors UK ("left hand drive" + "lhd")
+        raw += sweep_paginated("Autotrader", lambda pg, k=kw: f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords={k}&page={pg}&postcode=UB9%205AA&sort=most-recent&year-from={MIN_YEAR}", "https://www.autotrader.co.uk", "a[href*='/car-details/']", now_iso, True, True, True, 2000, True)
+    # 2. eBay Motors UK
     for kw in ("left+hand+drive", "lhd"):
         raw += sweep_paginated("eBay Motors", lambda pg, k=kw: f"https://www.ebay.co.uk/sch/9801/i.html?_nkw={k}&_sop=10&_ipg=120&_pgn={pg}", "https://www.ebay.co.uk", "a[href*='/itm/']", now_iso, False, True, True, 0, False)
-    # 3. Gumtree UK (Page 1 has no /page1/ segment)
+    # 3. Gumtree UK
     raw += sweep_paginated("Gumtree", lambda pg: "https://www.gumtree.com/cars-vans-motorbikes/cars/uk/srpsearch+left+hand+drive" if pg == 1 else f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/page{pg}/srpsearch+left+hand+drive", "https://www.gumtree.com", "a[href*='/p/']", now_iso, True, True, True, 1200, True)
-    # 4. PistonHeads UK LHD
-    raw += sweep_paginated("PistonHeads", lambda pg: f"https://www.pistonheads.com/buy/search?lhd=true&page={pg}", "https://www.pistonheads.com", "a[href*='/buy/listing/']", now_iso, True, True, True, 1200, True)
+    # 4. PistonHeads UK LHD (2005+ floor in URL + parser)
+    raw += sweep_paginated("PistonHeads", lambda pg: f"https://www.pistonheads.com/buy/search?lhd=true&page={pg}&year-from={MIN_YEAR}", "https://www.pistonheads.com", "a[href*='/buy/listing/']", now_iso, True, True, True, 1200, True)
     # 5. Car & Classic UK LHD
     raw += sweep_paginated("Car & Classic", lambda pg: f"https://www.carandclassic.com/list/0/lhd/?page={pg}", "https://www.carandclassic.com", "a[href*='/l/'], a[href*='/car/']", now_iso, False, True, True, 1200, True)
     # 6. Exchange & Mart UK LHD
@@ -183,7 +195,7 @@ def main():
 
     with open("listings.json", "w", encoding="utf-8") as f:
         json.dump({"generatedAt": now_iso, "totalUnique": len(final), "listings": final}, f, indent=2)
-    print(f"Total active written: {len(final)} | Brand new arrivals: {new_count}")
+    print(f"Total active 2005+ written: {len(final)} | Brand new arrivals: {new_count}")
 
 if __name__ == "__main__":
     main()
