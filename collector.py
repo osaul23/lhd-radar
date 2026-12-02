@@ -89,10 +89,10 @@ def sweep_site(site, url, base, selector, trusted=False, js=True, proxy=True, wa
                 href = base + href
             if not href.startswith("http") or href in seen:
                 continue
-            box = a.find_parent(["li", "article", "section", "div"])
+            box = a.find_parent(["li", "article", "section"]) or a.find_parent("div")
             txt = box.get_text(" ", strip=True) if box else a.get_text(" ", strip=True)
             ask = price(txt)
-            if 18 <= len(txt) <= 850 and valid(txt, ask, trusted):
+            if len(txt) >= 18 and valid(txt, ask, trusted):
                 seen.add(href)
                 clean = re.sub(r"(New listing|Opens in a new window or tab|£[\d,]+.*)", "", txt).strip()
                 out.append(item(site, clean or txt[:92], ask, href))
@@ -104,17 +104,17 @@ def sweep_site(site, url, base, selector, trusted=False, js=True, proxy=True, wa
 def main():
     print("ZenRows active:", bool(KEY))
     raw = []
-    # 1. Autotrader UK (proven 39 raw / 38 unique)
+    # 1. Autotrader UK (proven 39 unique)
     for pg in (1, 2):
         raw += sweep_site("Autotrader", f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords=left%20hand%20drive&page={pg}&postcode=UB9%205AA&sort=most-recent", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, 2500, True)
-    # 2. eBay Motors UK (js=False avoids timeout on static HTML search results)
-    raw += sweep_site("eBay Motors", "https://www.ebay.co.uk/sch/9801/i.html?_nkw=left+hand+drive&_sop=10&_ipg=120", "https://www.ebay.co.uk", "a[href*='/itm/']", False, False, True, 0, False)
-    raw += sweep_site("eBay Motors", "https://www.ebay.co.uk/sch/9801/i.html?_nkw=LHD&_sop=10&_ipg=120", "https://www.ebay.co.uk", "a[href*='/itm/']", False, False, True, 0, False)
-    # 3. Exchange & Mart (proven 10 cars with js=True, proxy=False)
-    raw += sweep_site("Exchange & Mart", "https://www.exchangeandmart.co.uk/used-cars-for-sale/left-hand-drive", "https://www.exchangeandmart.co.uk", "a[href]", True, True, False, 0, False)
-    # 4 & 5. FreeAds & Friday-Ad (js=True, proxy=False avoids 422 error)
-    raw += sweep_site("FreeAds", "https://www.freeads.co.uk/uk/buy-sell/motors/", "https://www.freeads.co.uk", "a[href]", False, True, False, 0, False)
-    raw += sweep_site("Friday-Ad", "https://www.friday-ad.co.uk/uk/motors/", "https://www.friday-ad.co.uk", "a[href]", False, True, False, 0, False)
+    # 2. eBay Motors UK (200 OK with js=True, proxy=True, wait=0, gb=False)
+    raw += sweep_site("eBay Motors", "https://www.ebay.co.uk/sch/9801/i.html?_nkw=left+hand+drive&_sop=10&_ipg=120", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, 0, False)
+    raw += sweep_site("eBay Motors", "https://www.ebay.co.uk/sch/9801/i.html?_nkw=LHD&_sop=10&_ipg=120", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, 0, False)
+    # 3. Exchange & Mart (proven 10 cars with specific listing href selector)
+    raw += sweep_site("Exchange & Mart", "https://www.exchangeandmart.co.uk/used-cars-for-sale/left-hand-drive", "https://www.exchangeandmart.co.uk", "a[href*='/used-cars-for-sale/']", True, True, False, 0, False)
+    # 4 & 5. FreeAds & Friday-Ad UK LHD search routes
+    raw += sweep_site("FreeAds", "https://www.freeads.co.uk/uk/cars/?q=left+hand+drive", "https://www.freeads.co.uk", "a[href*='/uk/']", False, True, False, 0, False)
+    raw += sweep_site("Friday-Ad", "https://www.friday-ad.co.uk/uk/motors/cars-for-sale?keywords=left+hand+drive", "https://www.friday-ad.co.uk", "a[href*='/uk/']", False, True, False, 0, False)
 
     dedup = {}
     for x in raw:
