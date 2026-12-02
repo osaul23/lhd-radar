@@ -1,6 +1,6 @@
 {
-  "generatedAt": "2026-12-02T16:25:10.683659+00:00",
-  "totalUnique": 137,
+  "generatedAt": "2026-12-02T16:26:52.210312+00:00",
+  "totalUnique": 139,
   "listings": [
     {
       "id": "e21647d1e56d",
@@ -171,19 +171,19 @@
       "url": "https://www.autotrader.co.uk/car-details/202611308343982"
     },
     {
-      "id": "29abcb4806ef",
-      "fingerprint": "URL-29ABCB4806EF",
+      "id": "ac6def8c8fa5",
+      "fingerprint": "URL-AC6DEF8C8FA5",
       "vrm": "LHD-UK",
-      "title": "ad advert Toggle pictures left Toggle pictures right 1/65 Mercedes-Benz GL Class 5.5 GL63 V8 Bi",
-      "meta": "2015 \u00b7 Autotrader",
+      "title": "ad Reserve online advert Toggle pictures left Toggle pictures right 1/23 Citroen Ami 5.4kWh Aut",
+      "meta": "2023 \u00b7 Autotrader",
       "town": "UK Nationwide",
-      "askPrice": 19900,
+      "askPrice": 6490,
       "platforms": [
         "Autotrader"
       ],
       "flags": [],
-      "notes": "ad Image not available Image not available Image not available Image not available Loading... Loading... Save advert Toggle pictures left Toggle pictures right 1/65 Mercedes-Benz GL Class 5.5 GL63 V8 BiTurbo AMG SpdS+7GT 4WD Euro 6 (s/s) 5dr, \u00a319,900 5.5 GL63 V8 BiTurbo AMG SpdS+7GT 4WD Euro 6 (s/s)",
-      "url": "https://www.autotrader.co.uk/car-details/202611258204100"
+      "notes": "ad Reserve online Image not available Image not available Image not available Image not available Loading... Loading... Save advert Toggle pictures left Toggle pictures right 1/23 Citroen Ami 5.4kWh Auto 2dr (LHD), \u00a36,490 5.4kWh Auto 2dr (LHD) \ud83d\ude2e Buy Now - Pay in March \ud83d\udcb8 Good price 724 miles 2023 (75",
+      "url": "https://www.autotrader.co.uk/car-details/202610016562648"
     },
     {
       "id": "4b31697e2ada",
@@ -321,19 +321,19 @@
       "url": "https://www.autotrader.co.uk/car-details/202611268254168"
     },
     {
-      "id": "8fa23bbcfcc3",
-      "fingerprint": "URL-8FA23BBCFCC3",
+      "id": "29abcb4806ef",
+      "fingerprint": "URL-29ABCB4806EF",
       "vrm": "LHD-UK",
-      "title": "ad advert Toggle pictures left Toggle pictures right 1/43 Mercedes-Benz 280 S 3.5,",
-      "meta": "2016 \u00b7 Autotrader",
+      "title": "ad advert Toggle pictures left Toggle pictures right 1/65 Mercedes-Benz GL Class 5.5 GL63 V8 Bi",
+      "meta": "2015 \u00b7 Autotrader",
       "town": "UK Nationwide",
-      "askPrice": 275000,
+      "askPrice": 19900,
       "platforms": [
         "Autotrader"
       ],
       "flags": [],
-      "notes": "ad Image not available Image not available Image not available Image not available Loading... Loading... Save advert Toggle pictures left Toggle pictures right 1/43 Mercedes-Benz 280 S 3.5, \u00a3275,000 3.5 3.5 V8 LHD 280 SE Cab 56,100 miles 1970 (H reg) \u00a3275,000 Dealer location London (15 miles)",
-      "url": "https://www.autotrader.co.uk/car-details/202604091411142"
+      "notes": "ad Image not available Image not available Image not available Image not available Loading... Loading... Save advert Toggle pictures left Toggle pictures right 1/65 Mercedes-Benz GL Class 5.5 GL63 V8 BiTurbo AMG SpdS+7GT 4WD Euro 6 (s/s) 5dr, \u00a319,900 5.5 GL63 V8 BiTurbo AMG SpdS+7GT 4WD Euro 6 (s/s)",
+      "url": "https://www.autotrader.co.uk/car-details/202611258204100"
     },
     {
       "id": "75b080f2150e",
@@ -426,6 +426,21 @@
       "url": "https://www.autotrader.co.uk/car-details/202611248187001"
     },
     {
+      "id": "8fa23bbcfcc3",
+      "fingerprint": "URL-8FA23BBCFCC3",
+      "vrm": "LHD-UK",
+      "title": "ad advert Toggle pictures left Toggle pictures right 1/43 Mercedes-Benz 280 S 3.5,",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 275000,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "ad Image not available Image not available Image not available Image not available Loading... Loading... Save advert Toggle pictures left Toggle pictures right 1/43 Mercedes-Benz 280 S 3.5, \u00a3275,000 3.5 3.5 V8 LHD 280 SE Cab 56,100 miles 1970 (H reg) \u00a3275,000 Dealer location London (15 miles)",
+      "url": "https://www.autotrader.co.uk/car-details/202604091411142"
+    },
+    {
       "id": "ccf226a11e2d",
       "fingerprint": "URL-CCF226A11E2D",
       "vrm": "LHD-UK",
@@ -482,7 +497,7 @@
         "Autotrader"
       ],
       "flags": [],
-      "notes": "Reserve online Image not available Image not available Loading... Loading... Save advert Toggle pictures left Toggle pictures right 1/23 Toyota AYGO X 1.0 VVT-i EXCLUSIVE X-SHIFT EURO6 LHD 5dr, \u00a316,995 X 1.0 VVT-i EXCLUSIVE X-SHIFT EURO6 LHD 5dr SPANISH REGISTERED+AUTO+PETROL 8,000 miles 2023 (23 re",
+      "notes": "Reserve online Image not available Image not available Image not available Image not available Loading... Loading... Save advert Toggle pictures left Toggle pictures right 1/23 Toyota AYGO X 1.0 VVT-i EXCLUSIVE X-SHIFT EURO6 LHD 5dr, \u00a316,995 X 1.0 VVT-i EXCLUSIVE X-SHIFT EURO6 LHD 5dr SPANISH REGIST",
       "url": "https://www.autotrader.co.uk/car-details/202611238155284"
     },
     {
@@ -497,7 +512,7 @@
         "Autotrader"
       ],
       "flags": [],
-      "notes": "Image not available Image not available Loading... Loading... Save advert Toggle pictures left Toggle pictures right 1/28 Land Rover Range Rover Evoque 2.2 TD4 HSE DYNAMIC 4WD 6 SPEED MANUAL, \u00a311,995 2.2 TD4 HSE DYNAMIC 4WD 6 SPEED MANUAL LEFT HAND DRIVE / HIGH SPEC 74,000 miles 2014 (64 reg) \u00a311,99",
+      "notes": "Image not available Image not available Image not available Image not available Loading... Loading... Save advert Toggle pictures left Toggle pictures right 1/28 Land Rover Range Rover Evoque 2.2 TD4 HSE DYNAMIC 4WD 6 SPEED MANUAL, \u00a311,995 2.2 TD4 HSE DYNAMIC 4WD 6 SPEED MANUAL LEFT HAND DRIVE / HIG",
       "url": "https://www.autotrader.co.uk/car-details/202611238150003"
     },
     {
@@ -512,7 +527,7 @@
         "Autotrader"
       ],
       "flags": [],
-      "notes": "Reserve online Image not available Image not available Loading... Loading... Save advert Toggle pictures left Toggle pictures right 1/40 CUPRA Leon 1.5 eTSI EVO V1 DSG Euro 6 (s/s) 5dr, \u00a317,755 1.5 eTSI EVO V1 DSG Euro 6 (s/s) 5dr Great price 23,854 miles 2024 (73 reg) \u00a317,755 Dealer location Hull (",
+      "notes": "Reserve online Image not available Image not available Image not available Image not available Loading... Loading... Save advert Toggle pictures left Toggle pictures right 1/40 CUPRA Leon 1.5 eTSI EVO V1 DSG Euro 6 (s/s) 5dr, \u00a317,755 1.5 eTSI EVO V1 DSG Euro 6 (s/s) 5dr Great price 23,854 miles 2024",
       "url": "https://www.autotrader.co.uk/car-details/202611238147017"
     },
     {
@@ -542,7 +557,7 @@
         "Autotrader"
       ],
       "flags": [],
-      "notes": "Image not available Image not available Loading... Loading... Save advert Toggle pictures left Toggle pictures right 1/39 Mercedes-Benz 280 SL 2.7, \u00a3264,990 2.7 BRABUS CLASSIC 6 STAR 621 miles 2026 \u00a3264,990 Dealer location Waltham Abbey (25 miles)",
+      "notes": "Image not available Image not available Image not available Image not available Loading... Loading... Save advert Toggle pictures left Toggle pictures right 1/39 Mercedes-Benz 280 SL 2.7, \u00a3264,990 2.7 BRABUS CLASSIC 6 STAR 621 miles 2026 \u00a3264,990 Dealer location Waltham Abbey (25 miles)",
       "url": "https://www.autotrader.co.uk/car-details/202611238138092"
     },
     {
@@ -557,8 +572,23 @@
         "Autotrader"
       ],
       "flags": [],
-      "notes": "Reserve online Image not available Image not available Loading... Loading... Save advert Toggle pictures left Toggle pictures right 1/43 BMW 3 Series 2.0 330e 12kWh M Sport Auto Euro 6 (s/s) 4dr, \u00a317,312 2.0 330e 12kWh M Sport Auto Euro 6 (s/s) 4dr Lower price 42,319 miles 2021 (21 reg) \u00a317,312 Deal",
+      "notes": "Reserve online Image not available Image not available Image not available Image not available Loading... Loading... Save advert Toggle pictures left Toggle pictures right 1/43 BMW 3 Series 2.0 330e 12kWh M Sport Auto Euro 6 (s/s) 4dr, \u00a317,312 2.0 330e 12kWh M Sport Auto Euro 6 (s/s) 4dr Lower price",
       "url": "https://www.autotrader.co.uk/car-details/202611238136154"
+    },
+    {
+      "id": "c1a6ec355777",
+      "fingerprint": "URL-C1A6EC355777",
+      "vrm": "LHD-UK",
+      "title": "ad advert Toggle pictures left Toggle pictures right 1/40 Ferrari 512 BBI 512 BBI 4.9 2dr,",
+      "meta": "2016 \u00b7 Autotrader",
+      "town": "UK Nationwide",
+      "askPrice": 209830,
+      "platforms": [
+        "Autotrader"
+      ],
+      "flags": [],
+      "notes": "ad Image not available Image not available Image not available Image not available Loading... Loading... Save advert Toggle pictures left Toggle pictures right 1/40 Ferrari 512 BBI 512 BBI 4.9 2dr, \u00a3209,830 512 BBI 4.9 2dr LHD FERRARI APPROVED 10,556 miles 1983 (Y reg) \u00a3209,830 Dealer location Colch",
+      "url": "https://www.autotrader.co.uk/car-details/202610136949830"
     },
     {
       "id": "4e8797b7d4f2",
