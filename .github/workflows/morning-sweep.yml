@@ -2,7 +2,8 @@ name: Morning LHD Sweep
 
 on:
   schedule:
-    - cron: "10 6 * * *"
+    - cron: "*/15 7-22 * * *"
+    - cron: "10 6,12,18 * * *"
   workflow_dispatch:
   push:
     paths:
@@ -19,7 +20,7 @@ permissions:
 jobs:
   sweep:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
 
@@ -33,7 +34,12 @@ jobs:
       - name: Run UK LHD Collector
         env:
           ZENROWS_API_KEY: ${{ secrets.ZENROWS_API_KEY }}
-        run: python -u collector.py
+        run: |
+          if [[ "${{ github.event.schedule }}" == "*/15 7-22 * * *" ]]; then
+            python -u collector.py --fast
+          else
+            python -u collector.py
+          fi
 
       - name: Commit updated listings
         run: |
