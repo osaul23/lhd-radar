@@ -82,7 +82,7 @@ def parse_ld(soup, site, base, trusted, now_iso):
             pass
     return out
 
-def sweep_paginated(site, url_fn, base, selector, now_iso, trusted=False, js=True, proxy=True, wait=0, gb=False, max_len=1800, max_pages=20):
+def sweep_paginated(site, url_fn, base, selector, now_iso, trusted=False, js=True, proxy=True, wait=0, gb=False, max_len=1800, max_pages=15):
     limit = 1 if FAST_MODE else max_pages
     site_items, seen_urls = [], set()
     for pg in range(1, limit + 1):
@@ -133,13 +133,19 @@ def main():
         pass
 
     raw = []
+    # 1. Autotrader UK ("left hand drive" + "lhd")
     for kw in ("left%20hand%20drive", "lhd"):
         raw += sweep_paginated("Autotrader", lambda pg, k=kw: f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords={k}&page={pg}&postcode=UB9%205AA&sort=most-recent", "https://www.autotrader.co.uk", "a[href*='/car-details/']", now_iso, True, True, True, 2000, True)
+    # 2. eBay Motors UK ("left hand drive" + "lhd")
     for kw in ("left+hand+drive", "lhd"):
         raw += sweep_paginated("eBay Motors", lambda pg, k=kw: f"https://www.ebay.co.uk/sch/9801/i.html?_nkw={k}&_sop=10&_ipg=120&_pgn={pg}", "https://www.ebay.co.uk", "a[href*='/itm/']", now_iso, False, True, True, 0, False)
-    raw += sweep_paginated("Gumtree", lambda pg: f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/page{pg}/srpsearch+left+hand+drive", "https://www.gumtree.com", "a[href*='/p/']", now_iso, True, True, True, 1200, True)
+    # 3. Gumtree UK (Page 1 has no /page1/ segment)
+    raw += sweep_paginated("Gumtree", lambda pg: "https://www.gumtree.com/cars-vans-motorbikes/cars/uk/srpsearch+left+hand+drive" if pg == 1 else f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/page{pg}/srpsearch+left+hand+drive", "https://www.gumtree.com", "a[href*='/p/']", now_iso, True, True, True, 1200, True)
+    # 4. PistonHeads UK LHD
     raw += sweep_paginated("PistonHeads", lambda pg: f"https://www.pistonheads.com/buy/search?lhd=true&page={pg}", "https://www.pistonheads.com", "a[href*='/buy/listing/']", now_iso, True, True, True, 1200, True)
+    # 5. Car & Classic UK LHD
     raw += sweep_paginated("Car & Classic", lambda pg: f"https://www.carandclassic.com/list/0/lhd/?page={pg}", "https://www.carandclassic.com", "a[href*='/l/'], a[href*='/car/']", now_iso, False, True, True, 1200, True)
+    # 6. Exchange & Mart UK LHD
     raw += sweep_paginated("Exchange & Mart", lambda pg: f"https://www.exchangeandmart.co.uk/used-cars-for-sale?keyword=left+hand+drive&page={pg}", "https://www.exchangeandmart.co.uk", "a[href*='/used-cars-for-sale/']", now_iso, True, True, True, 1200, True, max_len=1400)
 
     dedup = dict(prev_map) if FAST_MODE else {}
