@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="LHD Radar" />
-  <title>LHD Radar</title>
+  <title>LHD Radar · Private</title>
   <style>
     :root {
       --bg: #F2F2F7;
@@ -67,18 +67,22 @@
       backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
       border-bottom: 0.5px solid var(--border);
     }
-    .top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 6px; }
-    .title { font-size: 23px; font-weight: 700; letter-spacing: -0.5px; display: flex; align-items: center; gap: 7px; flex-shrink: 0; white-space: nowrap; }
+    .top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
+    .title { font-size: 24px; font-weight: 700; letter-spacing: -0.5px; display: flex; align-items: center; gap: 7px; flex-shrink: 0; white-space: nowrap; }
     .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
-    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+    .top-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
+    .mode-pill {
+      height: 30px; padding: 0 10px; border-radius: 15px;
+      background: var(--green-bg); color: var(--green); font-size: 11.5px; font-weight: 700;
+      display: inline-flex; align-items: center; white-space: nowrap;
+    }
     .icon-btn, .pill-btn {
       height: 30px; border-radius: 15px; background: var(--pill-bg); border: 0.5px solid var(--border);
       color: var(--text); font-size: 12px; font-weight: 600;
       display: inline-flex; align-items: center; justify-content: center; cursor: pointer; white-space: nowrap;
     }
     .icon-btn { width: 30px; }
-    .pill-btn { padding: 0 10px; gap: 4px; }
-    .pill-btn.active-filter { background: var(--blue-bg); color: var(--blue); border-color: var(--blue); }
+    .pill-btn { padding: 0 11px; gap: 4px; }
     .seg {
       display: grid; grid-template-columns: repeat(3, 1fr);
       background: var(--pill-bg); padding: 3px; border-radius: 10px; margin-bottom: 10px;
@@ -155,13 +159,13 @@
     <div class="top-row">
       <div class="title"><span class="dot"></span><span>LHD Radar</span></div>
       <div class="top-actions">
-        <button class="pill-btn" id="privBtn" type="button">Private Only</button>
+        <span class="mode-pill">Private Only</span>
         <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle theme">☾</button>
         <button class="pill-btn" id="syncBtn" type="button">↻ <span id="syncLbl">Sync</span></button>
       </div>
     </div>
     <div class="seg" id="tierSeg">
-      <button type="button" class="active" data-tier="all">All UK (<span id="cAll">0</span>)</button>
+      <button type="button" class="active" data-tier="all">Private (<span id="cAll">0</span>)</button>
       <button type="button" data-tier="clean">Clean (<span id="cClean">0</span>)</button>
       <button type="button" data-tier="flags">Flags (<span id="cFlags">0</span>)</button>
     </div>
@@ -174,12 +178,12 @@
     </div>
   </header>
 
-  <main id="feed"><div class="empty">Loading UK LHD listings...</div></main>
+  <main id="feed"><div class="empty">Loading UK Private LHD listings...</div></main>
 
   <nav id="tabNav">
     <button type="button" class="active" data-tab="radar">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
-      <span>Morning Feed</span>
+      <span>Private Feed</span>
     </button>
     <button type="button" data-tab="shortlist">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
@@ -192,15 +196,14 @@
   </nav>
 
   <script>
-    const KEY = "lhd_radar_v11";
-    let st = { listings: [], generatedAt: "", shortlist: [], passed: [], tier: "all", tab: "radar", sort: "latest", privateOnly: false, theme: "light", status: "Ready" };
+    const KEY = "lhd_radar_priv_v1";
+    let st = { listings: [], generatedAt: "", shortlist: [], passed: [], tier: "all", tab: "radar", sort: "latest", theme: "light", status: "Ready" };
     try {
-      const saved = JSON.parse(localStorage.getItem(KEY) || localStorage.getItem("lhd_radar_v10") || "null");
+      const saved = JSON.parse(localStorage.getItem(KEY) || localStorage.getItem("lhd_radar_v11") || "null");
       if (saved) {
         st.shortlist = Array.isArray(saved.shortlist) ? saved.shortlist : [];
         st.passed = Array.isArray(saved.passed) ? saved.passed : [];
         if (saved.sort) st.sort = saved.sort;
-        if (typeof saved.privateOnly === "boolean") st.privateOnly = saved.privateOnly;
       }
     } catch (e) {}
 
@@ -208,16 +211,12 @@
       document.documentElement.classList.toggle("dark", st.theme === "dark");
       document.getElementById("themeBtn").textContent = st.theme === "dark" ? "☀" : "☾";
     }
-    function applyPrivateBtn() {
-      document.getElementById("privBtn").classList.toggle("active-filter", st.privateOnly);
-    }
     applyTheme();
-    applyPrivateBtn();
 
     function save() {
       try {
-        localStorage.setItem(KEY, JSON.stringify({ shortlist: st.shortlist, passed: st.passed, sort: st.sort, privateOnly: st.privateOnly }));
-        localStorage.removeItem("lhd_radar_v10");
+        localStorage.setItem(KEY, JSON.stringify({ shortlist: st.shortlist, passed: st.passed, sort: st.sort }));
+        localStorage.removeItem("lhd_radar_v11");
       } catch (e) {}
     }
     function esc(s) {
@@ -247,7 +246,7 @@
         .replace(/(Image not available|Loading\.+|Private seller|Trade seller|Save|Compare|New listing)/gi, " ")
         .replace(/\s+/g, " ")
         .trim();
-      return t.length >= 6 ? t : `${site} Left-Hand Drive Vehicle`;
+      return t.length >= 6 ? t : `${site} Private Left-Hand Drive`;
     }
 
     async function syncLive() {
@@ -258,10 +257,11 @@
         if (!res.ok) throw new Error("HTTP " + res.status);
         const data = await res.json();
         if (data && Array.isArray(data.listings)) {
-          st.listings = data.listings;
+          st.listings = data.listings.filter(c => c.sellerType === "private");
           st.generatedAt = data.generatedAt || "";
           const now = new Date();
           lbl.textContent = "Live " + String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
+          if (!st.listings.length) st.status = "Awaiting next Private-Only sweep.";
           render(); return;
         }
         lbl.textContent = "Empty";
@@ -275,8 +275,7 @@
     function render() {
       const q = document.getElementById("qInput").value.trim().toLowerCase();
       const feed = document.getElementById("feed");
-      const basePool = st.privateOnly ? st.listings.filter(c => c.sellerType === "private") : st.listings;
-      const radar = basePool.filter(c => !st.shortlist.includes(c.id) && !st.passed.includes(c.id));
+      const radar = st.listings.filter(c => !st.shortlist.includes(c.id) && !st.passed.includes(c.id));
       document.getElementById("cShort").textContent = st.shortlist.length;
       document.getElementById("cPass").textContent = st.passed.length;
 
@@ -285,8 +284,8 @@
       document.getElementById("cFlags").textContent = radar.filter(c => c.flags && c.flags.length > 0).length;
 
       let pool = radar;
-      if (st.tab === "shortlist") pool = basePool.filter(c => st.shortlist.includes(c.id));
-      if (st.tab === "passed") pool = basePool.filter(c => st.passed.includes(c.id));
+      if (st.tab === "shortlist") pool = st.listings.filter(c => st.shortlist.includes(c.id));
+      if (st.tab === "passed") pool = st.listings.filter(c => st.passed.includes(c.id));
 
       let list = pool.filter(c => {
         const hasFlags = c.flags && c.flags.length > 0;
@@ -295,23 +294,21 @@
           if (st.tier === "flags" && !hasFlags) return false;
         }
         if (!q) return true;
-        return (c.title + " " + c.vrm + " " + (c.sellerType || "") + " " + (c.platforms || []).join(" ")).toLowerCase().includes(q);
+        return (c.title + " " + c.vrm + " " + (c.platforms || []).join(" ")).toLowerCase().includes(q);
       });
 
       if (st.sort === "low") list = [...list].sort((a, b) => a.askPrice - b.askPrice);
       if (st.sort === "high") list = [...list].sort((a, b) => b.askPrice - a.askPrice);
 
-      if (!list.length) { feed.innerHTML = `<div class="empty">0 matching vehicles.<br/><small>${esc(st.status)}</small></div>`; return; }
+      if (!list.length) { feed.innerHTML = `<div class="empty">0 matching private vehicles.<br/><small>${esc(st.status)}</small></div>`; return; }
 
       feed.innerHTML =
-        `<div class="meta-bar"><span>${list.length} UK LHD${esc(fmtSweep(st.generatedAt))}</span><a class="fb-link" href="https://www.facebook.com/marketplace/london/search/?query=left%20hand%20drive&sortBy=creation_time_descend" target="_blank">FB Marketplace ↗</a></div>` +
+        `<div class="meta-bar"><span>${list.length} Private UK LHD${esc(fmtSweep(st.generatedAt))}</span><a class="fb-link" href="https://www.facebook.com/marketplace/london/search/?query=left%20hand%20drive&sortBy=creation_time_descend" target="_blank">FB Marketplace ↗</a></div>` +
         list.map(c => {
           const site = (c.platforms && c.platforms[0]) || "UK Site";
           const title = esc(cleanTitle(c.title, site));
           const flags = Array.isArray(c.flags) ? c.flags : [];
           const ageBadge = freshnessBadge(c.firstSeen);
-          const isPriv = c.sellerType === "private";
-          const sellerBadge = `<span class="badge ${isPriv ? "priv" : ""}">${isPriv ? "Private" : "Trade"}</span>`;
           const thumbHtml = c.image
             ? `<img class="thumb" src="${esc(c.image)}" alt="${title}" loading="lazy" onerror="this.style.display='none'" />`
             : "";
@@ -325,7 +322,7 @@
                 ${thumbHtml}
                 <div class="card-info">
                   <div class="car-name">${title}</div>
-                  <div class="car-sub"><span class="badge">${esc(site)}</span>${sellerBadge}${ageBadge}<span>${esc(c.vrm || "LHD-UK")}</span></div>
+                  <div class="car-sub"><span class="badge">${esc(site)}</span><span class="badge priv">Private Seller</span>${ageBadge}<span>${esc(c.vrm || "LHD-UK")}</span></div>
                 </div>
                 <div class="hero">
                   <div class="hero-lbl">Asking</div>
@@ -343,10 +340,6 @@
         }).join("");
     }
 
-    document.getElementById("privBtn").addEventListener("click", function () {
-      st.privateOnly = !st.privateOnly;
-      applyPrivateBtn(); save(); render();
-    });
     document.getElementById("themeBtn").addEventListener("click", function () {
       st.theme = st.theme === "dark" ? "light" : "dark";
       applyTheme();
