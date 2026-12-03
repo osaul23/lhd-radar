@@ -6,6 +6,7 @@ from bs4 import BeautifulSoup
 KEY = os.environ.get("ZENROWS_API_KEY", "").strip()
 DEEP_MODE = "--deep" in sys.argv
 MIN_YEAR = 2005
+SCHEMA_VERSION = 4
 EBAY_YEARS = "%7C".join(str(y) for y in range(MIN_YEAR, 2028))
 
 # WhatsApp Alert Configuration (auto-detects whichever provider secret is set)
@@ -119,15 +120,13 @@ DEALER_BLOCK_RE = re.compile(
     re.I,
 )
 
-# eBay-specific detail regex avoids eBay's own page chrome ("eBay (UK) Limited", "Card payments", etc.)
+# Strict eBay detail regex: excludes eBay's own page chrome ("in stock", "call seller", "business seller information")
 EBAY_DETAIL_DEALER_RE = re.compile(
     r"(" + NAMED_DEALERS_PATTERN + r"|"
-    r"\b(?:business\s+seller(?:\s+information)?|registered\s+as\s+a\s+business(?:\s+seller)?|"
-    r"company\s+registration\s+number|vat\s+number|call\s+seller|trade\s+seller|"
-    r"dealership|motor\s+group|motor\s+company|car\s+sales|autosales|auto\s+centre|"
-    r"showroom|forecourt|in\s+stock|our\s+stock|vehicle\s+in\s+stock|open\s+7\s+days|"
-    r"viewings?\s+by\s+appointment|appointment\s+only|vat\s+qualifying|plus\s+vat|\+\s*vat|"
-    r"part\s+exchange|px\s+welcome|warranty\s+included|months\s+warranty|extendable\s+warranty|"
+    r"\b(?:registered\s+as\s+a\s+business\s+seller|company\s+registration\s+number|vat\s+number\s*:\s*[A-Z]{2}\d+|"
+    r"trade\s+seller|dealership|motor\s+group|motor\s+company|car\s+sales|autosales|auto\s+centre|"
+    r"showroom|forecourt|vat\s+qualifying|plus\s+vat|\+\s*vat|"
+    r"part\s+exchange\s+welcome|px\s+welcome|warranty\s+included|months\s+warranty|extendable\s+warranty|"
     r"low\s+rate\s+finance|hp\s+and\s+pcp|admin\s+fee)\b)",
     re.I,
 )
@@ -283,8 +282,11 @@ def verify_detail_seller(item):
                 tag.decompose()
             page_txt = soup.get_text(" ", strip=True)
             body_txt = main_listing_body(page_txt)
-            if EBAY_DETAIL_DEALER_RE.search(body_txt) or DEALER_PIPE_RE.search(body_txt[:2000]):
-                print(f"[BLOCKED TRADER] eBay Motors: {item['title'][:55]}")
+            m_dealer = EBAY_DETAIL_DEALER_RE.search(body_txt)
+            m_pipe = DEALER_PIPE_RE.search(body_txt[:2000])
+            if m_dealer or m_pipe:
+                hit = m_dealer.group(0) if m_dealer else "pipe-banner"
+                print(f"[BLOCKED TRADER] eBay Motors (matched='{hit}'): {item['title'][:55]}")
                 return "reject"
             if not POS.search(body_txt) or NEG.search(item["title"]):
                 print(f"[BLOCKED NON-LHD] eBay Motors: {item['title'][:55]}")
@@ -312,8 +314,9 @@ def verify_detail_seller(item):
         page_txt = soup.get_text(" ", strip=True)
         body_txt = main_listing_body(page_txt)
         low = body_txt.lower()
-        if DEALER_BLOCK_RE.search(body_txt):
-            print(f"[BLOCKED TRADER] {site}: {item['title'][:55]}")
+        m_dealer = DEALER_BLOCK_RE.search(body_txt)
+        if m_dealer:
+            print(f"[BLOCKED TRADER] {site} (matched='{m_dealer.group(0)}'): {item['title'][:55]}")
             return "reject"
         if site == "Gumtree" and "send seller a message" not in low and "posting for" not in low:
             print(f"[UNVERIFIED GUMTREE SHELL] {item['url']}")
@@ -572,38 +575,48 @@ def sweep_source(cfg, now_iso):
     stopped_pg = 1
     had_error = False
 
+    def _parse_page(url):
+        html = get_html(url, js=js, proxy=proxy, wait=wait, wait_for=wait_for, gb=gb, timeout=65)
+        soup = BeautifulSoup(html, "lxml")
+
+        if site == "Autotrader":
+            for item in parse_autotrader_next(soup, now_iso):
+                if item["url"] not in seen_urls:
+                    seen_urls.add(item["url"])
+                    site_items.append(item)
+
+        for item in parse_ld(soup, site, base, trusted, now_iso):
+            if item["url"] not in seen_urls:
+                seen_urls.add(item["url"])
+                site_items.append(item)
+
+        for a in soup.select(selector):
+            href = a["href"].split("?")[0]
+            if href.startswith("/"): href = base + href
+            if not href.startswith("http") or href in seen_urls or href.rstrip("/") == url.rstrip("/"):
+                continue
+            box = a.find_parent(["li", "article"]) or a.find_parent("div")
+            txt = box.get_text(" ", strip=True) if box else a.get_text(" ", strip=True)
+            ask = price(txt)
+            if 18 <= len(txt) <= max_len and valid(txt, ask, site, trusted):
+                seen_urls.add(href)
+                raw_title = pick_heading(box, a, txt)
+                img_url = extract_img(box, base)
+                site_items.append(make_item(site, raw_title, txt, ask, href, now_iso, img_url))
+
     for pg in range(1, limit + 1):
         stopped_pg = pg
         url = url_fn(pg)
         before = len(seen_urls)
         try:
-            html = get_html(url, js=js, proxy=proxy, wait=wait, wait_for=wait_for, gb=gb, timeout=65)
-            soup = BeautifulSoup(html, "lxml")
-
-            if site == "Autotrader":
-                for item in parse_autotrader_next(soup, now_iso):
-                    if item["url"] not in seen_urls:
-                        seen_urls.add(item["url"])
-                        site_items.append(item)
-
-            for item in parse_ld(soup, site, base, trusted, now_iso):
-                if item["url"] not in seen_urls:
-                    seen_urls.add(item["url"])
-                    site_items.append(item)
-
-            for a in soup.select(selector):
-                href = a["href"].split("?")[0]
-                if href.startswith("/"): href = base + href
-                if not href.startswith("http") or href in seen_urls or href.rstrip("/") == url.rstrip("/"):
-                    continue
-                box = a.find_parent(["li", "article"]) or a.find_parent("div")
-                txt = box.get_text(" ", strip=True) if box else a.get_text(" ", strip=True)
-                ask = price(txt)
-                if 18 <= len(txt) <= max_len and valid(txt, ask, site, trusted):
-                    seen_urls.add(href)
-                    raw_title = pick_heading(box, a, txt)
-                    img_url = extract_img(box, base)
-                    site_items.append(make_item(site, raw_title, txt, ask, href, now_iso, img_url))
+            _parse_page(url)
+            # Retry once if page 1 of eBay/Autotrader returns an empty bot-challenge shell
+            if pg == 1 and len(seen_urls) == 0 and site in ("eBay Motors", "Autotrader"):
+                time.sleep(3.0)
+                _parse_page(url)
+                if len(seen_urls) == 0:
+                    had_error = True
+                    break
         except requests.exceptions.HTTPError as e:
             status = getattr(e.response, "status_code", None)
             if pg > 1 and status == 404:
@@ -726,17 +739,23 @@ def main():
     prev_map = {}
     blocked_urls = {}
     purged_rhd_cache = 0
+    cleared_ebay_blocks = 0
     try:
         with open("listings.json", "r", encoding="utf-8") as f:
             payload = json.load(f)
+            prev_schema = payload.get("schemaVersion", 0)
             for u, ts in (payload.get("blockedUrls") or {}).items():
+                if prev_schema < SCHEMA_VERSION and "ebay.co.uk/itm/" in u:
+                    cleared_ebay_blocks += 1
+                    continue
                 try:
                     if datetime.fromisoformat(ts) >= block_cutoff:
                         blocked_urls[u] = ts
                 except Exception:
                     pass
             for item in payload.get("listings", []):
-                combo = f"{item.get('title', '')} {item.get('vrm', '')} {item.get('notes', '')} {item.get('url', '')}"
+                vrm_real = "" if item.get("vrm") == "LHD-UK" else (item.get("vrm") or "")
+                combo = f"{item.get('title', '')} {vrm_real} {item.get('notes', '')} {item.get('url', '')}"
                 site = (item.get("platforms") or [""])[0]
                 if site in ("Gumtree", "Preloved", "eBay Motors") and not POS.search(combo):
                     purged_rhd_cache += 1
@@ -771,6 +790,8 @@ def main():
     except Exception:
         pass
 
+    if cleared_ebay_blocks:
+        print(f"Auto-cleared {cleared_ebay_blocks} previously false-blocked eBay URLs for clean re-verification")
     if purged_rhd_cache:
         print(f"Purged {purged_rhd_cache} cached non-LHD Gumtree/Preloved/eBay listings before sweep")
 
@@ -962,6 +983,7 @@ def main():
     with open(tmp_path, "w", encoding="utf-8") as f:
         json.dump(
             {
+                "schemaVersion": SCHEMA_VERSION,
                 "generatedAt": now_iso,
                 "totalUnique": len(final),
                 "blockedUrls": blocked_urls,
