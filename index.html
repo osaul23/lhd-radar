@@ -6,6 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="LHD Radar">
+<link rel="apple-touch-icon" sizes="180x180" href="logo.png" id="appleTouchIcon">
 <meta name="theme-color" content="#F2F2F7" id="themeColorMeta">
 <title>LHD Radar</title>
 <style>
@@ -66,7 +67,7 @@
     --red-soft: rgba(255, 69, 58, 0.16);
     --logo-bg: #000000;
     --logo-fg: #FFFFFF;
-    --logo-ring: rgba(255, 255, 255, 0.20);
+    --logo-ring: rgba(255, 255, 255, 0.22);
     --glass-bg: rgba(36, 36, 40, 0.72);
     --glass-border: rgba(255, 255, 255, 0.16);
     --glass-ring: rgba(255, 255, 255, 0.08);
@@ -175,23 +176,37 @@
     gap: 12px;
   }
   .logo-mark {
-    width: 42px;
-    height: 42px;
-    border-radius: 12px;
+    width: 44px;
+    height: 44px;
+    border-radius: 13px;
     background: var(--logo-bg);
     color: var(--logo-fg);
     border: 0.5px solid var(--logo-ring);
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16), 0 1px 0 rgba(255, 255, 255, 0.12) inset;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18), 0 1px 0 rgba(255, 255, 255, 0.14) inset;
     display: inline-flex;
     align-items: center;
     justify-content: center;
+    overflow: hidden;
     flex-shrink: 0;
+    position: relative;
   }
   .logo-mark.sm {
-    width: 26px;
-    height: 26px;
+    width: 28px;
+    height: 28px;
     border-radius: 8px;
-    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  }
+  .logo-mark img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+  }
+  .logo-mark.has-img img {
+    display: block;
+  }
+  .logo-mark.has-img svg.glyph {
+    display: none;
   }
   .large-title {
     margin: 0;
@@ -1140,8 +1155,9 @@
 <div class="compact-nav" id="compactNav">
   <div class="compact-nav-inner">
     <div class="compact-brand">
-      <span class="logo-mark sm" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+      <span class="logo-mark sm" id="compactLogoMark" aria-hidden="true">
+        <img id="compactLogoImg" alt="">
+        <svg class="glyph" viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
           <circle cx="12" cy="12" r="7"/>
           <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/>
         </svg>
@@ -1166,8 +1182,9 @@
   <!-- Large Title Header -->
   <header class="hero-header" id="heroHeader">
     <div class="brand-lockup">
-      <span class="logo-mark" aria-hidden="true">
-        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+      <span class="logo-mark" id="heroLogoMark" aria-hidden="true">
+        <img id="heroLogoImg" alt="">
+        <svg class="glyph" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
           <circle cx="12" cy="12" r="8"/>
           <circle cx="12" cy="12" r="4" opacity="0.55"/>
           <circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/>
@@ -1357,6 +1374,9 @@
 </div>
 
 <script>
+// Set LOGO_SRC to a data:image/... URI or repo file path (e.g. "./logo.png") to embed a custom logo image
+const LOGO_SRC = "";
+
 const LS_SHORT = "lhd_radar_shortlist_v1";
 const LS_PASS  = "lhd_radar_passed_v1";
 const LS_THEME = "lhd_radar_theme_v1";
@@ -1389,6 +1409,25 @@ let passed = readSet(LS_PASS);
 const $ = id => document.getElementById(id);
 const esc = s => String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 const safeUrl = u => /^https?:\/\//i.test(String(u || "")) ? u : "#";
+
+function initLogo() {
+  const src = (LOGO_SRC || "").trim();
+  if (!src || !/^(?:https?:\/\/|\.?\/|data:image\/)/i.test(src)) return;
+  if (src.startsWith("data:image/")) {
+    $("appleTouchIcon").href = src;
+  }
+  [
+    ["heroLogoMark", "heroLogoImg"],
+    ["compactLogoMark", "compactLogoImg"]
+  ].forEach(([markId, imgId]) => {
+    const mark = $(markId);
+    const img = $(imgId);
+    img.onload = () => mark.classList.add("has-img");
+    img.onerror = () => mark.classList.remove("has-img");
+    img.src = src;
+  });
+}
+initLogo();
 
 const SVG_SUN = `<svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>`;
 const SVG_MOON = `<svg class="ico" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>`;
