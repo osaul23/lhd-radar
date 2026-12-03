@@ -6,14 +6,39 @@ from bs4 import BeautifulSoup
 KEY = os.environ.get("ZENROWS_API_KEY", "").strip()
 DEEP_MODE = "--deep" in sys.argv
 MIN_YEAR = 2005
+EBAY_YEARS = "%7C".join(str(y) for y in range(MIN_YEAR, 2028))
+
+# eBay caps _sasl at 10 seller IDs; Palm Prestige Ltd is blocked by LH_Private=1 + DEALER_BLOCK_RE
+BLOCKED_EBAY_SELLERS = ",".join([
+    "lhdvancentreuk",
+    "5a_auto",
+    "cheshamlhd164",
+    "ajvans",
+    "bucks-apex-automotive",
+    "the_motoring_team",
+    "adp1_32",
+    "thackraycarsales",
+    "uklefthanddrive",
+    "simplyexports",
+])
 
 POS = re.compile(r"\b(lhd|left[\s-]?hand[\s-]?drive|left[\s-]?hand|continental|french\s+reg|spanish\s+reg|german\s+reg|belgian\s+reg|eu\s+reg|eu\s+spec)\b", re.I)
 NEG = re.compile(r"\b(not\s+lhd|rhd|right[\s-]?hand[\s-]?drive|headlight|headlamp|mirror|wiper|carpet|mat|dash|conversion|breaking)\b", re.I)
-PREFIX = re.compile(r"^(?:ad\s+)?(?:reserve\s+online\s+)?advert\s+Toggle pictures left\s+Toggle pictures right\s+\d+/\d+\s*", re.I)
-NOISE = re.compile(r"(Image not available|Loading\.+|Navigate left|Navigate right|Toggle pictures left|Toggle pictures right|PistonHeads Private Left-Hand Drive|Private seller|Trade seller|Save|Compare|New listing|Opens in a new window or tab|£[\d,]+.*)", re.I)
+PREFIX = re.compile(r"^(?:ad\s+)?(?:reserve\s+online\s+)?advert\s+Toggle pictures left\s+Toggle pictures right\s+\d+/\d+\s*|^\d+\s*/\s*\d+\s*", re.I)
+NOISE = re.compile(r"(Image not available|Loading\.+|Navigate left|Navigate right|Toggle pictures left|Toggle pictures right|PistonHeads Private Left-Hand Drive|Private seller|Trade seller|Save|Compare|New listing|Opens in a new window or tab|£\s?[\d,]+(?:\.\d{2})?)", re.I)
 VRM = re.compile(r"\b([A-Z]{2}[0-9]{2}\s?[A-Z]{3})\b")
 YEAR_RE = re.compile(r"\b(19[5-9]\d|20[0-2]\d)\b")
-PRE_2005_PLATE = re.compile(r"\b[A-Z]{2}(?:51|02|52|03|53|04|54)\s?[A-Z]{3}\b|\b[A-HJ-NP-TV-Y]\d{1,3}\s?[A-Z]{3}\b")
+PRE_2005_PLATE = re.compile(
+    r"\b[A-Z]{2}(?:51|02|52|03|53|04|54)\s?[A-Z]{3}\b|"
+    r"\b[A-HJ-NP-TV-Y]\d{1,3}\s?[A-Z]{3}\b|"
+    r"\b[A-Z]{3}\s?\d{1,3}[A-HJ-NP-TV-Y]\b"
+)
+NON_YEAR_NUMS_RE = re.compile(
+    r"£\s?[\d,]+(?:\.\d{2})?|"
+    r"\b\d{4}\s*(?:\(?\s*cc\s*\)?|cm3|miles?|mi|km|kms|bhp|ps|hp|kw)\b|"
+    r"\b(?:mot|tax|until|till|exp(?:ires|iry)?|serviced)\s*(?:to|until|in)?\s*(?:[a-z]{3,9}\s+)?20[2-3]\d\b",
+    re.I,
+)
 
 DEALER_BLOCK_RE = re.compile(
     r"(simply[\s_-]*exports?|lhd[\s_-]*van[\s_-]*centre(?:[\s_-]*uk)?|5a[\s_-]*auto|chesham[\s_-]*lhd(?:164)?|"
@@ -23,7 +48,7 @@ DEALER_BLOCK_RE = re.compile(
     r"left\s*hand\s*drive\s*centre|left\s*hand\s*drive\s*specialist|lhd\s*specialist|"
     r"lhd\s*centre|continental\s*cars|european\s*car\s*centre|spanish\s+lhd\s+in\s+spain|"
     r"\b(?:ltd|limited|llp|plc)\b|(?:\.london\b)|"
-    r"\b(?:trade\s+seller|seller\s*:\s*trade|business\s+seller|registered\s+as\s+a\s+business|"
+    r"\b(?:trade\s+seller|seller\s*:\s*trade|business\s+seller|registered\s+as\s+a\s+business|call\s+seller|"
     r"dealer|dealership|motor\s+group|motors|car\s+sales|autosales|auto\s+centre|"
     r"showroom|forecourt|in\s+stock|our\s+stock|visit\s+us|open\s+7\s+days|opening\s+hours|"
     r"viewings?\s+by\s+appointment|appointment\s+only|vat\s+inc|plus\s+vat|\+\s*vat|vat\s+qualifying|"
@@ -80,17 +105,23 @@ def get_html(url, js=True, proxy=True, wait=0, gb=False, timeout=35):
     if wait: p["wait"] = str(wait)
     if proxy: p["premium_proxy"] = "true"
     if gb: p["proxy_country"] = "gb"
-    r = requests.get("https://api.zenrows.com/v1/", params=p, timeout=timeout)
-    r.raise_for_status()
-    return r.text
+    for attempt in range(2):
+        try:
+            r = requests.get("https://api.zenrows.com/v1/", params=p, timeout=timeout)
+            r.raise_for_status()
+            return r.text
+        except (requests.exceptions.ReadTimeout, requests.exceptions.ConnectionError):
+            if attempt == 0:
+                time.sleep(1.5)
+                continue
+            raise
 
 def verify_detail_seller(item):
     site = (item.get("platforms") or [""])[0]
-    # Autotrader & eBay Motors already enforce URL-level private filters + card-level dealer regex
     if site in ("Autotrader", "eBay Motors"):
         return True
     try:
-        html = get_html(item["url"], js=True, proxy=True, wait=1000, gb=True, timeout=28)
+        html = get_html(item["url"], js=True, proxy=True, wait=1000, gb=True, timeout=30)
         soup = BeautifulSoup(html, "lxml")
         for tag in soup(["script", "style", "footer", "nav"]):
             tag.decompose()
@@ -106,11 +137,15 @@ def verify_detail_seller(item):
         print(f"[Detail check failed - rejected] {item['url']}: {e}")
         return False
 
+def extract_years(txt):
+    cleaned = NON_YEAR_NUMS_RE.sub(" ", txt)
+    return [int(y) for y in YEAR_RE.findall(cleaned)]
+
 def is_2005_plus(txt):
     if PRE_2005_PLATE.search(txt.upper()):
         return False
-    years = [int(y) for y in YEAR_RE.findall(txt)]
-    return not (years and max(years) < MIN_YEAR)
+    years = extract_years(txt)
+    return not (years and min(years) < MIN_YEAR)
 
 def valid(txt, ask, site, trusted=False):
     return (
@@ -152,7 +187,7 @@ def clean_title_str(raw, fallback=""):
 def make_item(site, title, full_txt, ask, url, now_iso, image=""):
     u = url.split("?")[0]
     clean = clean_title_str(title, full_txt)
-    years = [int(y) for y in YEAR_RE.findall(full_txt) if int(y) >= MIN_YEAR]
+    years = [y for y in extract_years(full_txt) if y >= MIN_YEAR]
     vm = VRM.search(full_txt.upper())
     vrm = vm.group(1) if vm else "LHD-UK"
     fp = f"VRM-{vrm.replace(' ', '')}" if vrm != "LHD-UK" else "URL-" + hashlib.md5(u.encode()).hexdigest()[:12].upper()
@@ -244,7 +279,7 @@ def sweep_source(cfg, now_iso):
         if len(seen_urls) == before:
             break
     print(f"{site} private captured: {len(site_items)} (mode={'DEEP' if DEEP_MODE else 'FAST'}, stopped p{stopped_pg})")
-    return site_items
+    return site, site_items
 
 def main():
     print("ZenRows active:", bool(KEY), "| Mode:", "DEEP" if DEEP_MODE else "FAST", "| Filter: STRICT PRIVATE ONLY | Min year:", MIN_YEAR)
@@ -272,44 +307,55 @@ def main():
         pass
 
     sources = [
-        ("Autotrader", lambda pg: f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords=left%20hand%20drive&page={pg}&postcode=UB9%205AA&seller-type=private&sort=most-recent&year-from={MIN_YEAR}", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, 2500, True, 1800, 5),
-        ("Autotrader", lambda pg: f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords=lhd&page={pg}&postcode=UB9%205AA&seller-type=private&sort=most-recent&year-from={MIN_YEAR}", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, 2500, True, 1800, 5),
-        ("eBay Motors", lambda pg: f"https://www.ebay.co.uk/sch/9801/i.html?_nkw=left+hand+drive&LH_Private=1&_sop=10&_ipg=120&_pgn={pg}", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, 0, False, 1800, 3),
-        ("eBay Motors", lambda pg: f"https://www.ebay.co.uk/sch/9801/i.html?_nkw=lhd&LH_Private=1&_sop=10&_ipg=120&_pgn={pg}", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, 0, False, 1800, 2),
+        ("Autotrader", lambda pg: f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords=left%20hand%20drive&page={pg}&postcode=UB9%205AA&seller-type=private&sort=most-recent&year-from={MIN_YEAR}", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, 3500, True, 1800, 5),
+        ("Autotrader", lambda pg: f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords=lhd&page={pg}&postcode=UB9%205AA&seller-type=private&sort=most-recent&year-from={MIN_YEAR}", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, 3500, True, 1800, 5),
+        ("eBay Motors", lambda pg: f"https://www.ebay.co.uk/sch/9801/i.html?_nkw=left+hand+drive&LH_Private=1&LH_SpecificSeller=1&_fss=1&_saslop=2&_sasl={BLOCKED_EBAY_SELLERS}&Model%2520Year={EBAY_YEARS}&_sop=10&_ipg=120&_pgn={pg}", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, 0, False, 1800, 3),
+        ("eBay Motors", lambda pg: f"https://www.ebay.co.uk/sch/9801/i.html?_nkw=lhd&LH_Private=1&LH_SpecificSeller=1&_fss=1&_saslop=2&_sasl={BLOCKED_EBAY_SELLERS}&Model%2520Year={EBAY_YEARS}&_sop=10&_ipg=120&_pgn={pg}", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, 0, False, 1800, 2),
         ("Gumtree", lambda pg: f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/srpsearch+left+hand+drive?seller_type=private" if pg == 1 else f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/page{pg}/srpsearch+left+hand+drive?seller_type=private", "https://www.gumtree.com", "a[href*='/p/']", True, True, True, 1000, True, 1800, 2),
         ("Gumtree", lambda pg: f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/srpsearch+lhd?seller_type=private" if pg == 1 else f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/page{pg}/srpsearch+lhd?seller_type=private", "https://www.gumtree.com", "a[href*='/p/']", True, True, True, 1000, True, 1800, 2),
         ("PistonHeads", lambda pg: f"https://www.pistonheads.com/buy/search?lhd=true&seller-type=private&page={pg}&year-from={MIN_YEAR}", "https://www.pistonheads.com", "a[href*='/buy/listing/']", True, True, True, 1200, True, 1800, 3),
-        ("Car & Classic", lambda pg: f"https://www.carandclassic.com/list/0/lhd/?page={pg}", "https://www.carandclassic.com", "a[href*='/l/'], a[href*='/car/'], a[href*='/auctions/']", False, True, True, 1500, True, 1800, 3),
+        ("Car & Classic", lambda pg: f"https://www.carandclassic.com/list/0/lhd/?page={pg}", "https://www.carandclassic.com", "a[href*='/l/'], a[href*='/car/'], a[href*='/auctions/']", False, True, True, 2500, True, 1800, 3),
         ("Preloved", lambda pg: f"https://www.preloved.co.uk/classifieds/motoring/cars?keyword=left+hand+drive&page={pg}", "https://www.preloved.co.uk", "a[href*='/adverts/show/']", True, True, True, 1000, True, 1800, 3),
     ]
 
     raw = []
+    site_counts = {}
     with ThreadPoolExecutor(max_workers=6) as pool:
         futures = [pool.submit(sweep_source, cfg, now_iso) for cfg in sources]
         for fut in as_completed(futures):
-            raw.extend(fut.result())
+            site_name, items = fut.result()
+            site_counts[site_name] = site_counts.get(site_name, 0) + len(items)
+            raw.extend(items)
 
     verified_raw = []
-    unverified = []
+    unverified_by_fp = {}
     for x in raw:
-        if x["fingerprint"] in prev_map or x.get("sellerVerified") is True:
+        fp = x["fingerprint"]
+        if fp in prev_map or x.get("sellerVerified") is True:
             x["sellerVerified"] = True
             verified_raw.append(x)
-        else:
-            unverified.append(x)
+        elif fp not in unverified_by_fp:
+            unverified_by_fp[fp] = x
 
-    if unverified:
+    if unverified_by_fp:
         with ThreadPoolExecutor(max_workers=5) as pool:
-            fut_map = {pool.submit(verify_detail_seller, x): x for x in unverified}
+            fut_map = {pool.submit(verify_detail_seller, x): x for x in unverified_by_fp.values()}
             for fut in as_completed(fut_map):
                 item = fut_map[fut]
                 if fut.result():
                     item["sellerVerified"] = True
                     verified_raw.append(item)
 
-    dedup = dict(prev_map) if not DEEP_MODE else {}
-    new_count = 0
+    succeeded_sites = {s for s, cnt in site_counts.items() if cnt > 0}
+    dedup = {}
+    for fp, item in prev_map.items():
+        primary_site = (item.get("platforms") or [""])[0]
+        if not DEEP_MODE or primary_site not in succeeded_sites:
+            copied = dict(item)
+            copied["platforms"] = list(item.get("platforms") or [])
+            dedup[fp] = copied
 
+    new_count = 0
     for x in verified_raw:
         fp = x["fingerprint"]
         if fp in prev_map:
