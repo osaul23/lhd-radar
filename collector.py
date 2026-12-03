@@ -10,7 +10,7 @@ MIN_YEAR = 2005
 POS = re.compile(r"\b(lhd|left[\s-]?hand[\s-]?drive|left[\s-]?hand|continental|french\s+reg|spanish\s+reg|german\s+reg|belgian\s+reg|eu\s+reg|eu\s+spec)\b", re.I)
 NEG = re.compile(r"\b(not\s+lhd|rhd|right[\s-]?hand[\s-]?drive|headlight|headlamp|mirror|wiper|carpet|mat|dash|conversion|breaking)\b", re.I)
 PREFIX = re.compile(r"^(?:ad\s+)?(?:reserve\s+online\s+)?advert\s+Toggle pictures left\s+Toggle pictures right\s+\d+/\d+\s*", re.I)
-NOISE = re.compile(r"(Image not available|Loading\.+|Navigate left|Navigate right|Toggle pictures left|Toggle pictures right|Private seller|Trade seller|Save|Compare|New listing|Opens in a new window or tab|£[\d,]+.*)", re.I)
+NOISE = re.compile(r"(Image not available|Loading\.+|Navigate left|Navigate right|Toggle pictures left|Toggle pictures right|PistonHeads Private Left-Hand Drive|Private seller|Trade seller|Save|Compare|New listing|Opens in a new window or tab|£[\d,]+.*)", re.I)
 VRM = re.compile(r"\b([A-Z]{2}[0-9]{2}\s?[A-Z]{3})\b")
 YEAR_RE = re.compile(r"\b(19[5-9]\d|20[0-2]\d)\b")
 PRE_2005_PLATE = re.compile(r"\b[A-Z]{2}(?:51|02|52|03|53|04|54)\s?[A-Z]{3}\b|\b[A-HJ-NP-TV-Y]\d{1,3}\s?[A-Z]{3}\b")
@@ -62,7 +62,7 @@ def extract_img(box, base):
         ).strip()
         if not src and img.get("srcset"):
             src = img.get("srcset").split(",")[0].strip().split(" ")[0].strip()
-        if not src or src.startswith("data:") or any(bad in src.lower() for bad in ("placeholder", "blank", "spacer", "s_1x2")):
+        if not src or src.startswith("data:") or any(bad in src.lower() for bad in ("placeholder", "blank", "spacer", "s_1x2", "logo", "icon")):
             continue
         if src.startswith("//"):
             src = "https:" + src
@@ -85,7 +85,7 @@ def get_html(url, js=True, proxy=True, wait=0, gb=False):
             r = requests.get("https://api.zenrows.com/v1/", params=p, timeout=60)
             r.raise_for_status()
             return r.text
-        except requests.exceptions.ReadTimeout:
+        except (requests.exceptions.ReadTimeout, requests.exceptions.ConnectionError):
             if attempt == 0:
                 time.sleep(2)
                 continue
@@ -95,10 +95,10 @@ def verify_detail_seller(item):
     site = (item.get("platforms") or [""])[0]
     if site == "Autotrader":
         return True
+    time.sleep(1.2)
     try:
-        # eBay item pages reject js_render (422) and expose seller username/type in static HTML; Gumtree needs js=True
-        use_js = (site != "eBay Motors")
-        html = get_html(item["url"], js=use_js, proxy=True, wait=(1200 if use_js else 0), gb=use_js)
+        # ZenRows requires js_render=true on protected domains like eBay & Gumtree
+        html = get_html(item["url"], js=True, proxy=True, wait=(1200 if site == "Gumtree" else 0), gb=(site != "eBay Motors"))
         soup = BeautifulSoup(html, "lxml")
         for tag in soup(["script", "style", "footer", "nav"]):
             tag.decompose()
@@ -176,6 +176,8 @@ def make_item(site, title, full_txt, ask, url, now_iso, image=""):
     }
 
 def parse_ld(soup, site, base, trusted, now_iso):
+    if site == "PistonHeads":
+        return []
     out = []
     for s in soup.select('script[type="application/ld+json"]'):
         try:
@@ -204,13 +206,16 @@ def parse_ld(soup, site, base, trusted, now_iso):
             pass
     return out
 
-def pick_heading(box, fallback):
-    if not box:
-        return fallback
-    for h in box.select("h2, h3, .s-item__title, .s-card__title"):
-        cand = clean_title_str(h.get_text(" ", strip=True))
-        if len(cand) >= 6:
-            return cand
+def pick_heading(box, a_tag, fallback):
+    if a_tag:
+        a_cand = clean_title_str(a_tag.get_text(" ", strip=True))
+        if len(a_cand) >= 6:
+            return a_cand
+    if box:
+        for h in box.select("h2, h3, .s-item__title, .s-card__title"):
+            cand = clean_title_str(h.get_text(" ", strip=True))
+            if len(cand) >= 6:
+                return cand
     return fallback
 
 def sweep_source(cfg, now_iso):
@@ -238,7 +243,7 @@ def sweep_source(cfg, now_iso):
                 ask = price(txt)
                 if 18 <= len(txt) <= max_len and valid(txt, ask, site, trusted):
                     seen_urls.add(href)
-                    raw_title = pick_heading(box, txt)
+                    raw_title = pick_heading(box, a, txt)
                     img_url = extract_img(box, base)
                     site_items.append(make_item(site, raw_title, txt, ask, href, now_iso, img_url))
         except Exception as e:
@@ -267,6 +272,7 @@ def main():
                     and item.get("sellerVerified") is True
                     and is_2005_plus(combo)
                     and is_private_seller(combo, site)
+                    and "pistonheads private left-hand drive" not in item.get("title", "").lower()
                 ):
                     item["title"] = clean_title_str(item.get("title", ""), item.get("notes", ""))
                     prev_map[item["fingerprint"]] = item
@@ -286,7 +292,7 @@ def main():
     ]
 
     raw = []
-    with ThreadPoolExecutor(max_workers=6) as pool:
+    with ThreadPoolExecutor(max_workers=4) as pool:
         futures = [pool.submit(sweep_source, cfg, now_iso) for cfg in sources]
         for fut in as_completed(futures):
             raw.extend(fut.result())
@@ -301,7 +307,7 @@ def main():
             unverified.append(x)
 
     if unverified:
-        with ThreadPoolExecutor(max_workers=8) as pool:
+        with ThreadPoolExecutor(max_workers=2) as pool:
             fut_map = {pool.submit(verify_detail_seller, x): x for x in unverified}
             for fut in as_completed(fut_map):
                 item = fut_map[fut]
