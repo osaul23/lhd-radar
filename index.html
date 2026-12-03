@@ -6,7 +6,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="LHD Radar">
-<link rel="apple-touch-icon" sizes="180x180" href="logo.png" id="appleTouchIcon">
+<link rel="apple-touch-icon" sizes="180x180" href="./logo.png" id="appleTouchIcon">
 <meta name="theme-color" content="#F2F2F7" id="themeColorMeta">
 <title>LHD Radar</title>
 <style>
@@ -34,7 +34,7 @@
     --red-soft: rgba(255, 59, 48, 0.13);
     --logo-bg: #000000;
     --logo-fg: #FFFFFF;
-    --logo-ring: rgba(0, 0, 0, 0.16);
+    --logo-ring: rgba(0, 0, 0, 0.18);
     --glass-bg: rgba(255, 255, 255, 0.74);
     --glass-border: rgba(255, 255, 255, 0.65);
     --glass-ring: rgba(0, 0, 0, 0.07);
@@ -1374,7 +1374,7 @@
 </div>
 
 <script>
-// Set LOGO_SRC to a data:image/... URI or repo file path (e.g. "./logo.png") to embed a custom logo image
+// Set LOGO_SRC to "./logo.png" (with logo.png in the repo root) or a data:image/... URI
 const LOGO_SRC = "";
 
 const LS_SHORT = "lhd_radar_shortlist_v1";
@@ -1410,12 +1410,42 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 const safeUrl = u => /^https?:\/\//i.test(String(u || "")) ? u : "#";
 
+function buildBlackIconDataUrl() {
+  try {
+    const canvas = document.createElement("canvas");
+    canvas.width = 180;
+    canvas.height = 180;
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return "";
+    ctx.fillStyle = "#000000";
+    ctx.fillRect(0, 0, 180, 180);
+    ctx.strokeStyle = "#FFFFFF";
+    ctx.lineWidth = 8;
+    ctx.beginPath();
+    ctx.arc(90, 90, 44, 0, Math.PI * 2);
+    ctx.stroke();
+    ctx.fillStyle = "#FFFFFF";
+    ctx.beginPath();
+    ctx.arc(90, 90, 11, 0, Math.PI * 2);
+    ctx.fill();
+    return canvas.toDataURL("image/png");
+  } catch {
+    return "";
+  }
+}
+
 function initLogo() {
   const src = (LOGO_SRC || "").trim();
-  if (!src || !/^(?:https?:\/\/|\.?\/|data:image\/)/i.test(src)) return;
-  if (src.startsWith("data:image/")) {
-    $("appleTouchIcon").href = src;
+  const iconLink = $("appleTouchIcon");
+  if (iconLink) {
+    if (src && /^(?:https?:\/\/|\.?\/)/i.test(src)) {
+      iconLink.href = src;
+    } else {
+      const generated = buildBlackIconDataUrl();
+      if (generated) iconLink.href = generated;
+    }
   }
+  if (!src || !/^(?:https?:\/\/|\.?\/|data:image\/)/i.test(src)) return;
   [
     ["heroLogoMark", "heroLogoImg"],
     ["compactLogoMark", "compactLogoImg"]
