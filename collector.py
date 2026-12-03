@@ -8,7 +8,7 @@ DEEP_MODE = "--deep" in sys.argv
 MIN_YEAR = 2005
 EBAY_YEARS = "%7C".join(str(y) for y in range(MIN_YEAR, 2028))
 
-# WhatsApp Alert Configuration (auto-detects whichever provider secret is populated)
+# WhatsApp Alert Configuration (auto-detects whichever provider secret is set)
 WA_PHONE = os.environ.get("WHATSAPP_PHONE", "").strip()
 TEXTMEBOT_KEY = os.environ.get("TEXTMEBOT_API_KEY", "").strip()
 CALLMEBOT_KEY = os.environ.get("CALLMEBOT_API_KEY", "").strip()
@@ -115,10 +115,7 @@ def extract_mileage(txt):
     if not m:
         return 0, ""
     raw_num, unit = m.group(1).lower().replace(",", ""), m.group(2).lower()
-    if raw_num.endswith("k"):
-        val = int(float(raw_num[:-1]) * 1000)
-    else:
-        val = int(raw_num)
+    val = int(float(raw_num[:-1]) * 1000) if raw_num.endswith("k") else int(raw_num)
     if val < 500 or val > 450000:
         return 0, ""
     suffix = "km" if unit.startswith("k") else "mi"
@@ -206,9 +203,10 @@ def get_html(url, js=True, proxy=True, wait=0, wait_for="", gb=False, timeout=55
             raise
 
 def verify_detail_seller(item):
+    """Returns 'pass', 'reject' (permanent trader/non-LHD/non-UK), or 'error' (transient)."""
     site = (item.get("platforms") or [""])[0]
     if site in ("Autotrader", "eBay Motors"):
-        return True
+        return "pass"
     try:
         html = get_html(item["url"], js=True, proxy=True, wait=1200, gb=True, timeout=40)
         soup = BeautifulSoup(html, "lxml")
@@ -218,21 +216,20 @@ def verify_detail_seller(item):
         low = page_txt.lower()
         if DEALER_BLOCK_RE.search(page_txt):
             print(f"[BLOCKED TRADER] {site}: {item['title'][:55]}")
-            return False
+            return "reject"
         if site == "Gumtree" and "send seller a message" not in low and "posting for" not in low:
             print(f"[UNVERIFIED GUMTREE SHELL] {item['url']}")
-            return False
+            return "error"
         if site == "Car & Classic":
             if not POS.search(page_txt[:2500]):
                 print(f"[BLOCKED NON-LHD C&C] {item['title'][:55]}")
-                return False
+                return "reject"
             if "private seller" not in low:
                 print(f"[BLOCKED NON-PRIVATE C&C] {item['title'][:55]}")
-                return False
+                return "reject"
             if not any(k in low for k in ("united kingdom", "england", "scotland", "wales", "northern ireland", "£")):
                 print(f"[BLOCKED NON-UK C&C] {item['title'][:55]}")
-                return False
-        # Enrich missing card telemetry from detail page
+                return "reject"
         if not item.get("mileage"):
             mv, ml = extract_mileage(page_txt[:3500])
             if mv:
@@ -243,10 +240,10 @@ def verify_detail_seller(item):
             item["fuel"] = extract_fuel(page_txt[:3500])
         if item.get("town") == "UK Nationwide":
             item["town"] = extract_town(page_txt[:3500])
-        return True
+        return "pass"
     except Exception as e:
-        print(f"[Detail check failed - rejected] {item['url']}: {e}")
-        return False
+        print(f"[Detail check failed - retry next run] {item['url']}: {e}")
+        return "error"
 
 def extract_years(txt):
     cleaned = NON_YEAR_NUMS_RE.sub(" ", txt)
@@ -547,7 +544,6 @@ def dispatch_whatsapp_alerts(final_listings, had_prev_cache):
 
     lines = ["*LHD Radar — Private UK Alert*"]
 
-    # Guard against cold-start or huge batch spam
     if not had_prev_cache or len(new_clean) > 20:
         lines.append(f"Initial/bulk sync: {len(new_clean)} clean private LHD cars added.")
         if APP_URL:
@@ -590,11 +586,20 @@ def main():
     now = datetime.now(timezone.utc)
     now_iso = now.isoformat()
     cutoff = now - timedelta(days=14)
+    block_cutoff = now - timedelta(days=30)
 
     prev_map = {}
+    blocked_urls = {}
     try:
         with open("listings.json", "r", encoding="utf-8") as f:
-            for item in json.load(f).get("listings", []):
+            payload = json.load(f)
+            for u, ts in (payload.get("blockedUrls") or {}).items():
+                try:
+                    if datetime.fromisoformat(ts) >= block_cutoff:
+                        blocked_urls[u] = ts
+                except Exception:
+                    pass
+            for item in payload.get("listings", []):
                 combo = f"{item.get('title', '')} {item.get('vrm', '')} {item.get('notes', '')}"
                 site = (item.get("platforms") or [""])[0]
                 if (
@@ -628,7 +633,7 @@ def main():
 
     # (site, url_fn, base, selector, trusted, js, proxy, wait, wait_for, gb, max_len, max_pages, stagger)
     sources = [
-        ("Autotrader", lambda pg: f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&channel=cars&keywords=left%20hand%20drive&page={pg}&postcode=UB9%205AA&seller-type=private&sort=most-recent&year-from={MIN_YEAR}", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, 4500, "a[href*='/car-details/'], [data-testid='no-results']", True, 3500, 10, 0.0),
+        ("Autotrader", lambda pg: f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&channel=cars&keywords=left%20hand%20drive&page={pg}&postcode=UB9%205AA&seller-type=private&sort=most-recent&year-from={MIN_YEAR}", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, 4500, "a[href*='/car-details/'], [data-testid='no-results']", True, 3500, 5, 0.0),
         ("eBay Motors", lambda pg: f"https://www.ebay.co.uk/sch/9801/i.html?_nkw=left+hand+drive&LH_Private=1&LH_SpecificSeller=1&_fss=1&_saslop=2&_sasl={BLOCKED_EBAY_SELLERS}&Model%2520Year={EBAY_YEARS}&_sop=10&_ipg=60&_pgn={pg}", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, 0, "", False, 2200, 3, 0.0),
         ("eBay Motors", lambda pg: f"https://www.ebay.co.uk/sch/9801/i.html?_nkw=lhd&LH_Private=1&LH_SpecificSeller=1&_fss=1&_saslop=2&_sasl={BLOCKED_EBAY_SELLERS}&Model%2520Year={EBAY_YEARS}&_sop=10&_ipg=60&_pgn={pg}", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, 0, "", False, 2200, 3, 2.0),
         ("Gumtree", lambda pg: f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/srpsearch+left+hand+drive?seller_type=private" if pg == 1 else f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/page{pg}/srpsearch+left+hand+drive?seller_type=private", "https://www.gumtree.com", "a[href*='/p/']", True, True, True, 1200, "", True, 2200, 2, 0.0),
@@ -652,7 +657,11 @@ def main():
 
     verified_raw = []
     unverified_by_fp = {}
+    skipped_cached_traders = 0
     for x in raw:
+        if x["url"] in blocked_urls:
+            skipped_cached_traders += 1
+            continue
         fp = x["fingerprint"]
         if fp in prev_map or x.get("sellerVerified") is True:
             x["sellerVerified"] = True
@@ -660,16 +669,21 @@ def main():
         elif fp not in unverified_by_fp:
             unverified_by_fp[fp] = x
 
+    if skipped_cached_traders:
+        print(f"Skipped {skipped_cached_traders} previously blocked trader URLs (0 ZenRows credits used)")
+
     if unverified_by_fp:
         with ThreadPoolExecutor(max_workers=5) as pool:
             fut_map = {pool.submit(verify_detail_seller, x): x for x in unverified_by_fp.values()}
             for fut in as_completed(fut_map):
                 item = fut_map[fut]
-                if fut.result():
+                verdict = fut.result()
+                if verdict == "pass":
                     item["sellerVerified"] = True
                     verified_raw.append(item)
+                elif verdict == "reject":
+                    blocked_urls[item["url"]] = now_iso
 
-    # First deduplicate current sweep to prevent cross-platform overlap creating false price drops
     curr_map = {}
     for x in verified_raw:
         fp = x["fingerprint"]
@@ -767,7 +781,16 @@ def main():
 
     tmp_path = "listings.json.tmp"
     with open(tmp_path, "w", encoding="utf-8") as f:
-        json.dump({"generatedAt": now_iso, "totalUnique": len(final), "listings": final}, f, indent=2)
+        json.dump(
+            {
+                "generatedAt": now_iso,
+                "totalUnique": len(final),
+                "blockedUrls": blocked_urls,
+                "listings": final,
+            },
+            f,
+            indent=2,
+        )
     os.replace(tmp_path, "listings.json")
 
     drops_count = sum(1 for x in final if (x.get("priceDrop") or 0) >= 100)
