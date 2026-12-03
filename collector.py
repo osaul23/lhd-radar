@@ -17,7 +17,9 @@ TWILIO_TOKEN = os.environ.get("TWILIO_AUTH_TOKEN", "").strip()
 TWILIO_FROM = os.environ.get("TWILIO_WHATSAPP_FROM", "").strip()
 APP_URL = os.environ.get("LHD_RADAR_URL", "").strip()
 
+# eBay caps _sasl at 10 seller IDs; additional dealers caught via eBay detail check + regex
 BLOCKED_EBAY_SELLERS = ",".join([
+    "online_vehicle_solutions",
     "lhdvancentreuk",
     "5a_auto",
     "cheshamlhd164",
@@ -27,13 +29,23 @@ BLOCKED_EBAY_SELLERS = ",".join([
     "adp1_32",
     "thackraycarsales",
     "uklefthanddrive",
-    "simplyexports",
 ])
 
 POS = re.compile(r"\b(lhd|left[\s-]?hand[\s-]?drive|left[\s-]?hand|continental|french\s+reg|spanish\s+reg|german\s+reg|belgian\s+reg|eu\s+reg|eu\s+spec)\b", re.I)
 NEG = re.compile(r"\b(not\s+lhd|rhd|right[\s-]?hand[\s-]?drive|headlight|headlamp|mirror|wiper|carpet|mat|dash|conversion|breaking|motorbike|motorcycle|scooter|moped|speed\s+twin)\b", re.I)
 PREFIX = re.compile(r"^(?:ad\s+)?(?:reserve\s+online\s+)?advert\s+Toggle pictures left\s+Toggle pictures right\s+\d+/\d+\s*|^\d+\s*/\s*\d+\s*", re.I)
 NOISE = re.compile(r"(Image not available|Loading\.+|Navigate left|Navigate right|Toggle pictures left|Toggle pictures right|PistonHeads Private Left-Hand Drive|Private seller|Trade seller|Save|Compare|New listing|Opens in a new window or tab|£\s?[\d,]+(?:\.\d{2})?)", re.I)
+
+# Strips redundant LHD labels & Gumtree card dumps from displayed titles
+LHD_LABEL_RE = re.compile(
+    r"(?:^|[\s•|/,\-–—(\[])(?:left[\s-]?hand[\s-]?drive|left[\s-]?hand|lhd)(?:[\s•|/,\-–—)\]]|$)",
+    re.I,
+)
+GUMTREE_TAIL_RE = re.compile(
+    r"\s+(?:19|20)\d{2}\s+[\d,]+\s+miles?\s+(?:Privat\w*|Trade\w*).*$",
+    re.I,
+)
+
 VRM = re.compile(r"\b([A-Z]{2}[0-9]{2}\s?[A-Z]{3})\b")
 YEAR_RE = re.compile(r"\b(19[5-9]\d|20[0-2]\d)\b")
 PRE_2005_PLATE = re.compile(
@@ -68,15 +80,19 @@ UK_LOC_RE = re.compile(
 )
 DIST_LOC_RE = re.compile(r"\b(\d{1,3}\s*mi(?:les?)?\s+from\s+[A-Z]{1,2}\d[A-Z\d]?\s?\d?[A-Z]{0,2})\b", re.I)
 
+DEALER_PIPE_RE = re.compile(r"\|[^|]{2,35}\|[^|]{2,35}\|")
+
 HARD_DEALER_RE = re.compile(
-    r"(simply[\s_-]*exports?|lhd[\s_-]*van[\s_-]*centre(?:[\s_-]*uk)?|5a[\s_-]*auto|chesham[\s_-]*lhd(?:164)?|"
+    r"(online[\s_-]*vehicle[\s_-]*solutions|vehicle[\s_-]*solutions|"
+    r"simply[\s_-]*exports?|lhd[\s_-]*van[\s_-]*centre(?:[\s_-]*uk)?|5a[\s_-]*auto|chesham[\s_-]*lhd(?:164)?|"
     r"chesham\s+left\s+hand|aj[\s_-]*vans?|bucks[\s_-]*apex[\s_-]*automotive|the[\s_-]*motoring[\s_-]*team|"
     r"adp1[\s_-]*32|thackray[\s_-]*car[\s_-]*sales|uk[\s_-]*left[\s_-]*hand[\s_-]*drive|palm[\s_-]*prestige|"
     r"prestige[\s.]*lhd|euro\s*uk|lhd\s*place|world\s+of\s+lhd|trans\s*european|"
     r"left\s*hand\s*drive\s*centre|left\s*hand\s*drive\s*specialist|lhd\s*specialist|"
     r"lhd\s*centre|continental\s*cars|european\s*car\s*centre|spanish\s+lhd\s+in\s+spain|"
     r"\b(?:ltd|limited|llp|plc)\b|(?:\.london\b)|"
-    r"\b(?:trade\s+seller|seller\s*:\s*trade|business\s+seller|registered\s+as\s+a\s+business|call\s+seller|"
+    r"\b(?:trade\s+seller|seller\s*:\s*trade|business\s+seller(?:\s+information)?|registered\s+as\s+a\s+business|"
+    r"company\s+registration\s+number|vat\s+number|call\s+seller|"
     r"dealership|motor\s+group|motor\s+company|car\s+sales|autosales|auto\s+centre|"
     r"showroom|forecourt|vat\s+qualifying|plus\s+vat|\+\s*vat)\b)",
     re.I,
@@ -84,7 +100,7 @@ HARD_DEALER_RE = re.compile(
 
 DEALER_BLOCK_RE = re.compile(
     HARD_DEALER_RE.pattern + r"|"
-    r"\b(?:dealer|in\s+stock|our\s+stock|visit\s+us|open\s+7\s+days|opening\s+hours|"
+    r"\b(?:dealer|in\s+stock|our\s+stock|vehicle\s+in\s+stock|visit\s+us|open\s+7\s+days|opening\s+hours|"
     r"viewings?\s+by\s+appointment|appointment\s+only|vat\s+inc|"
     r"finance\s+available|low\s+rate\s+finance|hp\s+and\s+pcp|part\s+exchange|px\s+welcome|"
     r"warranty\s+included|months\s+warranty|extendable\s+warranty|delivery\s+available|"
@@ -97,11 +113,25 @@ PRIVATE_RE = re.compile(
     re.I,
 )
 
+ACRONYMS = {
+    "BMW", "VW", "AMG", "GTI", "GTD", "GTE", "RS", "S3", "S4", "S5", "S6", "S8",
+    "A1", "A3", "A4", "A5", "A6", "A7", "A8", "Q2", "Q3", "Q5", "Q7", "Q8", "TT",
+    "X1", "X2", "X3", "X4", "X5", "X6", "X7", "M2", "M3", "M4", "M5", "M6", "Z4",
+    "GLA", "GLB", "GLC", "GLE", "GLS", "CLA", "CLS", "CLK", "SLK", "SL", "ML",
+    "EQA", "EQB", "EQC", "EQE", "EQS", "TDI", "TSI", "TFSI", "CDI", "DCI", "HDI",
+    "TDCI", "CRDI", "V6", "V8", "V10", "V12", "W12", "4X4", "4WD", "AWD", "FWD",
+    "RWD", "DSG", "PDK", "CVT", "DCT", "SUV", "MPV", "SE", "SR", "GT", "ST", "GT3",
+    "UK", "EU", "MOT", "FSH", "ULEZ", "PHEV", "MHEV", "EV", "CC", "GMC", "RAM",
+    "CR-V", "HR-V", "RAV4", "MX-5", "RX", "NX", "LX", "XC40", "XC60", "XC90",
+}
+
 def is_private_seller(txt, site):
     if site == "Autotrader":
         if HARD_DEALER_RE.search(txt) or re.search(r"\b(?:trade\s+advert|dealer\s+rating|dealer\s+website)\b", txt, re.I):
             return False
         return True
+    if site == "eBay Motors" and DEALER_PIPE_RE.search(txt):
+        return False
     if DEALER_BLOCK_RE.search(txt):
         return False
     if PRIVATE_RE.search(txt):
@@ -205,12 +235,42 @@ def get_html(url, js=True, proxy=True, wait=0, wait_for="", gb=False, timeout=55
 def verify_detail_seller(item):
     """Returns 'pass', 'reject' (permanent trader/non-LHD/non-UK), or 'error' (transient)."""
     site = (item.get("platforms") or [""])[0]
-    if site in ("Autotrader", "eBay Motors"):
+    if site == "Autotrader":
         return "pass"
+
+    if site == "eBay Motors":
+        try:
+            # Fast static proxy fetch (no js_render = ~1.5s, avoids 422 hangs)
+            html = get_html(item["url"], js=False, proxy=True, wait=0, gb=True, timeout=22)
+            low_html = html.lower()
+            if len(html) < 5000 or "pardon our interruption" in low_html:
+                return "ebay_fallback"
+            soup = BeautifulSoup(html, "lxml")
+            for tag in soup(["script", "style", "nav", "footer"]):
+                tag.decompose()
+            page_txt = soup.get_text(" ", strip=True)
+            if DEALER_BLOCK_RE.search(page_txt) or DEALER_PIPE_RE.search(page_txt[:1500]):
+                print(f"[BLOCKED TRADER] eBay Motors: {item['title'][:55]}")
+                return "reject"
+            if not item.get("mileage"):
+                mv, ml = extract_mileage(page_txt[:4000])
+                if mv:
+                    item["mileageNum"], item["mileage"] = mv, ml
+            if not item.get("transmission"):
+                item["transmission"] = extract_transmission(page_txt[:4000])
+            if not item.get("fuel"):
+                item["fuel"] = extract_fuel(page_txt[:4000])
+            if item.get("town") == "UK Nationwide":
+                item["town"] = extract_town(page_txt[:4000])
+            return "pass"
+        except Exception:
+            return "ebay_fallback"
+
     try:
         html = get_html(item["url"], js=True, proxy=True, wait=1200, gb=True, timeout=40)
         soup = BeautifulSoup(html, "lxml")
-        for tag in soup(["script", "style", "header", "footer", "nav", "aside"]):
+        # Keep <aside> and <header> intact so seller/trade profile boxes are always scanned
+        for tag in soup(["script", "style", "nav", "footer"]):
             tag.decompose()
         page_txt = soup.get_text(" ", strip=True)
         low = page_txt.lower()
@@ -286,15 +346,50 @@ def flags_for(txt):
         out.append({"code": "MOT_LOW", "label": "No / Short MOT", "severity": "amber"})
     return out
 
-def clean_title_str(raw, fallback=""):
-    c = re.sub(r"\s+", " ", NOISE.sub(" ", PREFIX.sub("", raw).strip())).strip()
+def normalize_caps(s):
+    letters = [ch for ch in s if ch.isalpha()]
+    if len(letters) < 8:
+        return s
+    upper_ratio = sum(1 for ch in letters if ch.isupper()) / len(letters)
+    if upper_ratio < 0.72:
+        return s
+    words = []
+    for w in s.split():
+        bare = re.sub(r"^[^A-Za-z0-9]+|[^A-Za-z0-9]+$", "", w).upper()
+        if bare in ACRONYMS or re.fullmatch(r"\d+(?:\.\d+)?[A-Z]{1,3}", bare):
+            words.append(w.upper())
+        elif bare.endswith("DR") and bare[:-2].isdigit():
+            words.append(w.lower())
+        else:
+            words.append(w.capitalize())
+    return " ".join(words)
+
+def trim_words(s, max_len=86):
+    if len(s) <= max_len:
+        return s
+    cut = s[:max_len].rsplit(" ", 1)[0].rstrip(" •|/-–—,:")
+    return cut if len(cut) >= 12 else s[:max_len].rstrip(" •|/-–—,:")
+
+def clean_title_str(raw, fallback="", strip_lhd=True):
+    def _clean(val):
+        s = NOISE.sub(" ", PREFIX.sub("", val).strip())
+        s = GUMTREE_TAIL_RE.sub("", s)
+        if strip_lhd:
+            stripped = LHD_LABEL_RE.sub(" ", s)
+            stripped = re.sub(r"[\s•|/,\-–—]+", " ", stripped).strip(" •|/-–—,:()")
+            if len(stripped) >= 6:
+                s = stripped
+        s = re.sub(r"\s+", " ", s).strip(" •|/-–—,:")
+        return normalize_caps(s)
+
+    c = _clean(raw)
     if len(c) < 6 and fallback:
-        c = re.sub(r"\s+", " ", NOISE.sub(" ", PREFIX.sub("", fallback).strip())).strip()[:92]
-    return c[:95]
+        c = _clean(fallback)
+    return trim_words(c, 86)
 
 def make_item(site, title, full_txt, ask, url, now_iso, image="", town_override=""):
     u = url.split("?")[0]
-    clean = clean_title_str(title, full_txt)
+    clean = clean_title_str(title, full_txt, strip_lhd=True)
     years = [y for y in extract_years(full_txt) if y >= MIN_YEAR]
     year_val = years[0] if years else None
     vm = VRM.search(full_txt.upper())
@@ -320,10 +415,11 @@ def make_item(site, title, full_txt, ask, url, now_iso, image="", town_override=
         "priceDroppedAt": "",
         "platforms": [site],
         "sellerType": "private",
-        "sellerVerified": (site in ("Autotrader", "eBay Motors")),
+        "sellerVerified": (site == "Autotrader"),
+        "detailCheckV2": (site == "Autotrader"),
         "image": image,
         "flags": flags_for(full_txt),
-        "notes": clean_title_str(full_txt, full_txt)[:300],
+        "notes": clean_title_str(full_txt, full_txt, strip_lhd=False)[:300],
         "url": u,
         "firstSeen": now_iso,
         "lastSeen": now_iso,
@@ -417,15 +513,16 @@ def parse_ld(soup, site, base, trusted, now_iso):
     return out
 
 def pick_heading(box, a_tag, fallback):
-    if a_tag:
-        a_cand = clean_title_str(a_tag.get_text(" ", strip=True))
-        if len(a_cand) >= 6:
-            return a_cand
+    # Prefer dedicated heading tags before full-card <a> tags (prevents Gumtree card dumps)
     if box:
-        for h in box.select("h2, h3, .s-item__title, .s-card__title"):
-            cand = clean_title_str(h.get_text(" ", strip=True))
+        for h in box.select("h2, h3, [data-q='tile-title'], .s-item__title, .s-card__title"):
+            cand = clean_title_str(h.get_text(" ", strip=True), strip_lhd=True)
             if len(cand) >= 6:
                 return cand
+    if a_tag:
+        a_cand = clean_title_str(a_tag.get_text(" ", strip=True), strip_lhd=True)
+        if len(a_cand) >= 6:
+            return a_cand
     return fallback
 
 def sweep_source(cfg, now_iso):
@@ -604,13 +701,14 @@ def main():
                 site = (item.get("platforms") or [""])[0]
                 if (
                     item.get("fingerprint")
+                    and item.get("url") not in blocked_urls
                     and item.get("sellerType") == "private"
                     and item.get("sellerVerified") is True
                     and is_2005_plus(combo)
                     and is_private_seller(combo, site)
                     and "pistonheads private left-hand drive" not in item.get("title", "").lower()
                 ):
-                    item["title"] = clean_title_str(item.get("title", ""), item.get("notes", ""))
+                    item["title"] = clean_title_str(item.get("title", ""), item.get("notes", ""), strip_lhd=True)
                     item.setdefault("initialPrice", item.get("askPrice", 0))
                     item.setdefault("priceDrop", max(0, item["initialPrice"] - item.get("askPrice", 0)))
                     item.setdefault("priceDroppedAt", "")
@@ -657,32 +755,63 @@ def main():
 
     verified_raw = []
     unverified_by_fp = {}
+    ebay_checked_count = 0
     skipped_cached_traders = 0
+
     for x in raw:
         if x["url"] in blocked_urls:
             skipped_cached_traders += 1
             continue
         fp = x["fingerprint"]
-        if fp in prev_map or x.get("sellerVerified") is True:
+        site = (x.get("platforms") or [""])[0]
+        prev = prev_map.get(fp)
+
+        if site == "Autotrader" or (prev and prev.get("detailCheckV2") is True):
             x["sellerVerified"] = True
+            x["detailCheckV2"] = True
             verified_raw.append(x)
+        elif site == "eBay Motors":
+            if fp not in unverified_by_fp and ebay_checked_count < 35:
+                unverified_by_fp[fp] = x
+                ebay_checked_count += 1
+            elif fp not in unverified_by_fp:
+                # Cap per-run eBay detail checks so sweeps stay fast; remaining items verify next run
+                x["sellerVerified"] = True
+                x["detailCheckV2"] = False
+                verified_raw.append(x)
         elif fp not in unverified_by_fp:
             unverified_by_fp[fp] = x
+
+    # Also queue cached legacy eBay/Gumtree items missing detailCheckV2 to purge old slipped traders
+    for fp, prev in list(prev_map.items()):
+        site = (prev.get("platforms") or [""])[0]
+        if site in ("eBay Motors", "Gumtree") and prev.get("detailCheckV2") is not True and fp not in unverified_by_fp:
+            if site == "eBay Motors":
+                if ebay_checked_count >= 35:
+                    continue
+                ebay_checked_count += 1
+            unverified_by_fp[fp] = dict(prev)
 
     if skipped_cached_traders:
         print(f"Skipped {skipped_cached_traders} previously blocked trader URLs (0 ZenRows credits used)")
 
     if unverified_by_fp:
-        with ThreadPoolExecutor(max_workers=5) as pool:
+        with ThreadPoolExecutor(max_workers=6) as pool:
             fut_map = {pool.submit(verify_detail_seller, x): x for x in unverified_by_fp.values()}
             for fut in as_completed(fut_map):
                 item = fut_map[fut]
                 verdict = fut.result()
                 if verdict == "pass":
                     item["sellerVerified"] = True
+                    item["detailCheckV2"] = True
+                    verified_raw.append(item)
+                elif verdict == "ebay_fallback":
+                    item["sellerVerified"] = True
+                    item["detailCheckV2"] = False
                     verified_raw.append(item)
                 elif verdict == "reject":
                     blocked_urls[item["url"]] = now_iso
+                    prev_map.pop(item["fingerprint"], None)
 
     curr_map = {}
     for x in verified_raw:
@@ -704,6 +833,7 @@ def main():
                 cur["fuel"] = x["fuel"]
             if cur.get("town") == "UK Nationwide" and x.get("town") != "UK Nationwide":
                 cur["town"] = x["town"]
+            cur["detailCheckV2"] = bool(cur.get("detailCheckV2") or x.get("detailCheckV2"))
             cur["askPrice"] = min(cur["askPrice"], x["askPrice"])
             cur["initialPrice"] = cur["askPrice"]
 
@@ -714,6 +844,8 @@ def main():
 
     dedup = {}
     for fp, item in prev_map.items():
+        if item.get("url") in blocked_urls:
+            continue
         primary_site = (item.get("platforms") or [""])[0]
         if not DEEP_MODE or primary_site not in clean_refreshed_sites:
             copied = dict(item)
@@ -722,6 +854,8 @@ def main():
 
     new_count = 0
     for fp, x in curr_map.items():
+        if x.get("url") in blocked_urls:
+            continue
         if fp in prev_map:
             prev = prev_map[fp]
             x["firstSeen"] = prev.get("firstSeen", now_iso)
@@ -759,6 +893,8 @@ def main():
 
     final = []
     for x in dedup.values():
+        if x.get("url") in blocked_urls:
+            continue
         try:
             fs = datetime.fromisoformat(x["firstSeen"])
             if fs >= cutoff:
