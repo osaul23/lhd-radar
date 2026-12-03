@@ -1,12 +1,19 @@
-import os, sys, json, re, time, hashlib, requests
+import hashlib
+import json
+import os
+import re
+import sys
+import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime, timezone, timedelta
+from datetime import datetime, timedelta, timezone
+
+import requests
 from bs4 import BeautifulSoup
 
 KEY = os.environ.get("ZENROWS_API_KEY", "").strip()
 DEEP_MODE = "--deep" in sys.argv
 MIN_YEAR = 2005
-SCHEMA_VERSION = 4
+SCHEMA_VERSION = 5
 EBAY_YEARS = "%7C".join(str(y) for y in range(MIN_YEAR, 2028))
 
 # WhatsApp Alert Configuration (auto-detects whichever provider secret is set)
@@ -18,7 +25,7 @@ TWILIO_TOKEN = os.environ.get("TWILIO_AUTH_TOKEN", "").strip()
 TWILIO_FROM = os.environ.get("TWILIO_WHATSAPP_FROM", "").strip()
 APP_URL = os.environ.get("LHD_RADAR_URL", "").strip()
 
-# eBay caps _sasl at 10 seller IDs; additional dealers caught via eBay detail check + regex
+# eBay caps _sasl at 10 seller IDs; additional dealers caught via card & body checks
 BLOCKED_EBAY_SELLERS = ",".join([
     "online_vehicle_solutions",
     "lhdvancentreuk",
@@ -38,13 +45,26 @@ POS = re.compile(
     r"portuguese\s+reg|eu\s+reg|eu\s+spec|european\s+spec)\b",
     re.I,
 )
-NEG = re.compile(r"\b(not\s+lhd|rhd|right[\s-]?hand[\s-]?drive|headlight|headlamp|mirror|wiper|carpet|mat|dash|conversion|breaking|motorbike|motorcycle|scooter|moped|speed\s+twin)\b", re.I)
-SIMILAR_SPLIT_RE = re.compile(r"\b(?:similar\s+ads|you\s+may\s+also\s+like|related\s+listings|more\s+from\s+this\s+seller|sponsored\s+links)\b", re.I)
-PREFIX = re.compile(
-    r"^(?:ad\s+|advert\s+)*(?:reserve\s+online\s+)?(?:advert\s+)?(?:Toggle\s+pictures\s+(?:left|right)\s+)*\d+\s*(?:/\s*\d+|\s+\d{1,3}(?=\s+(?:19|20)\d{2}\b|\s+[A-Z]{2,}\b))\s*|^\d+\s*/\s*\d+\s*",
+NEG = re.compile(
+    r"\b(not\s+lhd|rhd|right[\s-]?hand[\s-]?drive|headlight|headlamp|mirror|wiper|carpet|mat|dash|"
+    r"conversion|breaking|motorbike|motorcycle|scooter|moped|speed\s+twin|static\s+caravan)\b",
     re.I,
 )
-NOISE = re.compile(r"(Image not available|Loading\.+|Navigate left|Navigate right|Toggle pictures left|Toggle pictures right|PistonHeads Private Left-Hand Drive|Private seller|Trade seller|Save|Compare|New listing|Opens in a new window or tab|£\s?[\d,]+(?:\.\d{2})?)", re.I)
+SIMILAR_SPLIT_RE = re.compile(
+    r"\b(?:similar\s+ads|you\s+may\s+also\s+like|related\s+listings|more\s+from\s+this\s+seller|sponsored\s+links)\b",
+    re.I,
+)
+ADVERT_LEAD_RE = re.compile(
+    r"^(?:ad\s+|advert\s+)+(?:reserve\s+online\s+)?(?:advert\s+)?"
+    r"(?:Toggle\s+pictures\s+(?:left|right)\s+)*\d+(?:\s*/\s*\d+|\s+\d{1,3})?\s+",
+    re.I,
+)
+NOISE = re.compile(
+    r"(Image not available|Loading\.+|Navigate left|Navigate right|Toggle pictures left|"
+    r"Toggle pictures right|PistonHeads Private Left-Hand Drive|Private seller|Trade seller|"
+    r"Save|Compare|New listing|Opens in a new window or tab|£\s?[\d,]+(?:\.\d{2})?)",
+    re.I,
+)
 
 # Strips redundant LHD labels & Gumtree card dumps from displayed titles
 LHD_LABEL_RE = re.compile(
@@ -90,7 +110,6 @@ UK_LOC_RE = re.compile(
     re.I,
 )
 DIST_LOC_RE = re.compile(r"\b(\d{1,3}\s*mi(?:les?)?\s+from\s+[A-Z]{1,2}\d[A-Z\d]?\s?\d?[A-Z]{0,2})\b", re.I)
-
 DEALER_PIPE_RE = re.compile(r"\|[^|]{2,35}\|[^|]{2,35}\|")
 
 NAMED_DEALERS_PATTERN = (
@@ -123,17 +142,6 @@ DEALER_BLOCK_RE = re.compile(
     re.I,
 )
 
-# Strict eBay detail regex: excludes eBay's own page chrome ("in stock", "call seller", "business seller information")
-EBAY_DETAIL_DEALER_RE = re.compile(
-    r"(" + NAMED_DEALERS_PATTERN + r"|"
-    r"\b(?:registered\s+as\s+a\s+business\s+seller|company\s+registration\s+number|vat\s+number\s*:\s*[A-Z]{2}\d+|"
-    r"trade\s+seller|dealership|motor\s+group|motor\s+company|car\s+sales|autosales|auto\s+centre|"
-    r"showroom|forecourt|vat\s+qualifying|plus\s+vat|\+\s*vat|"
-    r"part\s+exchange\s+welcome|px\s+welcome|warranty\s+included|months\s+warranty|extendable\s+warranty|"
-    r"low\s+rate\s+finance|hp\s+and\s+pcp|admin\s+fee)\b)",
-    re.I,
-)
-
 PRIVATE_RE = re.compile(
     r"\b(private\s+seller|private\s+sale|private\s+owner|my\s+car|owned\s+by\s+me|reluctant\s+sale|genuine\s+reason\s+for\s+sale)\b",
     re.I,
@@ -151,6 +159,7 @@ ACRONYMS = {
     "CR-V", "HR-V", "RAV4", "MX-5", "RX", "NX", "LX", "XC40", "XC60", "XC90",
 }
 
+
 def is_private_seller(txt, site):
     if site == "Autotrader":
         if HARD_DEALER_RE.search(txt) or re.search(r"\b(?:trade\s+advert|dealer\s+rating|dealer\s+website)\b", txt, re.I):
@@ -166,16 +175,21 @@ def is_private_seller(txt, site):
         return True
     return False
 
+
 def extract_mileage(txt):
     m = MILEAGE_RE.search(txt)
     if not m:
         return 0, ""
     raw_num, unit = m.group(1).lower().replace(",", ""), m.group(2).lower()
-    val = int(float(raw_num[:-1]) * 1000) if raw_num.endswith("k") else int(raw_num)
+    try:
+        val = int(float(raw_num[:-1]) * 1000) if raw_num.endswith("k") else int(raw_num)
+    except ValueError:
+        return 0, ""
     if val < 500 or val > 450000:
         return 0, ""
     suffix = "km" if unit.startswith("k") else "mi"
     return val, f"{val:,} {suffix}"
+
 
 def extract_transmission(txt):
     if TRANS_AUTO_RE.search(txt):
@@ -183,6 +197,7 @@ def extract_transmission(txt):
     if TRANS_MAN_RE.search(txt):
         return "Manual"
     return ""
+
 
 def extract_fuel(txt):
     t = txt.lower()
@@ -196,6 +211,7 @@ def extract_fuel(txt):
         return "Petrol"
     return ""
 
+
 def extract_town(txt, fallback="UK Nationwide"):
     dm = DIST_LOC_RE.search(txt)
     if dm:
@@ -204,6 +220,7 @@ def extract_town(txt, fallback="UK Nationwide"):
     if lm:
         return lm.group(1).strip().title()
     return fallback
+
 
 def extract_img(box, base):
     if not box:
@@ -228,19 +245,23 @@ def extract_img(box, base):
             return src
     return ""
 
+
 def get_html(url, js=True, proxy=True, wait=0, wait_for="", gb=False, timeout=55):
     if not KEY:
         r = requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=timeout)
         r.raise_for_status()
         return r.text
     p = {"url": url, "apikey": KEY}
-    if js: p["js_render"] = "true"
+    if js:
+        p["js_render"] = "true"
     if wait_for:
         p["wait_for"] = wait_for
     elif wait:
         p["wait"] = str(wait)
-    if proxy: p["premium_proxy"] = "true"
-    if gb: p["proxy_country"] = "gb"
+    if proxy:
+        p["premium_proxy"] = "true"
+    if gb:
+        p["proxy_country"] = "gb"
 
     for attempt in range(3):
         try:
@@ -261,55 +282,20 @@ def get_html(url, js=True, proxy=True, wait=0, wait_for="", gb=False, timeout=55
                 continue
             raise
 
+
 def main_listing_body(page_txt):
     """Truncates related/similar car recommendations so they cannot spoof LHD or trader checks."""
     return SIMILAR_SPLIT_RE.split(page_txt, maxsplit=1)[0][:6500]
 
+
 def verify_detail_seller(item):
     """Returns 'pass', 'reject' (permanent trader/non-LHD/non-UK), or 'error' (transient)."""
     site = (item.get("platforms") or [""])[0]
-    if site == "Autotrader":
+    # Autotrader uses seller-type=private + __NEXT_DATA__; eBay /itm/ blocks non-JS/422/400 so relies on search filters
+    if site in ("Autotrader", "eBay Motors"):
         return "pass"
 
     time.sleep(0.5)
-
-    if site == "eBay Motors":
-        try:
-            # Fetch eBay item HTML without headless JS rendering to avoid 422 blocks
-            html = get_html(item["url"], js=False, proxy=True, wait=0, gb=True, timeout=30)
-            low_html = html.lower()
-            if len(html) < 2500 or "pardon our interruption" in low_html:
-                print(f"[eBay challenge - retry next run] {item['title'][:50]}")
-                return "error"
-            soup = BeautifulSoup(html, "lxml")
-            for tag in soup(["script", "style", "nav", "footer"]):
-                tag.decompose()
-            page_txt = soup.get_text(" ", strip=True)
-            body_txt = main_listing_body(page_txt)
-            m_dealer = EBAY_DETAIL_DEALER_RE.search(body_txt)
-            m_pipe = DEALER_PIPE_RE.search(body_txt[:2000])
-            if m_dealer or m_pipe:
-                hit = m_dealer.group(0) if m_dealer else "pipe-banner"
-                print(f"[BLOCKED TRADER] eBay Motors (matched='{hit}'): {item['title'][:55]}")
-                return "reject"
-            if not POS.search(body_txt) or NEG.search(item["title"]):
-                print(f"[BLOCKED NON-LHD] eBay Motors: {item['title'][:55]}")
-                return "reject"
-            if not item.get("mileage"):
-                mv, ml = extract_mileage(body_txt)
-                if mv:
-                    item["mileageNum"], item["mileage"] = mv, ml
-            if not item.get("transmission"):
-                item["transmission"] = extract_transmission(body_txt)
-            if not item.get("fuel"):
-                item["fuel"] = extract_fuel(body_txt)
-            if item.get("town") == "UK Nationwide":
-                item["town"] = extract_town(body_txt)
-            return "pass"
-        except Exception as e:
-            print(f"[eBay detail check failed - retry next run] {item['url']}: {e}")
-            return "error"
-
     try:
         html = get_html(item["url"], js=True, proxy=True, wait=1200, gb=True, timeout=45)
         soup = BeautifulSoup(html, "lxml")
@@ -351,15 +337,18 @@ def verify_detail_seller(item):
         print(f"[Detail check failed - retry next run] {item['url']}: {e}")
         return "error"
 
+
 def extract_years(txt):
     cleaned = NON_YEAR_NUMS_RE.sub(" ", txt)
     return [int(y) for y in YEAR_RE.findall(cleaned)]
+
 
 def is_2005_plus(txt):
     if PRE_2005_PLATE.search(txt.upper()):
         return False
     years = extract_years(txt)
     return not (years and min(years) < MIN_YEAR)
+
 
 def valid(txt, ask, site, trusted=False):
     return (
@@ -370,9 +359,11 @@ def valid(txt, ask, site, trusted=False):
         and is_private_seller(txt, site)
     )
 
+
 def price(txt):
     m = re.search(r"£\s?([\d,]+)", txt)
     return int(m.group(1).replace(",", "")) if m else 0
+
 
 def flags_for(txt):
     t, out = txt.lower(), []
@@ -392,6 +383,7 @@ def flags_for(txt):
         out.append({"code": "MOT_LOW", "label": "No / Short MOT", "severity": "amber"})
     return out
 
+
 def normalize_caps(s):
     letters = [ch for ch in s if ch.isalpha()]
     if len(letters) < 8:
@@ -410,21 +402,25 @@ def normalize_caps(s):
             words.append(w.capitalize())
     return " ".join(words)
 
+
 def trim_words(s, max_len=86):
     if len(s) <= max_len:
         return s
     cut = s[:max_len].rsplit(" ", 1)[0].rstrip(" •|/-–—,:")
     return cut if len(cut) >= 12 else s[:max_len].rstrip(" •|/-–—,:")
 
+
 def clean_title_str(raw, fallback="", strip_lhd=True):
     def _clean(val):
-        s = NOISE.sub(" ", PREFIX.sub("", val).strip())
+        s = NOISE.sub(" ", val.strip())
+        s = ADVERT_LEAD_RE.sub("", s)
         s = GUMTREE_TAIL_RE.sub("", s)
         if strip_lhd:
             stripped = LHD_LABEL_RE.sub(" ", s)
             stripped = re.sub(r"[\s•|/,\-–—]+", " ", stripped).strip(" •|/-–—,:()")
             if len(stripped) >= 6:
                 s = stripped
+        s = ADVERT_LEAD_RE.sub("", s)
         s = re.sub(r"\s+", " ", s).strip(" •|/-–—,:")
         return normalize_caps(s)
 
@@ -432,6 +428,7 @@ def clean_title_str(raw, fallback="", strip_lhd=True):
     if len(c) < 6 and fallback:
         c = _clean(fallback)
     return trim_words(c, 86)
+
 
 def make_item(site, title, full_txt, ask, url, now_iso, image="", town_override=""):
     u = url.split("?")[0]
@@ -461,8 +458,8 @@ def make_item(site, title, full_txt, ask, url, now_iso, image="", town_override=
         "priceDroppedAt": "",
         "platforms": [site],
         "sellerType": "private",
-        "sellerVerified": (site == "Autotrader"),
-        "detailCheckV3": (site == "Autotrader"),
+        "sellerVerified": (site in ("Autotrader", "eBay Motors")),
+        "detailCheckV3": (site in ("Autotrader", "eBay Motors")),
         "image": image,
         "flags": flags_for(full_txt),
         "notes": clean_title_str(full_txt, full_txt, strip_lhd=False)[:300],
@@ -472,6 +469,7 @@ def make_item(site, title, full_txt, ask, url, now_iso, image="", town_override=
         "alerted": False,
         "lastAlertedPrice": ask,
     }
+
 
 def parse_autotrader_next(soup, now_iso):
     out = []
@@ -527,6 +525,7 @@ def parse_autotrader_next(soup, now_iso):
             stack.extend(node.values())
     return out
 
+
 def parse_ld(soup, site, base, trusted, now_iso):
     if site == "PistonHeads":
         return []
@@ -547,9 +546,12 @@ def parse_ld(soup, site, base, trusted, now_iso):
                     if isinstance(img, dict):
                         img = img.get("url", "")
                     img_str = str(img or "").strip()
-                    if href.startswith("/"): href = base + href
-                    if img_str.startswith("//"): img_str = "https:" + img_str
-                    elif img_str.startswith("/"): img_str = base + img_str
+                    if href.startswith("/"):
+                        href = base + href
+                    if img_str.startswith("//"):
+                        img_str = "https:" + img_str
+                    elif img_str.startswith("/"):
+                        img_str = base + img_str
                     ask = int(float(str((it.get("offers") or {}).get("price", 0)).replace(",", "") or 0))
                     blob = f"{name} {desc} {seller_name}"
                     if name and href and valid(blob, ask, site, trusted):
@@ -557,6 +559,7 @@ def parse_ld(soup, site, base, trusted, now_iso):
         except Exception:
             pass
     return out
+
 
 def pick_heading(box, a_tag, fallback):
     if box:
@@ -569,6 +572,7 @@ def pick_heading(box, a_tag, fallback):
         if len(a_cand) >= 6:
             return a_cand
     return fallback
+
 
 def sweep_source(cfg, now_iso):
     site, url_fn, base, selector, trusted, js, proxy, wait, wait_for, gb, max_len, max_pages, stagger = cfg
@@ -595,8 +599,9 @@ def sweep_source(cfg, now_iso):
                 site_items.append(item)
 
         for a in soup.select(selector):
-            href = a["href"].split("?")[0]
-            if href.startswith("/"): href = base + href
+            href = (a.get("href") or "").split("?")[0]
+            if href.startswith("/"):
+                href = base + href
             if not href.startswith("http") or href in seen_urls or href.rstrip("/") == url.rstrip("/"):
                 continue
             box = a.find_parent(["li", "article"]) or a.find_parent("div")
@@ -614,7 +619,6 @@ def sweep_source(cfg, now_iso):
         before = len(seen_urls)
         try:
             _parse_page(url)
-            # Retry once if page 1 of eBay/Autotrader returns an empty bot-challenge shell
             if pg == 1 and len(seen_urls) == 0 and site in ("eBay Motors", "Autotrader"):
                 time.sleep(3.0)
                 _parse_page(url)
@@ -637,6 +641,7 @@ def sweep_source(cfg, now_iso):
 
     print(f"{site} private captured: {len(site_items)} (mode={'DEEP' if DEEP_MODE else 'FAST'}, stopped p{stopped_pg}, err={had_error})")
     return site, site_items, had_error
+
 
 def send_whatsapp_message(body):
     if not WA_PHONE:
@@ -675,6 +680,7 @@ def send_whatsapp_message(body):
     except Exception as e:
         print(f"[WhatsApp alert error - non-fatal] {e}")
     return False
+
 
 def dispatch_whatsapp_alerts(final_listings, had_prev_cache):
     if not WA_PHONE or not (TEXTMEBOT_KEY or CALLMEBOT_KEY or (TWILIO_SID and TWILIO_TOKEN and TWILIO_FROM)):
@@ -733,6 +739,7 @@ def dispatch_whatsapp_alerts(final_listings, had_prev_cache):
             x["alerted"] = True
             x["lastAlertedPrice"] = x["askPrice"]
 
+
 def main():
     print("ZenRows active:", bool(KEY), "| Mode:", "DEEP" if DEEP_MODE else "FAST", "| Filter: STRICT PRIVATE ONLY | Min year:", MIN_YEAR)
     now = datetime.now(timezone.utc)
@@ -743,15 +750,10 @@ def main():
     prev_map = {}
     blocked_urls = {}
     purged_rhd_cache = 0
-    cleared_ebay_blocks = 0
     try:
         with open("listings.json", "r", encoding="utf-8") as f:
             payload = json.load(f)
-            prev_schema = payload.get("schemaVersion", 0)
             for u, ts in (payload.get("blockedUrls") or {}).items():
-                if prev_schema < SCHEMA_VERSION and "ebay.co.uk/itm/" in u:
-                    cleared_ebay_blocks += 1
-                    continue
                 try:
                     if datetime.fromisoformat(ts) >= block_cutoff:
                         blocked_urls[u] = ts
@@ -761,7 +763,7 @@ def main():
                 vrm_real = "" if item.get("vrm") == "LHD-UK" else (item.get("vrm") or "")
                 combo = f"{item.get('title', '')} {vrm_real} {item.get('notes', '')} {item.get('url', '')}"
                 site = (item.get("platforms") or [""])[0]
-                if site in ("Gumtree", "Preloved", "eBay Motors") and not POS.search(combo):
+                if site in ("Gumtree", "Preloved") and not POS.search(combo):
                     purged_rhd_cache += 1
                     continue
                 if (
@@ -779,7 +781,7 @@ def main():
                     item.setdefault("priceDroppedAt", "")
                     item.setdefault("alerted", True)
                     item.setdefault("lastAlertedPrice", item.get("askPrice", 0))
-                    if site in ("Autotrader", "PistonHeads", "Car & Classic") and (item.get("detailCheckV2") is True or item.get("detailCheckV3") is True):
+                    if site in ("Autotrader", "eBay Motors"):
                         item["detailCheckV3"] = True
                     if not item.get("mileage"):
                         mv, ml = extract_mileage(combo)
@@ -794,10 +796,8 @@ def main():
     except Exception:
         pass
 
-    if cleared_ebay_blocks:
-        print(f"Auto-cleared {cleared_ebay_blocks} previously false-blocked eBay URLs for clean re-verification")
     if purged_rhd_cache:
-        print(f"Purged {purged_rhd_cache} cached non-LHD Gumtree/Preloved/eBay listings before sweep")
+        print(f"Purged {purged_rhd_cache} cached non-LHD Gumtree/Preloved listings before sweep")
 
     had_prev_cache = len(prev_map) > 0
 
@@ -827,9 +827,7 @@ def main():
 
     verified_raw = []
     unverified_by_fp = {}
-    ebay_checked_count = 0
     skipped_cached_traders = 0
-    ebay_cap = 20
 
     for x in raw:
         if x["url"] in blocked_urls:
@@ -839,29 +837,16 @@ def main():
         site = (x.get("platforms") or [""])[0]
         prev = prev_map.get(fp)
 
-        if site == "Autotrader" or (prev and prev.get("detailCheckV3") is True):
+        if site in ("Autotrader", "eBay Motors") or (prev and prev.get("detailCheckV3") is True):
             x["sellerVerified"] = True
             x["detailCheckV3"] = True
             verified_raw.append(x)
-        elif site == "eBay Motors":
-            if fp not in unverified_by_fp and ebay_checked_count < ebay_cap:
-                unverified_by_fp[fp] = x
-                ebay_checked_count += 1
-            elif fp not in unverified_by_fp:
-                x["sellerVerified"] = True
-                x["detailCheckV3"] = False
-                verified_raw.append(x)
         elif fp not in unverified_by_fp:
             unverified_by_fp[fp] = x
 
-    # Re-audit cached Gumtree, Preloved & eBay listings missing detailCheckV3
     for fp, prev in list(prev_map.items()):
         site = (prev.get("platforms") or [""])[0]
-        if site in ("Gumtree", "Preloved", "eBay Motors") and prev.get("detailCheckV3") is not True and fp not in unverified_by_fp:
-            if site == "eBay Motors":
-                if ebay_checked_count >= ebay_cap:
-                    continue
-                ebay_checked_count += 1
+        if site in ("Gumtree", "Preloved", "Car & Classic", "PistonHeads") and prev.get("detailCheckV3") is not True and fp not in unverified_by_fp:
             unverified_by_fp[fp] = dict(prev)
 
     if skipped_cached_traders:
@@ -1001,6 +986,7 @@ def main():
     drops_count = sum(1 for x in final if (x.get("priceDrop") or 0) >= 100)
     print(f"Source breakdown: {summary}")
     print(f"Total active 2005+ strict private written: {len(final)} | Brand new arrivals: {new_count} | Active price drops: {drops_count}")
+
 
 if __name__ == "__main__":
     main()
