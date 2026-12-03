@@ -560,6 +560,11 @@
     backdrop-filter: blur(16px) saturate(180%);
     -webkit-backdrop-filter: blur(16px) saturate(180%);
   }
+  .signal-match {
+    background: rgba(0, 122, 255, 0.88);
+    color: #FFFFFF;
+    border: 0.5px solid rgba(255, 255, 255, 0.25);
+  }
   .signal-drop {
     background: rgba(36, 138, 61, 0.88);
     color: #FFFFFF;
@@ -569,6 +574,11 @@
     background: rgba(20, 20, 24, 0.62);
     color: #FFFFFF;
     border: 0.5px solid rgba(255, 255, 255, 0.22);
+  }
+  .card-media.no-photo .signal-match {
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-color: transparent;
   }
   .card-media.no-photo .signal-new {
     background: var(--accent-soft);
@@ -1230,7 +1240,7 @@
   <div class="seg" id="filterSeg" style="--idx:0">
     <div class="seg-thumb"></div>
     <button data-filter="all" data-idx="0" class="active" aria-pressed="true" id="segAll">All 0</button>
-    <button data-filter="clean" data-idx="1" aria-pressed="false" id="segClean">Clean 0</button>
+    <button data-filter="matches" data-idx="1" aria-pressed="false" id="segMatches">Matches 0</button>
     <button data-filter="drops" data-idx="2" aria-pressed="false" id="segDrops">Drops 0</button>
     <button data-filter="flags" data-idx="3" aria-pressed="false" id="segFlags">Flags 0</button>
   </div>
@@ -1393,6 +1403,7 @@ let transFilter = "";
 let siteFilter = "";
 let activeDetailFp = null;
 let lastUndo = null;
+let lastSyncMs = 0;
 
 function readSet(key) {
   try {
@@ -1526,12 +1537,12 @@ function getFilteredListings() {
     return !passed.has(fp);
   });
 
-  const cleanCnt = baseForTab.filter(x => !(x.flags && x.flags.length)).length;
+  const matchesCnt = baseForTab.filter(x => Boolean(x.matchedCriteria)).length;
   const dropsCnt = baseForTab.filter(x => (x.priceDrop || 0) >= 100).length;
   const flagsCnt = baseForTab.filter(x => x.flags && x.flags.length).length;
 
   let list = baseForTab.filter(x => {
-    if (activeFilter === "clean" && x.flags && x.flags.length) return false;
+    if (activeFilter === "matches" && !x.matchedCriteria) return false;
     if (activeFilter === "drops" && (x.priceDrop || 0) < 100) return false;
     if (activeFilter === "flags" && !(x.flags && x.flags.length)) return false;
     if (maxPrice > 0 && (x.askPrice || 0) > maxPrice) return false;
@@ -1554,7 +1565,7 @@ function getFilteredListings() {
     return String(b.firstSeen || "").localeCompare(String(a.firstSeen || ""));
   });
 
-  return { baseForTab, list, cleanCnt, dropsCnt, flagsCnt };
+  return { baseForTab, list, matchesCnt, dropsCnt, flagsCnt };
 }
 
 function renderActiveFilterChips() {
@@ -1579,10 +1590,10 @@ function renderActiveFilterChips() {
 }
 
 function render() {
-  const { baseForTab, list, cleanCnt, dropsCnt, flagsCnt } = getFilteredListings();
+  const { baseForTab, list, matchesCnt, dropsCnt, flagsCnt } = getFilteredListings();
 
   $("segAll").textContent = `All ${baseForTab.length}`;
-  $("segClean").textContent = `Clean ${cleanCnt}`;
+  $("segMatches").textContent = `Matches ${matchesCnt}`;
   $("segDrops").textContent = `Drops ${dropsCnt}`;
   $("segFlags").textContent = `Flags ${flagsCnt}`;
 
@@ -1640,6 +1651,7 @@ function render() {
     }
 
     const leftBadges = [
+      x.matchedCriteria ? `<span class="signal-pill signal-match">MATCH</span>` : "",
       drop >= 100 ? `<span class="signal-pill signal-drop">−£${drop.toLocaleString()}</span>` : "",
       isNew24h(x.firstSeen) ? `<span class="signal-pill signal-new">NEW</span>` : ""
     ].filter(Boolean).join("");
@@ -1826,6 +1838,7 @@ function togglePass(fp, cardEl = null) {
 }
 
 async function loadFeed(manual = false) {
+  lastSyncMs = Date.now();
   document.querySelectorAll('[data-action="refresh"]').forEach(b => b.classList.add("spinning"));
   try {
     const r = await fetch(`listings.json?t=${Date.now()}`, { cache: "no-store" });
@@ -1840,7 +1853,7 @@ async function loadFeed(manual = false) {
     if (!allListings.length) {
       $("feed").innerHTML = `<div class="empty"><strong>Couldn’t load feed</strong><p>Check your connection and tap Refresh.</p></div>`;
     }
-    showToast("Sync failed — retry shortly");
+    if (manual) showToast("Sync failed — retry shortly");
   } finally {
     document.querySelectorAll('[data-action="refresh"]').forEach(b => b.classList.remove("spinning"));
   }
@@ -2085,7 +2098,17 @@ $("gistPullBtn").addEventListener("click", async () => {
   }
 });
 
-loadFeed();
+setInterval(() => {
+  if (document.visibilityState === "visible") loadFeed(false);
+}, 5 * 60 * 1000);
+
+document.addEventListener("visibilitychange", () => {
+  if (document.visibilityState === "visible" && Date.now() - lastSyncMs > 2 * 60 * 1000) {
+    loadFeed(false);
+  }
+});
+
+loadFeed(false);
 </script>
 </body>
 </html>
