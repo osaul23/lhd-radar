@@ -8,7 +8,15 @@ DEEP_MODE = "--deep" in sys.argv
 MIN_YEAR = 2005
 EBAY_YEARS = "%7C".join(str(y) for y in range(MIN_YEAR, 2028))
 
-# eBay caps _sasl at 10 seller IDs; Palm Prestige Ltd is blocked by LH_Private=1 + dealer regex
+# WhatsApp Alert Configuration (auto-detects whichever provider secret is populated)
+WA_PHONE = os.environ.get("WHATSAPP_PHONE", "").strip()
+TEXTMEBOT_KEY = os.environ.get("TEXTMEBOT_API_KEY", "").strip()
+CALLMEBOT_KEY = os.environ.get("CALLMEBOT_API_KEY", "").strip()
+TWILIO_SID = os.environ.get("TWILIO_ACCOUNT_SID", "").strip()
+TWILIO_TOKEN = os.environ.get("TWILIO_AUTH_TOKEN", "").strip()
+TWILIO_FROM = os.environ.get("TWILIO_WHATSAPP_FROM", "").strip()
+APP_URL = os.environ.get("LHD_RADAR_URL", "").strip()
+
 BLOCKED_EBAY_SELLERS = ",".join([
     "lhdvancentreuk",
     "5a_auto",
@@ -39,6 +47,26 @@ NON_YEAR_NUMS_RE = re.compile(
     r"\b(?:mot|tax|until|till|exp(?:ires|iry)?|serviced)\s*(?:to|until|in)?\s*(?:[a-z]{3,9}\s+)?20[2-3]\d\b",
     re.I,
 )
+
+MILEAGE_RE = re.compile(r"\b(\d{1,3}(?:,\d{3})+|\d{2,3}k|\d{4,6})\s*(miles?|mi|kms?|kilomet(?:re|er)s?)\b", re.I)
+TRANS_AUTO_RE = re.compile(r"\b(automatic|auto|dsg|s[\s-]?tronic|tiptronic|steptronic|pdk|cvt|eat[68]|dct|multitronic|semi[\s-]?auto)\b", re.I)
+TRANS_MAN_RE = re.compile(r"\b(manual|[56][\s-]?speed\s+manual)\b", re.I)
+UK_LOC_RE = re.compile(
+    r"\b(London|West London|North London|South London|East London|Central London|Greater London|"
+    r"Middlesex|Surrey|Kent|Essex|Hertfordshire|Buckinghamshire|Berkshire|Sussex|Hampshire|Oxfordshire|"
+    r"Cambridgeshire|Bedfordshire|Suffolk|Norfolk|Dorset|Devon|Cornwall|Somerset|Wiltshire|Gloucestershire|"
+    r"Warwickshire|Worcestershire|Staffordshire|Leicestershire|Nottinghamshire|Derbyshire|Yorkshire|"
+    r"Lancashire|Cheshire|Merseyside|Cumbria|Northumberland|Durham|Scotland|Wales|Northern Ireland|"
+    r"Manchester|Birmingham|Liverpool|Leeds|Sheffield|Bristol|Cardiff|Edinburgh|Glasgow|Belfast|"
+    r"Newcastle|Southampton|Portsmouth|Brighton|Reading|Slough|Uxbridge|Hayes|Watford|Guildford|"
+    r"Woking|Croydon|Bromley|Romford|Chelmsford|Colchester|Southend|Cambridge|Oxford|Milton Keynes|"
+    r"Luton|St Albans|High Wycombe|Maidenhead|Windsor|Bracknell|Basingstoke|Farnborough|Bournemouth|"
+    r"Exeter|Plymouth|Bath|Swindon|Cheltenham|Coventry|Leicester|Nottingham|Derby|Stoke|Wolverhampton|"
+    r"Preston|Blackpool|Bolton|Warrington|Chester|York|Hull|Bradford|Doncaster|Middlesbrough|Sunderland|"
+    r"Swansea|Newport|Aberdeen|Dundee|Inverness|Norwich|Ipswich|Peterborough|Northampton|Canterbury|Maidstone)\b",
+    re.I,
+)
+DIST_LOC_RE = re.compile(r"\b(\d{1,3}\s*mi(?:les?)?\s+from\s+[A-Z]{1,2}\d[A-Z\d]?\s?\d?[A-Z]{0,2})\b", re.I)
 
 HARD_DEALER_RE = re.compile(
     r"(simply[\s_-]*exports?|lhd[\s_-]*van[\s_-]*centre(?:[\s_-]*uk)?|5a[\s_-]*auto|chesham[\s_-]*lhd(?:164)?|"
@@ -81,6 +109,48 @@ def is_private_seller(txt, site):
     if site in ("Gumtree", "eBay Motors", "Preloved", "PistonHeads", "Car & Classic"):
         return True
     return False
+
+def extract_mileage(txt):
+    m = MILEAGE_RE.search(txt)
+    if not m:
+        return 0, ""
+    raw_num, unit = m.group(1).lower().replace(",", ""), m.group(2).lower()
+    if raw_num.endswith("k"):
+        val = int(float(raw_num[:-1]) * 1000)
+    else:
+        val = int(raw_num)
+    if val < 500 or val > 450000:
+        return 0, ""
+    suffix = "km" if unit.startswith("k") else "mi"
+    return val, f"{val:,} {suffix}"
+
+def extract_transmission(txt):
+    if TRANS_AUTO_RE.search(txt):
+        return "Auto"
+    if TRANS_MAN_RE.search(txt):
+        return "Manual"
+    return ""
+
+def extract_fuel(txt):
+    t = txt.lower()
+    if any(k in t for k in ("plug-in hybrid", "phev", "hybrid", "mhev", "hev")):
+        return "Hybrid"
+    if any(k in t for k in ("electric", "ev ", "kwh", "tesla")):
+        return "Electric"
+    if any(k in t for k in ("diesel", "tdi", "cdi", "dci", "hdi", "tdci", "bluehdi", "crdi", "d-4d")):
+        return "Diesel"
+    if any(k in t for k in ("petrol", "tsi", "tfsi", "vti", "gdi", "ecoboost", "puretech", "v8", "v6", "v12")):
+        return "Petrol"
+    return ""
+
+def extract_town(txt, fallback="UK Nationwide"):
+    dm = DIST_LOC_RE.search(txt)
+    if dm:
+        return dm.group(1).strip()
+    lm = UK_LOC_RE.search(txt)
+    if lm:
+        return lm.group(1).strip().title()
+    return fallback
 
 def extract_img(box, base):
     if not box:
@@ -162,6 +232,17 @@ def verify_detail_seller(item):
             if not any(k in low for k in ("united kingdom", "england", "scotland", "wales", "northern ireland", "£")):
                 print(f"[BLOCKED NON-UK C&C] {item['title'][:55]}")
                 return False
+        # Enrich missing card telemetry from detail page
+        if not item.get("mileage"):
+            mv, ml = extract_mileage(page_txt[:3500])
+            if mv:
+                item["mileageNum"], item["mileage"] = mv, ml
+        if not item.get("transmission"):
+            item["transmission"] = extract_transmission(page_txt[:3500])
+        if not item.get("fuel"):
+            item["fuel"] = extract_fuel(page_txt[:3500])
+        if item.get("town") == "UK Nationwide":
+            item["town"] = extract_town(page_txt[:3500])
         return True
     except Exception as e:
         print(f"[Detail check failed - rejected] {item['url']}: {e}")
@@ -214,22 +295,43 @@ def clean_title_str(raw, fallback=""):
         c = re.sub(r"\s+", " ", NOISE.sub(" ", PREFIX.sub("", fallback).strip())).strip()[:92]
     return c[:95]
 
-def make_item(site, title, full_txt, ask, url, now_iso, image=""):
+def make_item(site, title, full_txt, ask, url, now_iso, image="", town_override=""):
     u = url.split("?")[0]
     clean = clean_title_str(title, full_txt)
     years = [y for y in extract_years(full_txt) if y >= MIN_YEAR]
+    year_val = years[0] if years else None
     vm = VRM.search(full_txt.upper())
     vrm = vm.group(1) if vm else "LHD-UK"
     fp = f"VRM-{vrm.replace(' ', '')}" if vrm != "LHD-UK" else "URL-" + hashlib.md5(u.encode()).hexdigest()[:12].upper()
+    mile_num, mile_lbl = extract_mileage(full_txt)
+    town = town_override.strip() if town_override else extract_town(full_txt)
     return {
-        "id": hashlib.md5(u.encode()).hexdigest()[:12], "fingerprint": fp, "vrm": vrm,
-        "title": clean, "meta": f"{years[0] if years else 2016} · {site}",
-        "town": "UK Nationwide", "askPrice": ask, "platforms": [site],
+        "id": hashlib.md5(u.encode()).hexdigest()[:12],
+        "fingerprint": fp,
+        "vrm": vrm,
+        "year": year_val,
+        "title": clean,
+        "meta": f"{year_val or '2005+'} · {site}",
+        "town": town or "UK Nationwide",
+        "mileage": mile_lbl,
+        "mileageNum": mile_num,
+        "transmission": extract_transmission(full_txt),
+        "fuel": extract_fuel(full_txt),
+        "askPrice": ask,
+        "initialPrice": ask,
+        "priceDrop": 0,
+        "priceDroppedAt": "",
+        "platforms": [site],
         "sellerType": "private",
         "sellerVerified": (site in ("Autotrader", "eBay Motors")),
         "image": image,
-        "flags": flags_for(full_txt), "notes": clean_title_str(full_txt, full_txt)[:300], "url": u,
-        "firstSeen": now_iso, "lastSeen": now_iso
+        "flags": flags_for(full_txt),
+        "notes": clean_title_str(full_txt, full_txt)[:300],
+        "url": u,
+        "firstSeen": now_iso,
+        "lastSeen": now_iso,
+        "alerted": False,
+        "lastAlertedPrice": ask,
     }
 
 def parse_autotrader_next(soup, now_iso):
@@ -265,13 +367,23 @@ def parse_autotrader_next(soup, now_iso):
                     ask = price(str(raw_price))
                 sub = str(node.get("subTitle") or node.get("attentionGrabber") or "").strip()
                 year_val = str(node.get("year") or node.get("registration") or "").strip()
-                blob = f"{year_val} {title} {sub} Private seller".strip()
+                specs = " ".join(str(x) for x in (node.get("specs") or node.get("keySpecs") or []) if isinstance(x, (str, int, float)))
+                loc = node.get("location") if isinstance(node.get("location"), dict) else {}
+                town_val = str(loc.get("town") or loc.get("name") or seller.get("town") or node.get("town") or "").strip()
+                dist_val = loc.get("distance") or node.get("distance")
+                if town_val and dist_val:
+                    town_str = f"{town_val.title()} ({dist_val} mi)"
+                elif town_val:
+                    town_str = town_val.title()
+                else:
+                    town_str = ""
+                blob = f"{year_val} {title} {sub} {specs} Private seller".strip()
                 href = f"https://www.autotrader.co.uk/car-details/{adv_id}"
                 imgs = node.get("images") or node.get("imageUrls") or []
                 img = str(node.get("image") or node.get("imageUrl") or (imgs[0] if isinstance(imgs, list) and imgs else "") or "").strip()
                 if href not in seen and valid(blob, ask, "Autotrader", trusted=True):
                     seen.add(href)
-                    out.append(make_item("Autotrader", f"{year_val} {title}".strip(), blob, ask, href, now_iso, img))
+                    out.append(make_item("Autotrader", f"{year_val} {title}".strip(), blob, ask, href, now_iso, img, town_str))
                 continue
             stack.extend(node.values())
     return out
@@ -377,6 +489,102 @@ def sweep_source(cfg, now_iso):
     print(f"{site} private captured: {len(site_items)} (mode={'DEEP' if DEEP_MODE else 'FAST'}, stopped p{stopped_pg}, err={had_error})")
     return site, site_items, had_error
 
+def send_whatsapp_message(body):
+    if not WA_PHONE:
+        return False
+    phone = WA_PHONE if WA_PHONE.startswith("+") else f"+{WA_PHONE}"
+    try:
+        if TEXTMEBOT_KEY:
+            r = requests.post(
+                "https://api.textmebot.com/send.php",
+                json={"recipient": phone, "apikey": TEXTMEBOT_KEY, "text": body},
+                timeout=25,
+            )
+            r.raise_for_status()
+            print("WhatsApp alert sent via TextMeBot.")
+            return True
+        if CALLMEBOT_KEY:
+            r = requests.get(
+                "https://api.callmebot.com/whatsapp.php",
+                params={"phone": phone, "apikey": CALLMEBOT_KEY, "text": body},
+                timeout=25,
+            )
+            r.raise_for_status()
+            print("WhatsApp alert sent via CallMeBot.")
+            return True
+        if TWILIO_SID and TWILIO_TOKEN and TWILIO_FROM:
+            from_num = TWILIO_FROM if TWILIO_FROM.startswith("whatsapp:") else f"whatsapp:{TWILIO_FROM}"
+            r = requests.post(
+                f"https://api.twilio.com/2010-04-01/Accounts/{TWILIO_SID}/Messages.json",
+                auth=(TWILIO_SID, TWILIO_TOKEN),
+                data={"From": from_num, "To": f"whatsapp:{phone}", "Body": body},
+                timeout=25,
+            )
+            r.raise_for_status()
+            print("WhatsApp alert sent via Twilio.")
+            return True
+    except Exception as e:
+        print(f"[WhatsApp alert error - non-fatal] {e}")
+    return False
+
+def dispatch_whatsapp_alerts(final_listings, had_prev_cache):
+    if not WA_PHONE or not (TEXTMEBOT_KEY or CALLMEBOT_KEY or (TWILIO_SID and TWILIO_TOKEN and TWILIO_FROM)):
+        return
+
+    new_clean = [
+        x for x in final_listings
+        if not x.get("alerted") and len(x.get("flags") or []) == 0
+    ]
+    new_drops = [
+        x for x in final_listings
+        if x.get("alerted")
+        and x.get("askPrice", 0) <= (x.get("lastAlertedPrice") or x.get("initialPrice") or x.get("askPrice", 0)) - 250
+    ]
+
+    if not new_clean and not new_drops:
+        print("WhatsApp: no new clean arrivals or >=£250 price drops.")
+        return
+
+    lines = ["*LHD Radar — Private UK Alert*"]
+
+    # Guard against cold-start or huge batch spam
+    if not had_prev_cache or len(new_clean) > 20:
+        lines.append(f"Initial/bulk sync: {len(new_clean)} clean private LHD cars added.")
+        if APP_URL:
+            lines.append(APP_URL)
+        if send_whatsapp_message("\n".join(lines)):
+            for x in new_clean + new_drops:
+                x["alerted"] = True
+                x["lastAlertedPrice"] = x["askPrice"]
+        return
+
+    if new_clean:
+        lines.append(f"\n*New Clean Arrivals ({len(new_clean)}):*")
+        for x in new_clean[:5]:
+            specs = " · ".join(p for p in [x.get("mileage"), x.get("transmission"), x.get("town")] if p and p != "UK Nationwide")
+            plat = (x.get("platforms") or [""])[0]
+            lines.append(f"• *£{x['askPrice']:,}* — {x['title'][:58]}")
+            lines.append(f"  {plat}{(' · ' + specs) if specs else ''}")
+            lines.append(f"  {x['url']}")
+        if len(new_clean) > 5:
+            lines.append(f"  +{len(new_clean) - 5} more in LHD Radar")
+
+    if new_drops:
+        lines.append(f"\n*Price Drops ({len(new_drops)}):*")
+        for x in new_drops[:4]:
+            old_p = x.get("lastAlertedPrice") or x.get("initialPrice") or x["askPrice"]
+            cut = old_p - x["askPrice"]
+            lines.append(f"• *-£{cut:,}* → *£{x['askPrice']:,}* (was £{old_p:,}) — {x['title'][:50]}")
+            lines.append(f"  {x['url']}")
+
+    if APP_URL:
+        lines.append(f"\nOpen Radar: {APP_URL}")
+
+    if send_whatsapp_message("\n".join(lines)):
+        for x in new_clean + new_drops:
+            x["alerted"] = True
+            x["lastAlertedPrice"] = x["askPrice"]
+
 def main():
     print("ZenRows active:", bool(KEY), "| Mode:", "DEEP" if DEEP_MODE else "FAST", "| Filter: STRICT PRIVATE ONLY | Min year:", MIN_YEAR)
     now = datetime.now(timezone.utc)
@@ -398,9 +606,25 @@ def main():
                     and "pistonheads private left-hand drive" not in item.get("title", "").lower()
                 ):
                     item["title"] = clean_title_str(item.get("title", ""), item.get("notes", ""))
+                    item.setdefault("initialPrice", item.get("askPrice", 0))
+                    item.setdefault("priceDrop", max(0, item["initialPrice"] - item.get("askPrice", 0)))
+                    item.setdefault("priceDroppedAt", "")
+                    item.setdefault("alerted", True)
+                    item.setdefault("lastAlertedPrice", item.get("askPrice", 0))
+                    if not item.get("mileage"):
+                        mv, ml = extract_mileage(combo)
+                        item["mileageNum"], item["mileage"] = mv, ml
+                    if not item.get("transmission"):
+                        item["transmission"] = extract_transmission(combo)
+                    if not item.get("fuel"):
+                        item["fuel"] = extract_fuel(combo)
+                    if not item.get("town") or item.get("town") == "UK Nationwide":
+                        item["town"] = extract_town(combo)
                     prev_map[item["fingerprint"]] = item
     except Exception:
         pass
+
+    had_prev_cache = len(prev_map) > 0
 
     # (site, url_fn, base, selector, trusted, js, proxy, wait, wait_for, gb, max_len, max_pages, stagger)
     sources = [
@@ -445,6 +669,30 @@ def main():
                     item["sellerVerified"] = True
                     verified_raw.append(item)
 
+    # First deduplicate current sweep to prevent cross-platform overlap creating false price drops
+    curr_map = {}
+    for x in verified_raw:
+        fp = x["fingerprint"]
+        if fp not in curr_map:
+            curr_map[fp] = x
+        else:
+            cur = curr_map[fp]
+            for p in x["platforms"]:
+                if p not in cur["platforms"]:
+                    cur["platforms"].append(p)
+            if not cur.get("image") and x.get("image"):
+                cur["image"] = x["image"]
+            if not cur.get("mileage") and x.get("mileage"):
+                cur["mileage"], cur["mileageNum"] = x["mileage"], x["mileageNum"]
+            if not cur.get("transmission") and x.get("transmission"):
+                cur["transmission"] = x["transmission"]
+            if not cur.get("fuel") and x.get("fuel"):
+                cur["fuel"] = x["fuel"]
+            if cur.get("town") == "UK Nationwide" and x.get("town") != "UK Nationwide":
+                cur["town"] = x["town"]
+            cur["askPrice"] = min(cur["askPrice"], x["askPrice"])
+            cur["initialPrice"] = cur["askPrice"]
+
     clean_refreshed_sites = {
         s for s, cnt in site_counts.items()
         if cnt > 0 and not site_errors.get(s, False)
@@ -459,25 +707,41 @@ def main():
             dedup[fp] = copied
 
     new_count = 0
-    for x in verified_raw:
-        fp = x["fingerprint"]
+    for fp, x in curr_map.items():
         if fp in prev_map:
-            x["firstSeen"] = prev_map[fp].get("firstSeen", now_iso)
+            prev = prev_map[fp]
+            x["firstSeen"] = prev.get("firstSeen", now_iso)
+            prev_init = prev.get("initialPrice") or prev.get("askPrice") or x["askPrice"]
+            prev_ask = prev.get("askPrice") or x["askPrice"]
+            x["initialPrice"] = max(prev_init, x["askPrice"]) if x["askPrice"] > prev_init else prev_init
+            x["priceDrop"] = max(0, x["initialPrice"] - x["askPrice"])
+            if x["askPrice"] <= prev_ask - 100:
+                x["priceDroppedAt"] = now_iso
+            else:
+                x["priceDroppedAt"] = prev.get("priceDroppedAt", "")
+            x["alerted"] = prev.get("alerted", True)
+            x["lastAlertedPrice"] = prev.get("lastAlertedPrice", prev_ask)
             if not x.get("image"):
-                x["image"] = prev_map[fp].get("image", "")
-        elif fp not in dedup:
-            new_count += 1
-
-        if fp not in dedup:
-            dedup[fp] = x
+                x["image"] = prev.get("image", "")
+            if not x.get("mileage") and prev.get("mileage"):
+                x["mileage"], x["mileageNum"] = prev["mileage"], prev.get("mileageNum", 0)
+            if not x.get("transmission") and prev.get("transmission"):
+                x["transmission"] = prev["transmission"]
+            if not x.get("fuel") and prev.get("fuel"):
+                x["fuel"] = prev["fuel"]
+            if x.get("town") == "UK Nationwide" and prev.get("town") != "UK Nationwide":
+                x["town"] = prev["town"]
+            for p in prev.get("platforms") or []:
+                if p not in x["platforms"]:
+                    x["platforms"].append(p)
         else:
-            for p in x["platforms"]:
-                if p not in dedup[fp]["platforms"]:
-                    dedup[fp]["platforms"].append(p)
-            if not dedup[fp].get("image") and x.get("image"):
-                dedup[fp]["image"] = x["image"]
-            dedup[fp]["askPrice"] = min(dedup[fp]["askPrice"], x["askPrice"])
-            dedup[fp]["lastSeen"] = now_iso
+            new_count += 1
+            x["initialPrice"] = x["askPrice"]
+            x["priceDrop"] = 0
+            x["priceDroppedAt"] = ""
+            x["alerted"] = False
+            x["lastAlertedPrice"] = x["askPrice"]
+        dedup[fp] = x
 
     final = []
     for x in dedup.values():
@@ -493,6 +757,8 @@ def main():
     if len(final) < 3:
         raise SystemExit(f"Aborting overwrite: suspiciously low private count ({len(final)})")
 
+    dispatch_whatsapp_alerts(final, had_prev_cache)
+
     breakdown = {}
     for x in final:
         s = (x.get("platforms") or ["Unknown"])[0]
@@ -504,8 +770,9 @@ def main():
         json.dump({"generatedAt": now_iso, "totalUnique": len(final), "listings": final}, f, indent=2)
     os.replace(tmp_path, "listings.json")
 
+    drops_count = sum(1 for x in final if (x.get("priceDrop") or 0) >= 100)
     print(f"Source breakdown: {summary}")
-    print(f"Total active 2005+ strict private written: {len(final)} | Brand new arrivals: {new_count}")
+    print(f"Total active 2005+ strict private written: {len(final)} | Brand new arrivals: {new_count} | Active price drops: {drops_count}")
 
 if __name__ == "__main__":
     main()
