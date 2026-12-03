@@ -1,7 +1,7 @@
 {
-  "schemaVersion": 4,
-  "generatedAt": "2026-12-03T12:17:43.035498+00:00",
-  "totalUnique": 145,
+  "schemaVersion": 5,
+  "generatedAt": "2026-12-03T12:53:10.349083+00:00",
+  "totalUnique": 158,
   "blockedUrls": {
     "https://www.gumtree.com/p/chevrolet/left-hand-drive-chevrolet-orlando-2.0-vcdi-7-seater-lhd-mpv-captiva-/1805182173": "2026-12-03T10:27:41.243191+00:00",
     "https://www.gumtree.com/p/nissan/2023-nissan-juke-1.0-dig-t-114-acenta-5dr-dct-hatchback-petrol-automatic/1805641042": "2026-12-03T10:27:41.243191+00:00",
@@ -53,11 +53,420 @@
   },
   "listings": [
     {
+      "id": "8f78f81c0004",
+      "fingerprint": "URL-8F78F81C0004",
+      "vrm": "LHD-UK",
+      "year": 2016,
+      "title": "2016 BMW 216i Series Gran Tourer 1.4l 1 Keeper",
+      "meta": "2016 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "mileage": "",
+      "mileageNum": 0,
+      "transmission": "",
+      "fuel": "",
+      "askPrice": 6100,
+      "initialPrice": 6100,
+      "priceDrop": 0,
+      "priceDroppedAt": "",
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "sellerVerified": true,
+      "detailCheckV3": true,
+      "image": "https://i.ebayimg.com/images/g/rFIAAeSwJuNq80FH/s-l500.webp",
+      "flags": [],
+      "notes": "2016 BMW 216i Series Gran Tourer - 1.4l 1 Keeper - Left hand drive Pre-owned 35 bids",
+      "url": "https://www.ebay.co.uk/itm/257880716131",
+      "firstSeen": "2026-12-03T12:53:10.349083+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
+      "alerted": false,
+      "lastAlertedPrice": 6100
+    },
+    {
+      "id": "eb37a8f22401",
+      "fingerprint": "URL-EB37A8F22401",
+      "vrm": "LHD-UK",
+      "year": 2023,
+      "title": "2023 Porsche 911 (73 Reg) 3.0 Carrera S Convertible Convertible Petrol Aut",
+      "meta": "2023 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "mileage": "5,723 mi",
+      "mileageNum": 5723,
+      "transmission": "",
+      "fuel": "Petrol",
+      "askPrice": 109990,
+      "initialPrice": 109990,
+      "priceDrop": 0,
+      "priceDroppedAt": "",
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "sellerVerified": true,
+      "detailCheckV3": true,
+      "image": "https://i.ebayimg.com/images/g/JiwAAeSwGwxrDdeX/s-l500.webp",
+      "flags": [],
+      "notes": "2023 Porsche 911 (73 Reg) 3.0 Carrera S Convertible (LHD) Convertible Petrol Aut Red",
+      "url": "https://www.ebay.co.uk/itm/198836006428",
+      "firstSeen": "2026-12-03T12:53:10.349083+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
+      "alerted": false,
+      "lastAlertedPrice": 109990
+    },
+    {
+      "id": "522975c31dfd",
+      "fingerprint": "URL-522975C31DFD",
+      "vrm": "LHD-UK",
+      "year": 2010,
+      "title": "Mitsubishi Outlander 2010 2400CC Lpg 5 Speed Manual",
+      "meta": "2010 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "mileage": "",
+      "mileageNum": 0,
+      "transmission": "Manual",
+      "fuel": "",
+      "askPrice": 1800,
+      "initialPrice": 1800,
+      "priceDrop": 0,
+      "priceDroppedAt": "",
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "sellerVerified": true,
+      "detailCheckV3": true,
+      "image": "https://i.ebayimg.com/images/g/5X8AAeSwq1NrDb77/s-l500.webp",
+      "flags": [],
+      "notes": "LEFT HAND DRIVE MITSUBISHI OUTLANDER 2010 2400CC LPG 5 SPEED MANUAL LHD Pre-owned 1",
+      "url": "https://www.ebay.co.uk/itm/407400171545",
+      "firstSeen": "2026-12-03T12:53:10.349083+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
+      "alerted": false,
+      "lastAlertedPrice": 1800
+    },
+    {
+      "id": "36a065b58cc0",
+      "fingerprint": "URL-36A065B58CC0",
+      "vrm": "LHD-UK",
+      "year": 2010,
+      "title": "Chrysler 300C Srt 8 59 000 Miles 6.1 Hemi Ex Embassy Car!",
+      "meta": "2010 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "mileage": "59,000 mi",
+      "mileageNum": 59000,
+      "transmission": "",
+      "fuel": "",
+      "askPrice": 11850,
+      "initialPrice": 11850,
+      "priceDrop": 0,
+      "priceDroppedAt": "",
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "sellerVerified": true,
+      "detailCheckV3": true,
+      "image": "https://i.ebayimg.com/images/g/4yoAAeSwcUtq5zy2/s-l500.webp",
+      "flags": [],
+      "notes": "CHRYSLER 300C SRT-8, 59,000 MILES, LEFT HAND DRIVE, 6.1 HEMI, EX EMBASSY CAR!",
+      "url": "https://www.ebay.co.uk/itm/267858878433",
+      "firstSeen": "2026-12-03T12:53:10.349083+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
+      "alerted": false,
+      "lastAlertedPrice": 11850
+    },
+    {
+      "id": "b1469979924a",
+      "fingerprint": "URL-B1469979924A",
+      "vrm": "LHD-UK",
+      "year": null,
+      "title": "Spanish Registered 7 Seats Opel Zafira Spanish",
+      "meta": "2005+ \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "mileage": "",
+      "mileageNum": 0,
+      "transmission": "",
+      "fuel": "",
+      "askPrice": 2995,
+      "initialPrice": 2995,
+      "priceDrop": 0,
+      "priceDroppedAt": "",
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "sellerVerified": true,
+      "detailCheckV3": true,
+      "image": "https://i.ebayimg.com/images/g/hV0AAeSwZY9rDVlx/s-l500.webp",
+      "flags": [
+        {
+          "code": "NO_V5C",
+          "label": "Foreign / No UK V5C",
+          "severity": "amber"
+        }
+      ],
+      "notes": "Spanish Registered 7 Seats LHD Opel Zafira - Left Hand Drive Spanish LHD Ideal for",
+      "url": "https://www.ebay.co.uk/itm/407399392779",
+      "firstSeen": "2026-12-03T12:53:10.349083+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
+      "alerted": false,
+      "lastAlertedPrice": 2995
+    },
+    {
+      "id": "fd524c8cc99f",
+      "fingerprint": "URL-FD524C8CC99F",
+      "vrm": "LHD-UK",
+      "year": 2016,
+      "title": "Ford Escape Kuga 2016 Petrol 4x4 Automatic air con",
+      "meta": "2016 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "mileage": "",
+      "mileageNum": 0,
+      "transmission": "Auto",
+      "fuel": "Petrol",
+      "askPrice": 7000,
+      "initialPrice": 7000,
+      "priceDrop": 0,
+      "priceDroppedAt": "",
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "sellerVerified": true,
+      "detailCheckV3": true,
+      "image": "https://i.ebayimg.com/images/g/YUoAAeSwSZZrDVNm/s-l500.webp",
+      "flags": [],
+      "notes": "Left hand drive, Ford Escape / Kuga, 2016, Petrol, 4x4, Automatic, air-con, ##SEE MY",
+      "url": "https://www.ebay.co.uk/itm/880165015606",
+      "firstSeen": "2026-12-03T12:53:10.349083+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
+      "alerted": false,
+      "lastAlertedPrice": 7000
+    },
+    {
+      "id": "998639e7e5ce",
+      "fingerprint": "URL-998639E7E5CE",
+      "vrm": "LHD-UK",
+      "year": 2013,
+      "title": "2013 Audi A4 2.0TDI Automatic Estate Quattro 4X4",
+      "meta": "2013 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "mileage": "",
+      "mileageNum": 0,
+      "transmission": "Auto",
+      "fuel": "Diesel",
+      "askPrice": 8500,
+      "initialPrice": 8500,
+      "priceDrop": 0,
+      "priceDroppedAt": "",
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "sellerVerified": true,
+      "detailCheckV3": true,
+      "image": "https://i.ebayimg.com/images/g/JCEAAeSwag5rCsVh/s-l500.webp",
+      "flags": [],
+      "notes": "2013 LHD AUDI A4, 2.0TDI,AUTOMATIC, ESTATE QUATTRO 4x4, LEFT-HAND-DRIVE ORIGINAL LHD",
+      "url": "https://www.ebay.co.uk/itm/287764988760",
+      "firstSeen": "2026-12-03T12:53:10.349083+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
+      "alerted": false,
+      "lastAlertedPrice": 8500
+    },
+    {
+      "id": "b1ee87587338",
+      "fingerprint": "URL-B1EE87587338",
+      "vrm": "LHD-UK",
+      "year": 2010,
+      "title": "2010 Opel Vauxhall Astra Estate 1.3 Cdti D 6 Speed Manual",
+      "meta": "2010 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "mileage": "",
+      "mileageNum": 0,
+      "transmission": "Manual",
+      "fuel": "Diesel",
+      "askPrice": 4000,
+      "initialPrice": 4000,
+      "priceDrop": 0,
+      "priceDroppedAt": "",
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "sellerVerified": true,
+      "detailCheckV3": true,
+      "image": "https://i.ebayimg.com/images/g/Jl8AAeSwNPZrCqX1/s-l500.webp",
+      "flags": [],
+      "notes": "LHD 2010 OPEL/VAUXHALL ASTRA ESTATE, 1.3 CDTI D, 6-SPEED MANUAL, LEFT-HAND-DRIVE",
+      "url": "https://www.ebay.co.uk/itm/287764731849",
+      "firstSeen": "2026-12-03T12:53:10.349083+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
+      "alerted": false,
+      "lastAlertedPrice": 4000
+    },
+    {
+      "id": "05498dd404c4",
+      "fingerprint": "URL-05498DD404C4",
+      "vrm": "LHD-UK",
+      "year": 2016,
+      "title": "Ford Edge Petrol Auto Air con 85k miles 2016",
+      "meta": "2016 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "mileage": "85,000 mi",
+      "mileageNum": 85000,
+      "transmission": "Auto",
+      "fuel": "Petrol",
+      "askPrice": 8500,
+      "initialPrice": 8500,
+      "priceDrop": 0,
+      "priceDroppedAt": "",
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "sellerVerified": true,
+      "detailCheckV3": true,
+      "image": "https://i.ebayimg.com/images/g/gGgAAeSwv6prCWVN/s-l500.webp",
+      "flags": [],
+      "notes": "Left hand drive, Ford Edge, Petrol, Auto, Air-con, 85k miles, 2016 ##SEE MY OTHER",
+      "url": "https://www.ebay.co.uk/itm/880156700216",
+      "firstSeen": "2026-12-03T12:53:10.349083+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
+      "alerted": false,
+      "lastAlertedPrice": 8500
+    },
+    {
+      "id": "b8a3de25c8c3",
+      "fingerprint": "URL-B8A3DE25C8C3",
+      "vrm": "LHD-UK",
+      "year": null,
+      "title": "Porsche Cayenne Petrol 3.6 S Automatic",
+      "meta": "2005+ \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "mileage": "",
+      "mileageNum": 0,
+      "transmission": "Auto",
+      "fuel": "Petrol",
+      "askPrice": 7495,
+      "initialPrice": 7495,
+      "priceDrop": 0,
+      "priceDroppedAt": "",
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "sellerVerified": true,
+      "detailCheckV3": true,
+      "image": "https://i.ebayimg.com/images/g/vqAAAeSwTN9rCVUk/s-l500.webp",
+      "flags": [],
+      "notes": "Porsche Cayenne Left Hand Drive Petrol 3.6 S Automatic Pre-owned or Best Offer Free",
+      "url": "https://www.ebay.co.uk/itm/840169806729",
+      "firstSeen": "2026-12-03T12:53:10.349083+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
+      "alerted": false,
+      "lastAlertedPrice": 7495
+    },
+    {
+      "id": "b89643b7203e",
+      "fingerprint": "URL-B89643B7203E",
+      "vrm": "LHD-UK",
+      "year": 2011,
+      "title": "2011 Land Rover Discovery 4 5.0 V8 N S Petrol 7 Seater",
+      "meta": "2011 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "mileage": "",
+      "mileageNum": 0,
+      "transmission": "",
+      "fuel": "Diesel",
+      "askPrice": 9500,
+      "initialPrice": 9500,
+      "priceDrop": 0,
+      "priceDroppedAt": "",
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "sellerVerified": true,
+      "detailCheckV3": true,
+      "image": "https://i.ebayimg.com/images/g/9-AAAeSwIAprCIga/s-l500.webp",
+      "flags": [],
+      "notes": "2011 LHD LAND ROVER DISCOVERY 4, 5.0 V8 N/S, PETROL, 7 SEATER, LEFT-HAND-DRIVE",
+      "url": "https://www.ebay.co.uk/itm/287761127380",
+      "firstSeen": "2026-12-03T12:53:10.349083+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
+      "alerted": false,
+      "lastAlertedPrice": 9500
+    },
+    {
+      "id": "d07d032c515c",
+      "fingerprint": "URL-D07D032C515C",
+      "vrm": "LHD-UK",
+      "year": 2019,
+      "title": "Fiat Doblo 1.6D Easy MJet. 7 seater. 2019 UK REG. LHD.",
+      "meta": "2019 \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "mileage": "",
+      "mileageNum": 0,
+      "transmission": "",
+      "fuel": "",
+      "askPrice": 9995,
+      "initialPrice": 9995,
+      "priceDrop": 0,
+      "priceDroppedAt": "",
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "sellerVerified": true,
+      "detailCheckV3": true,
+      "image": "https://i.ebayimg.com/images/g/WIAAAeSwSCFrCDak/s-l500.webp",
+      "flags": [],
+      "notes": "Left Hand Drive Fiat Doblo 1.6D Easy MJet. 7 seater. 2019 UK REG. LHD. Pre-owned",
+      "url": "https://www.ebay.co.uk/itm/168888373884",
+      "firstSeen": "2026-12-03T12:53:10.349083+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
+      "alerted": false,
+      "lastAlertedPrice": 9995
+    },
+    {
+      "id": "a5668658cf5c",
+      "fingerprint": "URL-A5668658CF5C",
+      "vrm": "LHD-UK",
+      "year": null,
+      "title": "BMW X5 3.0D xDrive 7 seat xLine Plus MHEV Spanish IN Spain",
+      "meta": "2005+ \u00b7 eBay Motors",
+      "town": "UK Nationwide",
+      "mileage": "",
+      "mileageNum": 0,
+      "transmission": "",
+      "fuel": "Hybrid",
+      "askPrice": 59950,
+      "initialPrice": 59950,
+      "priceDrop": 0,
+      "priceDroppedAt": "",
+      "platforms": [
+        "eBay Motors"
+      ],
+      "sellerType": "private",
+      "sellerVerified": true,
+      "detailCheckV3": true,
+      "image": "https://i.ebayimg.com/images/g/PukAAeSwkONrDE7I/s-l500.webp",
+      "flags": [],
+      "notes": "BMW X5 3.0D xDrive 7 seat xLine Plus MHEV LHD Spanish IN Spain, Left Hand Drive",
+      "url": "https://www.ebay.co.uk/itm/128212518744",
+      "firstSeen": "2026-12-03T12:53:10.349083+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
+      "alerted": false,
+      "lastAlertedPrice": 59950
+    },
+    {
       "id": "9b6a1db514d8",
       "fingerprint": "URL-9B6A1DB514D8",
       "vrm": "LHD-UK",
       "year": 2017,
-      "title": "advert 1 8 Ford Mustang 5.0 V8 GT Fastback 2dr Petrol SelShift Euro 6 (450 ps) 5.0 V8",
+      "title": "Ford Mustang 5.0 V8 GT Fastback 2dr Petrol SelShift Euro 6 (450 ps) 5.0 V8 GT",
       "meta": "2017 \u00b7 Autotrader",
       "town": "UK Nationwide",
       "mileage": "46,000 mi",
@@ -79,7 +488,7 @@
       "notes": "advert 1/8 Ford Mustang 5.0 V8 GT Fastback 2dr Petrol SelShift Euro 6 (450 ps), 5.0",
       "url": "https://www.autotrader.co.uk/car-details/202611117824961",
       "firstSeen": "2026-12-03T11:34:25.621131+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": false,
       "lastAlertedPrice": 19500
     },
@@ -107,10 +516,10 @@
       "detailCheckV3": true,
       "image": "https://img.gumtree.com/ePR8PyKf84wPHx7_RYmEag/c78b1f90-717f-4c76-cebc-c393816a4500/86",
       "flags": [],
-      "notes": "LEFT HAND DRIVE Mercedes-Benz, GLA AMG 2018, 1595 (cc)",
+      "notes": "1/ 19 LEFT HAND DRIVE Mercedes-Benz, GLA AMG 2018, 1595 (cc)",
       "url": "https://www.gumtree.com/p/mercedes-benz/left-hand-drive-mercedes-benz-gla-amg-2018-1595-cc-/1456157862",
       "firstSeen": "2026-12-03T11:34:25.621131+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": false,
       "lastAlertedPrice": 24900
     },
@@ -138,10 +547,10 @@
       "detailCheckV3": true,
       "image": "https://img.gumtree.com/ePR8PyKf84wPHx7_RYmEag/1d87797679af496999_4c85d5136b55/86",
       "flags": [],
-      "notes": "Left Hand Drive/lhd,lexus, RX 400,automatic,camera,leather,beautiful Car",
+      "notes": "1/ 15 Left Hand Drive/lhd,lexus, RX 400,automatic,camera,leather,beautiful Car",
       "url": "https://www.gumtree.com/p/lexus/left-hand-drive-lhd-lexus-rx-400-automatic-camera-leather-beautiful-car/1513339496",
       "firstSeen": "2026-12-03T11:34:25.621131+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": false,
       "lastAlertedPrice": 6999
     },
@@ -175,10 +584,10 @@
           "severity": "amber"
         }
       ],
-      "notes": "Left Hand Drive Ford Fiesta 1 0 Ecoboost Manual Petrol Spanish Reg",
+      "notes": "1/ 13 Left Hand Drive Ford Fiesta 1 0 Ecoboost Manual Petrol Spanish Reg",
       "url": "https://www.gumtree.com/p/ford/left-hand-drive-ford-fiesta-1-0-ecoboost-manual-petrol-spanish-reg/1514336812",
       "firstSeen": "2026-12-03T11:34:25.621131+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": false,
       "lastAlertedPrice": 2600
     },
@@ -206,10 +615,10 @@
       "detailCheckV3": true,
       "image": "https://img.gumtree.com/ePR8PyKf84wPHx7_RYmEag/adedea4d4c5445a9a6_22bd0332d9f0/86",
       "flags": [],
-      "notes": "Left hand drive VW Polo 9N 2008 EU LHD version",
+      "notes": "1/ 15 Left hand drive VW Polo 9N 2008 EU LHD version",
       "url": "https://www.gumtree.com/p/volkswagen/left-hand-drive-vw-polo-9n-2008-eu-lhd-version/1805275233",
       "firstSeen": "2026-12-03T11:34:25.621131+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": false,
       "lastAlertedPrice": 2750
     },
@@ -243,10 +652,10 @@
           "severity": "amber"
         }
       ],
-      "notes": "Left Hand Drive Renault Clio Spanish Reg 2015 Model 1.5 DCI 5DR Hatch",
+      "notes": "1/ 14 Left Hand Drive Renault Clio Spanish Reg 2015 Model 1.5 DCI 5DR Hatch",
       "url": "https://www.gumtree.com/p/renault/left-hand-drive-renault-clio-spanish-reg-2015-model-1.5-dci-5dr-hatch/1513878947",
       "firstSeen": "2026-12-03T11:34:25.621131+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": false,
       "lastAlertedPrice": 5650
     },
@@ -278,7 +687,8 @@
       "mileage": "",
       "transmission": "Auto",
       "fuel": "Petrol",
-      "detailCheckV2": false
+      "detailCheckV2": false,
+      "detailCheckV3": true
     },
     {
       "id": "72d9272d9672",
@@ -314,7 +724,8 @@
       "mileage": "",
       "transmission": "",
       "fuel": "",
-      "detailCheckV2": false
+      "detailCheckV2": false,
+      "detailCheckV3": true
     },
     {
       "id": "9ad6b0f5ca17",
@@ -344,7 +755,8 @@
       "mileage": "",
       "transmission": "Manual",
       "fuel": "Petrol",
-      "detailCheckV2": false
+      "detailCheckV2": false,
+      "detailCheckV3": true
     },
     {
       "id": "cc6fe0d6ae0f",
@@ -374,7 +786,8 @@
       "mileage": "",
       "transmission": "Auto",
       "fuel": "Hybrid",
-      "detailCheckV2": false
+      "detailCheckV2": false,
+      "detailCheckV3": true
     },
     {
       "id": "dcd59b66720f",
@@ -404,7 +817,8 @@
       "mileage": "",
       "transmission": "Auto",
       "fuel": "Electric",
-      "detailCheckV2": false
+      "detailCheckV2": false,
+      "detailCheckV3": true
     },
     {
       "id": "23bf1b00b04d",
@@ -430,10 +844,10 @@
       "detailCheckV3": true,
       "image": "https://assets.carandclassic.com/uploads/new/37956166/137f41ea-e8e3-4e08-aadd-84e326bce64a.jpg?fit=crop&h=600&ixlib=php-4.1.0&q=85&w=800&s=3f65c1b0d9da8810781a078a92afc031",
       "flags": [],
-      "notes": "6d 5h 37m Wembdon 2005 Ford Thunderbird Anniversary Edition 3900cc \u00b7 Petrol \u00b7 39,265",
+      "notes": "6d 5h 01m Wembdon 2005 Ford Thunderbird Anniversary Edition 3900cc \u00b7 Petrol \u00b7 39,265",
       "url": "https://www.carandclassic.com/auctions/2005-ford-thunderbird-anniversary-edition-gZWxDn",
       "firstSeen": "2026-12-03T10:01:35.678334+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 5000
     },
@@ -442,7 +856,7 @@
       "fingerprint": "URL-45CE1774B73C",
       "vrm": "LHD-UK",
       "year": 2022,
-      "title": "advert 1 67 Porsche 911 4.0 992 GT3 Touring PDK Euro 6 2dr 4.0 992 GT3 Touring PDK",
+      "title": "Porsche 911 4.0 992 GT3 Touring PDK Euro 6 2dr 4.0 992 GT3 Touring PDK Euro 6 2dr OEM",
       "meta": "2022 \u00b7 Autotrader",
       "town": "UK Nationwide",
       "mileage": "11,000 mi",
@@ -470,7 +884,7 @@
       "notes": "advert 1/67 Porsche 911 4.0 992 GT3 Touring PDK Euro 6 2dr, 4.0 992 GT3 Touring PDK",
       "url": "https://www.autotrader.co.uk/car-details/202612028416124",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 139911
     },
@@ -479,7 +893,7 @@
       "fingerprint": "URL-C143E9442797",
       "vrm": "LHD-UK",
       "year": 2024,
-      "title": "advert 1 23 Jeep Wrangler 4.0 Sport TR2 Soft top 3dr Petrol Manual 4x4 (315 g km 174",
+      "title": "Jeep Wrangler 4.0 Sport TR2 Soft top 3dr Petrol Manual 4x4 (315 g km 174 bhp) 4.0",
       "meta": "2024 \u00b7 Autotrader",
       "town": "UK Nationwide",
       "mileage": "104,000 mi",
@@ -501,7 +915,7 @@
       "notes": "advert 1/23 Jeep Wrangler 4.0 Sport TR2 Soft top 3dr Petrol Manual 4x4 (315 g/km, 174",
       "url": "https://www.autotrader.co.uk/car-details/202611288300443",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 8000
     },
@@ -510,7 +924,7 @@
       "fingerprint": "URL-65E7C5FFB57B",
       "vrm": "LHD-UK",
       "year": 2018,
-      "title": "advert 1 24 Audi A4 2.0 TFSI 45 S line Saloon 4dr Petrol S Tronic quattro Euro 6 (s",
+      "title": "Audi A4 2.0 TFSI 45 S line Saloon 4dr Petrol S Tronic quattro Euro 6 (s s) (245 ps)",
       "meta": "2018 \u00b7 Autotrader",
       "town": "Bournemouth",
       "mileage": "78,000 mi",
@@ -532,7 +946,7 @@
       "notes": "advert 1/24 Audi A4 2.0 TFSI 45 S line Saloon 4dr Petrol S Tronic quattro Euro 6",
       "url": "https://www.autotrader.co.uk/car-details/202611248195895",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 13900
     },
@@ -541,7 +955,7 @@
       "fingerprint": "URL-5207034E4771",
       "vrm": "LHD-UK",
       "year": 2022,
-      "title": "advert 1 12 Citroen Ami 5.5kWh Auto 2dr 5.5kWh Auto 2dr 2 646 MILES 100% ELECTRIC 2",
+      "title": "Citroen Ami 5.5kWh Auto 2dr 5.5kWh Auto 2dr 2 646 MILES 100% ELECTRIC 2 641 miles",
       "meta": "2022 \u00b7 Autotrader",
       "town": "Bournemouth",
       "mileage": "2,646 mi",
@@ -563,7 +977,7 @@
       "notes": "advert 1/12 Citroen Ami 5.5kWh Auto 2dr (LHD), 5.5kWh Auto 2dr (LHD) 2,646 MILES",
       "url": "https://www.autotrader.co.uk/car-details/202611218110659",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 3995
     },
@@ -572,7 +986,7 @@
       "fingerprint": "URL-8B5173EE7A8A",
       "vrm": "LHD-UK",
       "year": 2012,
-      "title": "advert 1 42 Volvo XC60 2.4 D5 R Design Premium AWD Euro 5 (s s) 5dr 2.4 D5 R Design",
+      "title": "Volvo XC60 2.4 D5 R Design Premium AWD Euro 5 (s s) 5dr 2.4 D5 R Design Premium AWD",
       "meta": "2012 \u00b7 Autotrader",
       "town": "UK Nationwide",
       "mileage": "121,262 mi",
@@ -594,7 +1008,7 @@
       "notes": "advert 1/42 Volvo XC60 2.4 D5 R-Design Premium AWD Euro 5 (s/s) 5dr, 2.4 D5 R-Design",
       "url": "https://www.autotrader.co.uk/car-details/202611218109199",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 8995
     },
@@ -603,7 +1017,7 @@
       "fingerprint": "URL-3DD0E5DA0436",
       "vrm": "LHD-UK",
       "year": 2005,
-      "title": "advert 1 9 Ford Mustang 4.6 4.6 52 300 miles 2005 (05 reg) Dealer location Gloucester",
+      "title": "Ford Mustang 4.6 4.6 52 300 miles 2005 (05 reg) Dealer location Gloucester (76 miles",
       "meta": "2005 \u00b7 Autotrader",
       "town": "UK Nationwide",
       "mileage": "52,300 mi",
@@ -625,7 +1039,7 @@
       "notes": "advert 1/9 Ford Mustang 4.6, 4.6 52,300 miles 2005 (05 reg) Dealer location",
       "url": "https://www.autotrader.co.uk/car-details/202611218107674",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 16000
     },
@@ -634,7 +1048,7 @@
       "fingerprint": "URL-7CFC3316DDFE",
       "vrm": "LHD-UK",
       "year": 2006,
-      "title": "advert 1 10 Ariel Atom 2.0 2.0 22 000 miles 2006 (06 reg) Dealer location",
+      "title": "Ariel Atom 2.0 2.0 22 000 miles 2006 (06 reg) Dealer location Loughborough (90 miles",
       "meta": "2006 \u00b7 Autotrader",
       "town": "UK Nationwide",
       "mileage": "22,000 mi",
@@ -656,7 +1070,7 @@
       "notes": "advert 1/10 Ariel Atom 2.0, 2.0 22,000 miles 2006 (06 reg) Dealer location",
       "url": "https://www.autotrader.co.uk/car-details/202611218104693",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 23995
     },
@@ -665,7 +1079,7 @@
       "fingerprint": "URL-6C043E0892A0",
       "vrm": "LHD-UK",
       "year": 2014,
-      "title": "advert 1 10 Citroen Berlingo 1.6 HDi XTR Multispace MPV Euro 5 5dr 1.6 HDi XTR",
+      "title": "Citroen Berlingo 1.6 HDi XTR Multispace MPV Euro 5 5dr 1.6 HDi XTR Multispace MPV",
       "meta": "2014 \u00b7 Autotrader",
       "town": "Southampton",
       "mileage": "146,000 mi",
@@ -687,7 +1101,7 @@
       "notes": "advert 1/10 Citroen Berlingo 1.6 HDi XTR Multispace MPV Euro 5 5dr, 1.6 HDi XTR",
       "url": "https://www.autotrader.co.uk/car-details/202611208086302",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 2000
     },
@@ -696,7 +1110,7 @@
       "fingerprint": "URL-9CBB5DDE72AC",
       "vrm": "LHD-UK",
       "year": 2020,
-      "title": "advert 1 12 Mercedes Benz E Class 3.0 E53 MHEV EQ Boost AMG Cabriolet SpdS TCT",
+      "title": "Mercedes Benz E Class 3.0 E53 MHEV EQ Boost AMG Cabriolet SpdS TCT 4MATIC+ Euro 6 (s",
       "meta": "2020 \u00b7 Autotrader",
       "town": "UK Nationwide",
       "mileage": "84,000 mi",
@@ -718,7 +1132,7 @@
       "notes": "advert 1/12 Mercedes-Benz E Class 3.0 E53 MHEV EQ Boost AMG Cabriolet SpdS TCT",
       "url": "https://www.autotrader.co.uk/car-details/202611198040675",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 26000
     },
@@ -727,7 +1141,7 @@
       "fingerprint": "URL-3372A56BF400",
       "vrm": "LHD-UK",
       "year": 2016,
-      "title": "advert 1 20 BMW X3 2.0 20d SE SUV 5dr Diesel Auto xDrive Euro 6 (s s) (190 ps) 2.0",
+      "title": "BMW X3 2.0 20d SE SUV 5dr Diesel Auto xDrive Euro 6 (s s) (190 ps) 2.0 20d SE SUV 5dr",
       "meta": "2016 \u00b7 Autotrader",
       "town": "UK Nationwide",
       "mileage": "81,500 mi",
@@ -749,7 +1163,7 @@
       "notes": "advert 1/20 BMW X3 2.0 20d SE SUV 5dr Diesel Auto xDrive Euro 6 (s/s) (190 ps) - LHD",
       "url": "https://www.autotrader.co.uk/car-details/202611167945854",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 17999
     },
@@ -758,7 +1172,7 @@
       "fingerprint": "URL-3082749E937E",
       "vrm": "LHD-UK",
       "year": 2026,
-      "title": "advert 1 18 Ford Bronco OUTER BANKS 60TH ANNIVERSARY 2.7 OUTER BANKS 60TH ANNIVERSARY",
+      "title": "Ford Bronco OUTER BANKS 60TH ANNIVERSARY 2.7 OUTER BANKS 60TH ANNIVERSARY 2.7 MORE",
       "meta": "2026 \u00b7 Autotrader",
       "town": "Derby",
       "mileage": "",
@@ -780,7 +1194,7 @@
       "notes": "advert 1/18 Ford Bronco OUTER BANKS 60TH ANNIVERSARY 2.7, OUTER BANKS 60TH",
       "url": "https://www.autotrader.co.uk/car-details/202611167944977",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 76430
     },
@@ -789,7 +1203,7 @@
       "fingerprint": "URL-3AA64CEE1124",
       "vrm": "LHD-UK",
       "year": 2010,
-      "title": "advert 1 9 Hummer H3 3.7 V6 SE SUV 5dr Petrol Automatic (346 g km 244 bhp) 3.7 V6 SE",
+      "title": "Hummer H3 3.7 V6 SE SUV 5dr Petrol Automatic (346 g km 244 bhp) 3.7 V6 SE SUV 5dr",
       "meta": "2010 \u00b7 Autotrader",
       "town": "UK Nationwide",
       "mileage": "53,964 mi",
@@ -811,7 +1225,7 @@
       "notes": "advert 1/9 Hummer H3 3.7 V6 SE SUV 5dr Petrol Automatic (346 g/km, 244 bhp), 3.7 V6",
       "url": "https://www.autotrader.co.uk/car-details/202611167944903",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 15200
     },
@@ -820,7 +1234,7 @@
       "fingerprint": "URL-ED050594CF8A",
       "vrm": "LHD-UK",
       "year": 2006,
-      "title": "advert 1 50 Chevrolet Astro STARCRAFT 4.3 STARCRAFT 4.3 stunning Chevrolet GMC 51 000",
+      "title": "Chevrolet Astro STARCRAFT 4.3 STARCRAFT 4.3 stunning Chevrolet GMC 51 000 miles 2006",
       "meta": "2006 \u00b7 Autotrader",
       "town": "UK Nationwide",
       "mileage": "51,000 mi",
@@ -842,7 +1256,7 @@
       "notes": "advert 1/50 Chevrolet Astro STARCRAFT 4.3, STARCRAFT 4.3 stunning Chevrolet GMC",
       "url": "https://www.autotrader.co.uk/car-details/202611147914621",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 6750
     },
@@ -851,7 +1265,7 @@
       "fingerprint": "URL-7FD796B8B82D",
       "vrm": "LHD-UK",
       "year": 2014,
-      "title": "advert 1 22 Ford Mustang 3.7 3.7 53 000 miles 2014 (63 reg) Dealer location Epping",
+      "title": "Ford Mustang 3.7 3.7 53 000 miles 2014 (63 reg) Dealer location Epping (28 miles",
       "meta": "2014 \u00b7 Autotrader",
       "town": "UK Nationwide",
       "mileage": "53,000 mi",
@@ -873,7 +1287,7 @@
       "notes": "advert 1/22 Ford Mustang 3.7, 3.7 53,000 miles 2014 (63 reg) Dealer location Epping",
       "url": "https://www.autotrader.co.uk/car-details/202611147903134",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 16995
     },
@@ -882,7 +1296,7 @@
       "fingerprint": "URL-3F0B7046F2B5",
       "vrm": "LHD-UK",
       "year": 2013,
-      "title": "advert 1 52 Volkswagen Caravelle 2.0 BiTDI Executive DSG 4Motion Euro 5 5dr 2.0 BiTDI",
+      "title": "Volkswagen Caravelle 2.0 BiTDI Executive DSG 4Motion Euro 5 5dr 2.0 BiTDI Executive",
       "meta": "2013 \u00b7 Autotrader",
       "town": "UK Nationwide",
       "mileage": "85,000 mi",
@@ -904,7 +1318,7 @@
       "notes": "advert 1/52 Volkswagen Caravelle 2.0 BiTDI Executive DSG 4Motion Euro 5 5dr, 2.0",
       "url": "https://www.autotrader.co.uk/car-details/202611137890998",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 26800
     },
@@ -913,7 +1327,7 @@
       "fingerprint": "URL-1148EBAD3F61",
       "vrm": "LHD-UK",
       "year": 2014,
-      "title": "advert 1 17 Porsche 911 3.8 991 GT3 Coupe 2dr Petrol PDK Euro 6 (475 ps) 3.8 991 GT3",
+      "title": "Porsche 911 3.8 991 GT3 Coupe 2dr Petrol PDK Euro 6 (475 ps) 3.8 991 GT3 Coupe 2dr",
       "meta": "2014 \u00b7 Autotrader",
       "town": "London",
       "mileage": "29,059 mi",
@@ -935,7 +1349,7 @@
       "notes": "advert 1/17 Porsche 911 3.8 991 GT3 Coupe 2dr Petrol PDK Euro 6 (475 ps), 3.8 991 GT3",
       "url": "https://www.autotrader.co.uk/car-details/202611067678104",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 94450
     },
@@ -966,7 +1380,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Auto",
-      "fuel": "Electric"
+      "fuel": "Electric",
+      "detailCheckV3": true
     },
     {
       "id": "298dedf12ef8",
@@ -995,7 +1410,8 @@
       "mileageNum": 1482,
       "mileage": "1,482 mi",
       "transmission": "Auto",
-      "fuel": "Electric"
+      "fuel": "Electric",
+      "detailCheckV3": true
     },
     {
       "id": "6d5a7c73b2ab",
@@ -1024,7 +1440,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Auto",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "382ed43a8808",
@@ -1053,7 +1470,8 @@
       "mileageNum": 57000,
       "mileage": "57,000 mi",
       "transmission": "Auto",
-      "fuel": "Electric"
+      "fuel": "Electric",
+      "detailCheckV3": true
     },
     {
       "id": "d305572efdc3",
@@ -1082,7 +1500,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "ce8ce7ff2016",
@@ -1111,7 +1530,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Auto",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "ae93445681a5",
@@ -1140,7 +1560,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Auto",
-      "fuel": ""
+      "fuel": "",
+      "detailCheckV3": true
     },
     {
       "id": "c8e0da7c1c1e",
@@ -1169,7 +1590,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Auto",
-      "fuel": "Diesel"
+      "fuel": "Diesel",
+      "detailCheckV3": true
     },
     {
       "id": "4565104bad86",
@@ -1198,7 +1620,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "",
-      "fuel": ""
+      "fuel": "",
+      "detailCheckV3": true
     },
     {
       "id": "7bb703721679",
@@ -1227,7 +1650,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Auto",
-      "fuel": ""
+      "fuel": "",
+      "detailCheckV3": true
     },
     {
       "id": "a1128de41c0f",
@@ -1256,7 +1680,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Auto",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "6680ce5f65b3",
@@ -1285,7 +1710,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Auto",
-      "fuel": ""
+      "fuel": "",
+      "detailCheckV3": true
     },
     {
       "id": "9fb0117e96ef",
@@ -1314,7 +1740,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Auto",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "481e41d6272f",
@@ -1343,7 +1770,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Auto",
-      "fuel": ""
+      "fuel": "",
+      "detailCheckV3": true
     },
     {
       "id": "801a9de918a6",
@@ -1372,7 +1800,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Auto",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "619745c3c73a",
@@ -1401,7 +1830,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Manual",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "38238005e373",
@@ -1430,7 +1860,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Auto",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "a02e509e4bee",
@@ -1459,7 +1890,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Auto",
-      "fuel": ""
+      "fuel": "",
+      "detailCheckV3": true
     },
     {
       "id": "f724476b649b",
@@ -1494,7 +1926,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "7e04728a23c3",
@@ -1529,7 +1962,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "",
-      "fuel": ""
+      "fuel": "",
+      "detailCheckV3": true
     },
     {
       "id": "984134c1d688",
@@ -1558,7 +1992,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "9543d48a001b",
@@ -1587,7 +2022,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Manual",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "32877fcf13c6",
@@ -1622,7 +2058,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "",
-      "fuel": ""
+      "fuel": "",
+      "detailCheckV3": true
     },
     {
       "id": "cafa2a3f703c",
@@ -1651,7 +2088,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "",
-      "fuel": ""
+      "fuel": "",
+      "detailCheckV3": true
     },
     {
       "id": "e79d98b537d0",
@@ -1680,7 +2118,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Auto",
-      "fuel": "Electric"
+      "fuel": "Electric",
+      "detailCheckV3": true
     },
     {
       "id": "e367034a7fd0",
@@ -1709,7 +2148,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Auto",
-      "fuel": ""
+      "fuel": "",
+      "detailCheckV3": true
     },
     {
       "id": "c8a23098bec4",
@@ -1738,7 +2178,8 @@
       "mileageNum": 42000,
       "mileage": "42,000 mi",
       "transmission": "",
-      "fuel": ""
+      "fuel": "",
+      "detailCheckV3": true
     },
     {
       "id": "9a9c67d12d58",
@@ -1767,7 +2208,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Auto",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "4409cf4fd433",
@@ -1796,7 +2238,8 @@
       "mileageNum": 70000,
       "mileage": "70,000 mi",
       "transmission": "Auto",
-      "fuel": ""
+      "fuel": "",
+      "detailCheckV3": true
     },
     {
       "id": "9cac52002857",
@@ -1825,7 +2268,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "",
-      "fuel": ""
+      "fuel": "",
+      "detailCheckV3": true
     },
     {
       "id": "487692882db6",
@@ -1854,7 +2298,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Auto",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "e0081a61b6e3",
@@ -1883,7 +2328,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "",
-      "fuel": ""
+      "fuel": "",
+      "detailCheckV3": true
     },
     {
       "id": "13573cd91038",
@@ -1912,7 +2358,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Auto",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "dd303e51f123",
@@ -1941,7 +2388,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "",
-      "fuel": ""
+      "fuel": "",
+      "detailCheckV3": true
     },
     {
       "id": "680f2ac8da9c",
@@ -1970,7 +2418,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Auto",
-      "fuel": ""
+      "fuel": "",
+      "detailCheckV3": true
     },
     {
       "id": "85740fb8519b",
@@ -1999,7 +2448,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "8d49d3cf631b",
@@ -2028,7 +2478,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "",
-      "fuel": "Diesel"
+      "fuel": "Diesel",
+      "detailCheckV3": true
     },
     {
       "id": "90a0864d43b1",
@@ -2057,7 +2508,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Auto",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "57fb8d404643",
@@ -2086,7 +2538,8 @@
       "mileageNum": 30676,
       "mileage": "30,676 mi",
       "transmission": "",
-      "fuel": ""
+      "fuel": "",
+      "detailCheckV3": true
     },
     {
       "id": "b2cd2a9c688d",
@@ -2115,7 +2568,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Auto",
-      "fuel": "Electric"
+      "fuel": "Electric",
+      "detailCheckV3": true
     },
     {
       "id": "d7a8c888129b",
@@ -2144,7 +2598,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Auto",
-      "fuel": ""
+      "fuel": "",
+      "detailCheckV3": true
     },
     {
       "id": "8529433182a7",
@@ -2173,7 +2628,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Manual",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "5a6a9ce9de44",
@@ -2202,7 +2658,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "",
-      "fuel": "Diesel"
+      "fuel": "Diesel",
+      "detailCheckV3": true
     },
     {
       "id": "4ebab8294971",
@@ -2231,7 +2688,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "fef9c0f66cd6",
@@ -2260,7 +2718,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "5787491926a9",
@@ -2289,7 +2748,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Auto",
-      "fuel": ""
+      "fuel": "",
+      "detailCheckV3": true
     },
     {
       "id": "5bf69c46fbdd",
@@ -2318,7 +2778,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Auto",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "e35138bb67f4",
@@ -2347,7 +2808,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "37744af9913f",
@@ -2376,7 +2838,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "0526a6307ada",
@@ -2405,7 +2868,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Auto",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "a673f9dac09c",
@@ -2431,10 +2895,10 @@
       "detailCheckV3": true,
       "image": "https://img.gumtree.com/ePR8PyKf84wPHx7_RYmEag/b001405584f4416091_ed434ff790fa/86",
       "flags": [],
-      "notes": "Lhd vw golf v",
+      "notes": "1/ 6 Lhd vw golf v",
       "url": "https://www.gumtree.com/p/volkswagen/lhd-vw-golf-v/1802751085",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 2750
     },
@@ -2462,10 +2926,10 @@
       "detailCheckV3": true,
       "image": "https://img.gumtree.com/ePR8PyKf84wPHx7_RYmEag/32f3300ba07d4afdb2_1999f9a29bc4/86",
       "flags": [],
-      "notes": "2015 (64) \u2022 LHD \u2022 VW MULTIVAN 2.0 TSI Auto UK REG \u2022 Left hand drive",
+      "notes": "1/ 12 2015 (64) \u2022 LHD \u2022 VW MULTIVAN 2.0 TSI Auto UK REG \u2022 Left hand drive",
       "url": "https://www.gumtree.com/p/volkswagen/2015-64-lhd-vw-multivan-2.0-tsi-auto-uk-reg-left-hand-drive-caravelle-transporter-/1804894714",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 29995
     },
@@ -2490,13 +2954,13 @@
       ],
       "sellerType": "private",
       "sellerVerified": true,
-      "detailCheckV2": false,
+      "detailCheckV3": true,
       "image": "https://i.ebayimg.com/images/g/IewAAeSw0~5rC~wp/s-l500.webp",
       "flags": [],
       "notes": "2017 LHD MERCEDES E220 D, 2.0, DIESEL, AUTO, ESTATE - LEFT HAND DRIVE ORIGINAL LHD",
       "url": "https://www.ebay.co.uk/itm/287767123312",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-03T11:18:20.873203+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 12500
     },
@@ -2521,13 +2985,13 @@
       ],
       "sellerType": "private",
       "sellerVerified": true,
-      "detailCheckV3": false,
+      "detailCheckV3": true,
       "image": "https://i.ebayimg.com/images/g/MBIAAeSwAkVrAz9C/s-l500.webp",
       "flags": [],
       "notes": "BMW X5, 2.0 PETROL / HYBRID, 2017 LHD BMW X5, 2.0 PETRPLUG IN, LEFT-HAND-DRIVE",
       "url": "https://www.ebay.co.uk/itm/287750163271",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-03T12:09:17.676056+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 14500
     },
@@ -2552,13 +3016,13 @@
       ],
       "sellerType": "private",
       "sellerVerified": true,
-      "detailCheckV3": false,
+      "detailCheckV3": true,
       "image": "https://i.ebayimg.com/images/g/62sAAeSwxVVrAzAM/s-l500.webp",
       "flags": [],
       "notes": "2012 Jeep Wrangler JK ARCTIC EDITION 3.6 V6 Automatic LHD Import Left Hand Drive LHD",
       "url": "https://www.ebay.co.uk/itm/860194915626",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-03T12:09:17.676056+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 9995
     },
@@ -2590,7 +3054,8 @@
       "mileage": "",
       "transmission": "Auto",
       "fuel": "Diesel",
-      "detailCheckV2": false
+      "detailCheckV2": false,
+      "detailCheckV3": true
     },
     {
       "id": "a3c9a06653d8",
@@ -2620,7 +3085,8 @@
       "mileage": "147,000 km",
       "transmission": "",
       "fuel": "Petrol",
-      "detailCheckV2": false
+      "detailCheckV2": false,
+      "detailCheckV3": true
     },
     {
       "id": "5ccb879d624f",
@@ -2649,7 +3115,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Auto",
-      "fuel": "Electric"
+      "fuel": "Electric",
+      "detailCheckV3": true
     },
     {
       "id": "e50101071200",
@@ -2678,7 +3145,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "c4e269b79f83",
@@ -2707,7 +3175,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "4c3048efd6f2",
@@ -2736,7 +3205,8 @@
       "mileageNum": 43477,
       "mileage": "43,477 km",
       "transmission": "Auto",
-      "fuel": "Hybrid"
+      "fuel": "Hybrid",
+      "detailCheckV3": true
     },
     {
       "id": "dea906f593b9",
@@ -2765,7 +3235,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "",
-      "fuel": "Diesel"
+      "fuel": "Diesel",
+      "detailCheckV3": true
     },
     {
       "id": "ed891052fb0a",
@@ -2794,7 +3265,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "98cad087cd6e",
@@ -2817,13 +3289,13 @@
       ],
       "sellerType": "private",
       "sellerVerified": true,
-      "detailCheckV2": false,
+      "detailCheckV3": true,
       "image": "https://i.ebayimg.com/images/g/cokAAeSw~G1rELMW/s-l500.webp",
       "flags": [],
       "notes": "2014 Mercedes-Benz GL Class 550 4WD 7 SEATER LEFT HAND DRIVE SUV Petrol Automati",
       "url": "https://www.ebay.co.uk/itm/800995207083",
       "firstSeen": "2026-12-03T09:23:22.468339+00:00",
-      "lastSeen": "2026-12-03T11:18:20.873203+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 17495
     },
@@ -2848,13 +3320,13 @@
       ],
       "sellerType": "private",
       "sellerVerified": true,
-      "detailCheckV2": false,
+      "detailCheckV3": true,
       "image": "https://i.ebayimg.com/images/g/5eEAAeSweFhrD2qb/s-l500.webp",
       "flags": [],
       "notes": "2013 Ford Edge LEFT HAND DRIVE Mpv PETROL Automatic LEFT HAND DRIVE 09 FORD EDGE 3.5",
       "url": "https://www.ebay.co.uk/itm/860195285078",
       "firstSeen": "2026-12-03T09:23:22.468339+00:00",
-      "lastSeen": "2026-12-03T11:18:20.873203+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 3999
     },
@@ -2885,7 +3357,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Manual",
-      "fuel": ""
+      "fuel": "",
+      "detailCheckV3": true
     },
     {
       "id": "a47ecfdb981f",
@@ -2914,7 +3387,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Auto",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "b0f7af7d348f",
@@ -2943,7 +3417,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Auto",
-      "fuel": ""
+      "fuel": "",
+      "detailCheckV3": true
     },
     {
       "id": "e299b930474a",
@@ -2978,7 +3453,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Manual",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "9c2304228c05",
@@ -3007,7 +3483,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Auto",
-      "fuel": ""
+      "fuel": "",
+      "detailCheckV3": true
     },
     {
       "id": "7b4b56240bc2",
@@ -3036,7 +3513,7 @@
       "notes": "For Sale For Sale Left hand drive Nissan X-trail 2005 T30 facelift, Manual, D Left",
       "url": "https://www.preloved.co.uk/adverts/show/118226291/left-hand-drive-nissan-x-trail-2005-t30-facelift-manual-d",
       "firstSeen": "2026-12-03T09:23:22.468339+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 4000
     },
@@ -3067,7 +3544,7 @@
       "notes": "2017 FORD FOCUS RS 2017 SABRE 400 BHP HPI CLEAR FSH SUPERB CONDITION 2017 Hatchback",
       "url": "https://www.pistonheads.com/buy/listing/21434218",
       "firstSeen": "2026-12-03T09:23:22.468339+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 23000
     },
@@ -3076,7 +3553,7 @@
       "fingerprint": "URL-FCF2172D3F63",
       "vrm": "LHD-UK",
       "year": 2013,
-      "title": "2013 PORSCHE BOXSTER (981) 24V S manual 2013 Convertible 72 500 miles 3.4L 315BHP",
+      "title": "2013 PORSCHE BOXSTER (981) 24V S manual 2013 Convertible 72 500 miles 3.4L 315 BHP",
       "meta": "2013 \u00b7 PistonHeads",
       "town": "Leeds",
       "mileage": "72,500 mi",
@@ -3095,10 +3572,10 @@
       "detailCheckV3": true,
       "image": "https://img.pistonheads.com/processed-advert-images/21434219/d782898f-eed7-46f8-8067-7229a97703c2-20261003_161609.jpg",
       "flags": [],
-      "notes": "2013 PORSCHE BOXSTER (981) 24V S manual 2013 Convertible 72,500 miles 3.4L 315BHP",
+      "notes": "2013 PORSCHE BOXSTER (981) 24V S manual 2013 Convertible 72,500 miles 3.4L 315 BHP",
       "url": "https://www.pistonheads.com/buy/listing/21434219",
       "firstSeen": "2026-12-03T09:23:22.468339+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 27950
     },
@@ -3129,7 +3606,7 @@
       "notes": "2010 Honda Civic Type R (FD2) 2010 Saloon 65,500 miles 2.0L 225 BHP Manual Petrol",
       "url": "https://www.pistonheads.com/buy/listing/21279829",
       "firstSeen": "2026-12-03T09:23:22.468339+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 21000
     },
@@ -3160,7 +3637,7 @@
       "notes": "2014 MINI (R56) JOHN COOPER WORKS, AMD Stage 2, N18 2014 Hatchback 68,445 miles 1.6L",
       "url": "https://www.pistonheads.com/buy/listing/21391518",
       "firstSeen": "2026-12-03T09:23:22.468339+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 6995
     },
@@ -3191,7 +3668,7 @@
       "notes": "2015 BMW 4 SERIES (F8X) M4 2015 Coupe 48,500 miles 3.0L 425 BHP Auto Petrol Hull",
       "url": "https://www.pistonheads.com/buy/listing/21426709",
       "firstSeen": "2026-12-03T09:23:22.468339+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 29000
     },
@@ -3222,7 +3699,7 @@
       "notes": "2020 BMW 1 SERIES (F40) M135I XDRIVE 2020 Hatchback 32,000 miles 2.0L 302 BHP Auto",
       "url": "https://www.pistonheads.com/buy/listing/21426706",
       "firstSeen": "2026-12-03T09:23:22.468339+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 20495
     },
@@ -3253,7 +3730,7 @@
       "notes": "2012 FORD FOCUS (C346) ST-3 - Estate 2012 Estate 96,000 miles 2.0L 247 BHP Manual",
       "url": "https://www.pistonheads.com/buy/listing/21426695",
       "firstSeen": "2026-12-03T09:23:22.468339+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 6450
     },
@@ -3284,7 +3761,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Auto",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "809a004e3b7a",
@@ -3313,7 +3791,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "",
-      "fuel": ""
+      "fuel": "",
+      "detailCheckV3": true
     },
     {
       "id": "47faa0927685",
@@ -3342,7 +3821,8 @@
       "mileageNum": 66850,
       "mileage": "66,850 mi",
       "transmission": "",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "666a0cbf43ad",
@@ -3365,13 +3845,13 @@
       ],
       "sellerType": "private",
       "sellerVerified": true,
-      "detailCheckV2": false,
+      "detailCheckV3": true,
       "image": "https://i.ebayimg.com/images/g/RQsAAeSw49lrB1cd/s-l500.webp",
       "flags": [],
       "notes": "2009 Peugeot 207 LHD left hand drive 20k miles Pre-owned Classified Ad Free",
       "url": "https://www.ebay.co.uk/itm/227632314560",
       "firstSeen": "2026-12-03T09:06:27.545284+00:00",
-      "lastSeen": "2026-12-03T11:18:20.873203+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 2495
     },
@@ -3396,13 +3876,13 @@
       ],
       "sellerType": "private",
       "sellerVerified": true,
-      "detailCheckV3": false,
+      "detailCheckV3": true,
       "image": "https://i.ebayimg.com/images/g/BHUAAeSwGlVrBD6y/s-l500.webp",
       "flags": [],
       "notes": "BMW 750i Left Hand Petrol Auto LEFT HAND DRIVE 2011 Pre-owned Classified Ad with Best",
       "url": "https://www.ebay.co.uk/itm/307297339115",
       "firstSeen": "2026-12-03T09:06:27.545284+00:00",
-      "lastSeen": "2026-12-03T12:09:17.676056+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 10995
     },
@@ -3427,7 +3907,7 @@
       ],
       "sellerType": "private",
       "sellerVerified": true,
-      "detailCheckV3": false,
+      "detailCheckV3": true,
       "image": "https://i.ebayimg.com/images/g/QPsAAeSwIQFrAiBE/s-l500.webp",
       "flags": [
         {
@@ -3439,7 +3919,7 @@
       "notes": "2020 McLaren 720S 4.0T V8 COUPE 2dr Petrol SSG LHD (720 ps) LHD/GERMAN REGISTRATION",
       "url": "https://www.ebay.co.uk/itm/168878709079",
       "firstSeen": "2026-12-03T09:06:27.545284+00:00",
-      "lastSeen": "2026-12-03T12:09:17.676056+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 159995
     },
@@ -3464,7 +3944,7 @@
       ],
       "sellerType": "private",
       "sellerVerified": true,
-      "detailCheckV3": false,
+      "detailCheckV3": true,
       "image": "https://i.ebayimg.com/images/g/Jn8AAeSwBIxrAhiA/s-l500.webp",
       "flags": [
         {
@@ -3476,7 +3956,7 @@
       "notes": "2023 Lamborghini Urus S 4.0 V8 BiTurbo LHD TOP SPEC LHD/60th ANNIVERSARY EDITION/ EU",
       "url": "https://www.ebay.co.uk/itm/168878679881",
       "firstSeen": "2026-12-03T09:06:27.545284+00:00",
-      "lastSeen": "2026-12-03T12:09:17.676056+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 199995
     },
@@ -3501,13 +3981,13 @@
       ],
       "sellerType": "private",
       "sellerVerified": true,
-      "detailCheckV3": false,
+      "detailCheckV3": true,
       "image": "https://i.ebayimg.com/images/g/VsoAAeSwS0trAcFX/s-l500.webp",
       "flags": [],
       "notes": "VW Golf 2.0 TDI Left Hand Drive LHD Pre-owned Classified Ad with Best Offer Free",
       "url": "https://www.ebay.co.uk/itm/128223179926",
       "firstSeen": "2026-12-03T09:06:27.545284+00:00",
-      "lastSeen": "2026-12-03T12:09:17.676056+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 8000
     },
@@ -3532,13 +4012,13 @@
       ],
       "sellerType": "private",
       "sellerVerified": true,
-      "detailCheckV3": false,
+      "detailCheckV3": true,
       "image": "https://i.ebayimg.com/images/g/JjAAAeSwBBxrAYql/s-l500.webp",
       "flags": [],
       "notes": "NEW LOW PRICE 2023 Mercedes-Benz V Class Marco Polo V250d Marco Polo G-Tronic LHD",
       "url": "https://www.ebay.co.uk/itm/147691136484",
       "firstSeen": "2026-12-03T09:06:27.545284+00:00",
-      "lastSeen": "2026-12-03T12:09:17.676056+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 49950
     },
@@ -3563,13 +4043,13 @@
       ],
       "sellerType": "private",
       "sellerVerified": true,
-      "detailCheckV3": false,
+      "detailCheckV3": true,
       "image": "https://i.ebayimg.com/images/g/tFIAAeSw4m5rAN7~/s-l500.webp",
       "flags": [],
       "notes": "2014 MERCEDES E300 3.5 PETROL AMG LINE 4 MATIC LEFT HAND DRIVE LOW MILEAGE Pre-owned",
       "url": "https://www.ebay.co.uk/itm/920192697012",
       "firstSeen": "2026-12-03T09:06:27.545284+00:00",
-      "lastSeen": "2026-12-03T12:09:17.676056+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 14750
     },
@@ -3594,13 +4074,13 @@
       ],
       "sellerType": "private",
       "sellerVerified": true,
-      "detailCheckV2": false,
+      "detailCheckV3": true,
       "image": "https://i.ebayimg.com/images/g/x6QAAeSw0w9rAFKW/s-l500.webp",
       "flags": [],
       "notes": "Car for Sale - Left Hand Drive - Jeep Gladiator 3.6L RUBICON Pre-owned Classified Ad",
       "url": "https://www.ebay.co.uk/itm/840149454780",
       "firstSeen": "2026-12-03T09:06:27.545284+00:00",
-      "lastSeen": "2026-12-03T11:18:20.873203+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 39999
     },
@@ -3631,7 +4111,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Auto",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "e18a20e6f836",
@@ -3660,7 +4141,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "",
-      "fuel": ""
+      "fuel": "",
+      "detailCheckV3": true
     },
     {
       "id": "5ea6da6e733e",
@@ -3689,7 +4171,8 @@
       "mileageNum": 93339,
       "mileage": "93,339 mi",
       "transmission": "Manual",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "8703b8676d9b",
@@ -3718,7 +4201,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Auto",
-      "fuel": ""
+      "fuel": "",
+      "detailCheckV3": true
     },
     {
       "id": "5170c7f9f66d",
@@ -3747,7 +4231,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Auto",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "23d389dac33e",
@@ -3776,7 +4261,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "6cc29ba4612e",
@@ -3805,7 +4291,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Auto",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "3f6f1469ad13",
@@ -3834,7 +4321,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "",
-      "fuel": ""
+      "fuel": "",
+      "detailCheckV3": true
     },
     {
       "id": "1a40f8bae4ac",
@@ -3863,7 +4351,8 @@
       "mileageNum": 62000,
       "mileage": "62,000 mi",
       "transmission": "Manual",
-      "fuel": ""
+      "fuel": "",
+      "detailCheckV3": true
     },
     {
       "id": "dbc713250dcc",
@@ -3898,7 +4387,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Auto",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "0e83ad45d901",
@@ -3927,7 +4417,7 @@
       "notes": "For Sale For Sale Left hand drive Ford Explorer XLT 2006 Auto Petrol LHD Left hand",
       "url": "https://www.preloved.co.uk/adverts/show/117329058/left-hand-drive-ford-explorer-xlt-2006-auto-petrol-lhd",
       "firstSeen": "2026-12-03T09:06:27.545284+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 7000
     },
@@ -3958,7 +4448,7 @@
       "notes": "For Sale For Sale Left hand drive LHD EU VW Polo 2009 Left hand drive LHD EU VW Polo",
       "url": "https://www.preloved.co.uk/adverts/show/123103236/left-hand-drive-lhd-eu-vw-polo-2009",
       "firstSeen": "2026-12-03T09:06:27.545284+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 3000
     },
@@ -3989,7 +4479,7 @@
       "notes": "For Sale For Sale Left hand drive Nissan Cabstar 2009 Refrigerated truck 3.5 t Left",
       "url": "https://www.preloved.co.uk/adverts/show/121057536/left-hand-drive-nissan-cabstar-2009-refrigerated-truck-35-t",
       "firstSeen": "2026-12-03T09:06:27.545284+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 5000
     },
@@ -4170,7 +4660,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Manual",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "631eb8ac1cb5",
@@ -4199,7 +4690,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Auto",
-      "fuel": "Petrol"
+      "fuel": "Petrol",
+      "detailCheckV3": true
     },
     {
       "id": "6ef0c7e9dcbb",
@@ -4228,7 +4720,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "Manual",
-      "fuel": "Diesel"
+      "fuel": "Diesel",
+      "detailCheckV3": true
     },
     {
       "id": "0e34f610c7cc",
@@ -4257,7 +4750,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "",
-      "fuel": "Diesel"
+      "fuel": "Diesel",
+      "detailCheckV3": true
     },
     {
       "id": "fecb81fdc10d",
@@ -4286,7 +4780,8 @@
       "mileageNum": 0,
       "mileage": "",
       "transmission": "",
-      "fuel": ""
+      "fuel": "",
+      "detailCheckV3": true
     },
     {
       "id": "8c2eb9e92ee0",
@@ -4312,10 +4807,10 @@
       "detailCheckV3": true,
       "image": "https://img.gumtree.com/ePR8PyKf84wPHx7_RYmEag/7e6fdda487834878b8_8c4fde4080e3/86",
       "flags": [],
-      "notes": "Mazda, 2017, Auto 2500 (cc) Left-Hand Drive (LHD) - SWAP",
+      "notes": "1/ 19 Mazda, 2017, Auto 2500 (cc) Left-Hand Drive (LHD) - SWAP",
       "url": "https://www.gumtree.com/p/mazda/mazda-2017-auto-2500-cc-left-hand-drive-lhd-swap/1801078641",
       "firstSeen": "2026-12-02T22:11:03.782662+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 9500
     },
@@ -4343,10 +4838,10 @@
       "detailCheckV3": true,
       "image": "https://img.gumtree.com/ePR8PyKf84wPHx7_RYmEag/dcb66ce143084816be_99add0572d53/86",
       "flags": [],
-      "notes": "LHD Audi S5 3.0 Tfsi Quattro",
+      "notes": "1/ 9 LHD Audi S5 3.0 Tfsi Quattro",
       "url": "https://www.gumtree.com/p/audi/lhd-audi-s5-3.0-tfsi-quattro-/1805201298",
       "firstSeen": "2026-12-02T22:11:03.782662+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 12000
     },
@@ -4377,7 +4872,7 @@
       "notes": "Featured 1/ 18 2014 BMW X5 xDrive50i M Sport - 4.4 Twin-Turbo V8 - Left Hand Drive",
       "url": "https://www.gumtree.com/p/bmw/2014-bmw-x5-xdrive50i-m-sport-4.4-twin-turbo-v8-left-hand-drive-7-seats-huge-spec/1805359251",
       "firstSeen": "2026-12-02T22:11:03.782662+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 15995
     },
@@ -4405,10 +4900,10 @@
       "detailCheckV3": true,
       "image": "https://img.gumtree.com/ePR8PyKf84wPHx7_RYmEag/533c4384-390c-47c1-8829-85b59b9c8e00/86",
       "flags": [],
-      "notes": "Lhd/left Hand Drive Hyundai, Santa-fe 2005,ac,leather,cruise,clean Jeep",
+      "notes": "1/ 13 Lhd/left Hand Drive Hyundai, Santa-fe 2005,ac,leather,cruise,clean Jeep",
       "url": "https://www.gumtree.com/p/hyundai/lhd-left-hand-drive-hyundai-santa-fe-2005-ac-leather-cruise-clean-jeep/1380291624",
       "firstSeen": "2026-12-02T22:11:03.782662+00:00",
-      "lastSeen": "2026-12-03T12:17:43.035498+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 3300
     },
@@ -4433,13 +4928,13 @@
       ],
       "sellerType": "private",
       "sellerVerified": true,
-      "detailCheckV2": false,
+      "detailCheckV3": true,
       "image": "https://i.ebayimg.com/images/g/d~kAAeSw4MNrDbH5/s-l500.webp",
       "flags": [],
       "notes": "Toyota RAV4 2025 LHD AWD 2.5 Petrol 4WD Automatic Panorama Pre-owned or Best Offer",
       "url": "https://www.ebay.co.uk/itm/168896330592",
       "firstSeen": "2026-12-02T22:11:03.782662+00:00",
-      "lastSeen": "2026-12-03T11:18:20.873203+00:00",
+      "lastSeen": "2026-12-03T12:53:10.349083+00:00",
       "alerted": true,
       "lastAlertedPrice": 29000
     }
