@@ -72,33 +72,25 @@ def extract_img(box, base):
             return src
     return ""
 
-def get_html(url, js=True, proxy=True, wait=0, gb=False):
+def get_html(url, js=True, proxy=True, wait=0, gb=False, timeout=35):
     if not KEY:
-        return requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=30).text
+        return requests.get(url, headers={"User-Agent": "Mozilla/5.0"}, timeout=timeout).text
     p = {"url": url, "apikey": KEY}
     if js: p["js_render"] = "true"
     if wait: p["wait"] = str(wait)
     if proxy: p["premium_proxy"] = "true"
     if gb: p["proxy_country"] = "gb"
-    for attempt in range(2):
-        try:
-            r = requests.get("https://api.zenrows.com/v1/", params=p, timeout=60)
-            r.raise_for_status()
-            return r.text
-        except (requests.exceptions.ReadTimeout, requests.exceptions.ConnectionError):
-            if attempt == 0:
-                time.sleep(2)
-                continue
-            raise
+    r = requests.get("https://api.zenrows.com/v1/", params=p, timeout=timeout)
+    r.raise_for_status()
+    return r.text
 
 def verify_detail_seller(item):
     site = (item.get("platforms") or [""])[0]
-    if site == "Autotrader":
+    # Autotrader & eBay Motors already enforce URL-level private filters + card-level dealer regex
+    if site in ("Autotrader", "eBay Motors"):
         return True
-    time.sleep(1.2)
     try:
-        # ZenRows requires js_render=true on protected domains like eBay & Gumtree
-        html = get_html(item["url"], js=True, proxy=True, wait=(1200 if site == "Gumtree" else 0), gb=(site != "eBay Motors"))
+        html = get_html(item["url"], js=True, proxy=True, wait=1000, gb=True, timeout=28)
         soup = BeautifulSoup(html, "lxml")
         for tag in soup(["script", "style", "footer", "nav"]):
             tag.decompose()
@@ -169,7 +161,7 @@ def make_item(site, title, full_txt, ask, url, now_iso, image=""):
         "title": clean, "meta": f"{years[0] if years else 2016} · {site}",
         "town": "UK Nationwide", "askPrice": ask, "platforms": [site],
         "sellerType": "private",
-        "sellerVerified": (site == "Autotrader"),
+        "sellerVerified": (site in ("Autotrader", "eBay Motors")),
         "image": image,
         "flags": flags_for(full_txt), "notes": clean_title_str(full_txt, full_txt)[:300], "url": u,
         "firstSeen": now_iso, "lastSeen": now_iso
@@ -228,7 +220,7 @@ def sweep_source(cfg, now_iso):
         url = url_fn(pg)
         before = len(seen_urls)
         try:
-            soup = BeautifulSoup(get_html(url, js=js, proxy=proxy, wait=wait, gb=gb), "lxml")
+            soup = BeautifulSoup(get_html(url, js=js, proxy=proxy, wait=wait, gb=gb, timeout=45), "lxml")
             for item in parse_ld(soup, site, base, trusted, now_iso):
                 if item["url"] not in seen_urls:
                     seen_urls.add(item["url"])
@@ -280,19 +272,19 @@ def main():
         pass
 
     sources = [
-        ("Autotrader", lambda pg: f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords=left%20hand%20drive&page={pg}&postcode=UB9%205AA&seller-type=private&sort=most-recent&year-from={MIN_YEAR}", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, 2500, True, 1800, 8),
-        ("Autotrader", lambda pg: f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords=lhd&page={pg}&postcode=UB9%205AA&seller-type=private&sort=most-recent&year-from={MIN_YEAR}", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, 2500, True, 1800, 8),
-        ("eBay Motors", lambda pg: f"https://www.ebay.co.uk/sch/9801/i.html?_nkw=left+hand+drive&LH_Private=1&_sop=10&_ipg=120&_pgn={pg}", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, 0, False, 1800, 4),
-        ("eBay Motors", lambda pg: f"https://www.ebay.co.uk/sch/9801/i.html?_nkw=lhd&LH_Private=1&_sop=10&_ipg=120&_pgn={pg}", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, 0, False, 1800, 3),
-        ("Gumtree", lambda pg: f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/srpsearch+left+hand+drive?seller_type=private" if pg == 1 else f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/page{pg}/srpsearch+left+hand+drive?seller_type=private", "https://www.gumtree.com", "a[href*='/p/']", True, True, True, 1000, True, 1800, 3),
-        ("Gumtree", lambda pg: f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/srpsearch+lhd?seller_type=private" if pg == 1 else f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/page{pg}/srpsearch+lhd?seller_type=private", "https://www.gumtree.com", "a[href*='/p/']", True, True, True, 1000, True, 1800, 3),
-        ("PistonHeads", lambda pg: f"https://www.pistonheads.com/buy/search?lhd=true&seller-type=private&page={pg}&year-from={MIN_YEAR}", "https://www.pistonheads.com", "a[href*='/buy/listing/']", True, True, True, 1200, True, 1800, 5),
-        ("Car & Classic", lambda pg: f"https://www.carandclassic.com/list/0/lhd/?page={pg}", "https://www.carandclassic.com", "a[href*='/l/'], a[href*='/car/'], a[href*='/auctions/']", False, True, True, 1500, True, 1800, 5),
-        ("Preloved", lambda pg: f"https://www.preloved.co.uk/classifieds/motoring/cars?keyword=left+hand+drive&page={pg}", "https://www.preloved.co.uk", "a[href*='/adverts/show/']", True, True, True, 1000, True, 1800, 4),
+        ("Autotrader", lambda pg: f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords=left%20hand%20drive&page={pg}&postcode=UB9%205AA&seller-type=private&sort=most-recent&year-from={MIN_YEAR}", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, 2500, True, 1800, 5),
+        ("Autotrader", lambda pg: f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&keywords=lhd&page={pg}&postcode=UB9%205AA&seller-type=private&sort=most-recent&year-from={MIN_YEAR}", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, 2500, True, 1800, 5),
+        ("eBay Motors", lambda pg: f"https://www.ebay.co.uk/sch/9801/i.html?_nkw=left+hand+drive&LH_Private=1&_sop=10&_ipg=120&_pgn={pg}", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, 0, False, 1800, 3),
+        ("eBay Motors", lambda pg: f"https://www.ebay.co.uk/sch/9801/i.html?_nkw=lhd&LH_Private=1&_sop=10&_ipg=120&_pgn={pg}", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, 0, False, 1800, 2),
+        ("Gumtree", lambda pg: f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/srpsearch+left+hand+drive?seller_type=private" if pg == 1 else f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/page{pg}/srpsearch+left+hand+drive?seller_type=private", "https://www.gumtree.com", "a[href*='/p/']", True, True, True, 1000, True, 1800, 2),
+        ("Gumtree", lambda pg: f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/srpsearch+lhd?seller_type=private" if pg == 1 else f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/page{pg}/srpsearch+lhd?seller_type=private", "https://www.gumtree.com", "a[href*='/p/']", True, True, True, 1000, True, 1800, 2),
+        ("PistonHeads", lambda pg: f"https://www.pistonheads.com/buy/search?lhd=true&seller-type=private&page={pg}&year-from={MIN_YEAR}", "https://www.pistonheads.com", "a[href*='/buy/listing/']", True, True, True, 1200, True, 1800, 3),
+        ("Car & Classic", lambda pg: f"https://www.carandclassic.com/list/0/lhd/?page={pg}", "https://www.carandclassic.com", "a[href*='/l/'], a[href*='/car/'], a[href*='/auctions/']", False, True, True, 1500, True, 1800, 3),
+        ("Preloved", lambda pg: f"https://www.preloved.co.uk/classifieds/motoring/cars?keyword=left+hand+drive&page={pg}", "https://www.preloved.co.uk", "a[href*='/adverts/show/']", True, True, True, 1000, True, 1800, 3),
     ]
 
     raw = []
-    with ThreadPoolExecutor(max_workers=4) as pool:
+    with ThreadPoolExecutor(max_workers=6) as pool:
         futures = [pool.submit(sweep_source, cfg, now_iso) for cfg in sources]
         for fut in as_completed(futures):
             raw.extend(fut.result())
@@ -307,7 +299,7 @@ def main():
             unverified.append(x)
 
     if unverified:
-        with ThreadPoolExecutor(max_workers=2) as pool:
+        with ThreadPoolExecutor(max_workers=5) as pool:
             fut_map = {pool.submit(verify_detail_seller, x): x for x in unverified}
             for fut in as_completed(fut_map):
                 item = fut_map[fut]
