@@ -40,7 +40,10 @@ POS = re.compile(
 )
 NEG = re.compile(r"\b(not\s+lhd|rhd|right[\s-]?hand[\s-]?drive|headlight|headlamp|mirror|wiper|carpet|mat|dash|conversion|breaking|motorbike|motorcycle|scooter|moped|speed\s+twin)\b", re.I)
 SIMILAR_SPLIT_RE = re.compile(r"\b(?:similar\s+ads|you\s+may\s+also\s+like|related\s+listings|more\s+from\s+this\s+seller|sponsored\s+links)\b", re.I)
-PREFIX = re.compile(r"^(?:ad\s+)?(?:reserve\s+online\s+)?advert\s+Toggle pictures left\s+Toggle pictures right\s+\d+/\d+\s*|^\d+\s*/\s*\d+\s*", re.I)
+PREFIX = re.compile(
+    r"^(?:ad\s+|advert\s+)*(?:reserve\s+online\s+)?(?:advert\s+)?(?:Toggle\s+pictures\s+(?:left|right)\s+)*\d+\s*(?:/\s*\d+|\s+\d{1,3}(?=\s+(?:19|20)\d{2}\b|\s+[A-Z]{2,}\b))\s*|^\d+\s*/\s*\d+\s*",
+    re.I,
+)
 NOISE = re.compile(r"(Image not available|Loading\.+|Navigate left|Navigate right|Toggle pictures left|Toggle pictures right|PistonHeads Private Left-Hand Drive|Private seller|Trade seller|Save|Compare|New listing|Opens in a new window or tab|£\s?[\d,]+(?:\.\d{2})?)", re.I)
 
 # Strips redundant LHD labels & Gumtree card dumps from displayed titles
@@ -272,9 +275,10 @@ def verify_detail_seller(item):
 
     if site == "eBay Motors":
         try:
-            html = get_html(item["url"], js=True, proxy=True, wait=1500, gb=True, timeout=45)
+            # Fetch eBay item HTML without headless JS rendering to avoid 422 blocks
+            html = get_html(item["url"], js=False, proxy=True, wait=0, gb=True, timeout=30)
             low_html = html.lower()
-            if len(html) < 5000 or "pardon our interruption" in low_html:
+            if len(html) < 2500 or "pardon our interruption" in low_html:
                 print(f"[eBay challenge - retry next run] {item['title'][:50]}")
                 return "error"
             soup = BeautifulSoup(html, "lxml")
