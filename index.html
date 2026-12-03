@@ -1,402 +1,611 @@
 <!DOCTYPE html>
-<html lang="en-GB">
+<html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="LHD Radar" />
-  <title>LHD Radar · Private</title>
-  <style>
-    :root {
-      --bg: #F2F2F7;
-      --surface: rgba(242,242,247,0.88);
-      --card: #FFFFFF;
-      --pill-bg: rgba(118,118,128,0.12);
-      --seg-active: #FFFFFF;
-      --border: rgba(0,0,0,0.08);
-      --text: #1C1C1E;
-      --sub: #636366;
-      --muted: #8E8E93;
-      --green: #248A3D;
-      --green-bg: rgba(52,199,89,0.14);
-      --amber: #B25000;
-      --amber-bg: rgba(255,149,0,0.15);
-      --red: #D70015;
-      --red-bg: rgba(255,59,48,0.14);
-      --blue: #007AFF;
-      --blue-bg: rgba(0,122,255,0.12);
-      --shadow: 0 2px 10px rgba(0,0,0,0.04);
-      --safe-top: env(safe-area-inset-top, 44px);
-      --safe-bottom: env(safe-area-inset-bottom, 24px);
-    }
-    html.dark {
-      --bg: #000000;
-      --surface: rgba(0,0,0,0.88);
-      --card: #1C1C1E;
-      --pill-bg: rgba(118,118,128,0.24);
-      --seg-active: #2C2C2E;
-      --border: rgba(255,255,255,0.10);
-      --text: #F5F5F7;
-      --sub: #98989F;
-      --muted: #636366;
-      --green: #30D158;
-      --green-bg: rgba(48,209,88,0.16);
-      --amber: #FF9F0A;
-      --amber-bg: rgba(255,159,10,0.16);
-      --red: #FF453A;
-      --red-bg: rgba(255,69,58,0.16);
-      --blue: #0A84FF;
-      --blue-bg: rgba(10,132,255,0.16);
-      --shadow: none;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-    body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
-      min-height: 100dvh;
-      display: flex;
-      flex-direction: column;
-      transition: background 0.2s ease, color 0.2s ease;
-    }
-    header {
-      position: sticky; top: 0; z-index: 20;
-      padding: calc(var(--safe-top) + 10px) 16px 12px;
-      background: var(--surface);
-      backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      border-bottom: 0.5px solid var(--border);
-    }
-    .top-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 8px; }
-    .title { font-size: 24px; font-weight: 700; letter-spacing: -0.5px; display: flex; align-items: center; gap: 7px; flex-shrink: 0; white-space: nowrap; }
-    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex-shrink: 0; }
-    .top-actions { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
-    .mode-pill {
-      height: 30px; padding: 0 10px; border-radius: 15px;
-      background: var(--green-bg); color: var(--green); font-size: 11.5px; font-weight: 700;
-      display: inline-flex; align-items: center; white-space: nowrap;
-    }
-    .icon-btn, .pill-btn {
-      height: 30px; border-radius: 15px; background: var(--pill-bg); border: 0.5px solid var(--border);
-      color: var(--text); font-size: 12px; font-weight: 600;
-      display: inline-flex; align-items: center; justify-content: center; cursor: pointer; white-space: nowrap;
-    }
-    .icon-btn { width: 30px; }
-    .pill-btn { padding: 0 11px; gap: 4px; }
-    .seg {
-      display: grid; grid-template-columns: repeat(3, 1fr);
-      background: var(--pill-bg); padding: 3px; border-radius: 10px; margin-bottom: 10px;
-    }
-    .seg button {
-      background: transparent; border: none; color: var(--sub);
-      font-size: 12.5px; font-weight: 600; padding: 6px 4px; border-radius: 8px; cursor: pointer; white-space: nowrap;
-    }
-    .seg button.active { background: var(--seg-active); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
-    .sub-row { display: flex; gap: 8px; }
-    .search {
-      flex: 1; height: 36px; background: var(--pill-bg); border-radius: 10px;
-      display: flex; align-items: center; gap: 7px; padding: 0 10px;
-    }
-    .search svg { width: 14px; height: 14px; color: var(--muted); flex-shrink: 0; }
-    .search input { width: 100%; background: transparent; border: none; outline: none; color: var(--text); font-size: 14px; }
-    .sort-btn {
-      height: 36px; padding: 0 11px; border-radius: 10px;
-      background: var(--pill-bg); border: 0.5px solid var(--border);
-      color: var(--text); font-size: 12px; font-weight: 600; white-space: nowrap; cursor: pointer;
-    }
-    main { flex: 1; padding: 12px 16px calc(var(--safe-bottom) + 74px); }
-    .meta-bar { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--sub); margin-bottom: 10px; }
-    .fb-link { color: var(--blue); text-decoration: none; font-weight: 600; }
-    .card {
-      background: var(--card); border: 0.5px solid var(--border); border-radius: 18px;
-      padding: 15px 16px; margin-bottom: 11px; box-shadow: var(--shadow);
-    }
-    .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 11px; }
-    .thumb {
-      width: 76px; height: 58px; border-radius: 10px; object-fit: cover;
-      background: var(--pill-bg); flex-shrink: 0; border: 0.5px solid var(--border);
-    }
-    .card-info { flex: 1; min-width: 0; }
-    .car-name { font-size: 15.5px; font-weight: 650; line-height: 1.3; margin-bottom: 6px; word-break: break-word; }
-    .car-sub { font-size: 12px; color: var(--sub); display: flex; flex-wrap: wrap; gap: 5px; align-items: center; }
-    .badge { font-size: 11px; font-weight: 600; padding: 2px 7px; border-radius: 6px; background: var(--pill-bg); color: var(--text); }
-    .badge.just-in { background: var(--blue-bg); color: var(--blue); font-weight: 700; letter-spacing: 0.3px; }
-    .badge.new { background: var(--green-bg); color: var(--green); font-weight: 700; letter-spacing: 0.3px; }
-    .badge.priv { background: var(--green-bg); color: var(--green); }
-    .hero { text-align: right; flex-shrink: 0; }
-    .hero-lbl { font-size: 10px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
-    .hero-val { font-family: ui-monospace, "SF Mono", monospace; font-size: 19px; font-weight: 700; margin-top: 2px; }
-    .pills { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; padding-top: 10px; border-top: 0.5px solid var(--border); }
-    .f-pill { font-size: 11.5px; font-weight: 600; padding: 4px 9px; border-radius: 8px; }
-    .f-pill.clean { background: var(--green-bg); color: var(--green); }
-    .f-pill.amber { background: var(--amber-bg); color: var(--amber); }
-    .f-pill.red { background: var(--red-bg); color: var(--red); }
-    .card-actions { display: flex; gap: 8px; margin-top: 10px; }
-    .mini-btn {
-      flex: 1; height: 34px; border-radius: 10px; border: 0.5px solid var(--border);
-      background: var(--pill-bg); color: var(--text); font-size: 12.5px; font-weight: 600;
-      display: flex; align-items: center; justify-content: center; text-decoration: none; cursor: pointer;
-    }
-    .mini-btn.primary { background: var(--blue-bg); color: var(--blue); }
-    nav {
-      position: fixed; bottom: 0; left: 0; right: 0;
-      height: calc(58px + var(--safe-bottom)); padding-bottom: var(--safe-bottom);
-      background: var(--surface); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-      border-top: 0.5px solid var(--border); display: grid; grid-template-columns: repeat(3, 1fr); z-index: 20;
-    }
-    nav button {
-      background: none; border: none; color: var(--muted); font-size: 11px; font-weight: 600;
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 4px;
-      cursor: pointer; white-space: nowrap;
-    }
-    nav button svg { width: 20px; height: 20px; }
-    nav button.active { color: var(--blue); }
-    .empty { text-align: center; padding: 48px 20px; color: var(--sub); font-size: 14px; line-height: 1.5; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="LHD Radar">
+<title>LHD Radar · Private UK</title>
+<style>
+  :root {
+    --bg: #f2f3f7;
+    --card: #ffffff;
+    --surface: #eceef3;
+    --border: rgba(15, 23, 42, 0.08);
+    --text: #0f172a;
+    --muted: #64748b;
+    --accent: #007aff;
+    --accent-soft: rgba(0, 122, 255, 0.12);
+    --green: #16a34a;
+    --green-soft: rgba(22, 163, 74, 0.12);
+    --amber: #d97706;
+    --amber-soft: rgba(217, 119, 6, 0.13);
+    --red: #dc2626;
+    --red-soft: rgba(220, 38, 38, 0.12);
+    --shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+  }
+  [data-theme="dark"] {
+    --bg: #0b0e14;
+    --card: #151922;
+    --surface: #1e2430;
+    --border: rgba(255, 255, 255, 0.08);
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+    --accent: #3898ff;
+    --accent-soft: rgba(56, 152, 255, 0.16);
+    --green: #22c55e;
+    --green-soft: rgba(34, 197, 94, 0.16);
+    --amber: #f59e0b;
+    --amber-soft: rgba(245, 158, 11, 0.16);
+    --red: #f87171;
+    --red-soft: rgba(248, 113, 113, 0.16);
+    --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    padding-bottom: calc(84px + env(safe-area-inset-bottom));
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 680px; margin: 0 auto; padding: calc(12px + env(safe-area-inset-top)) 14px 18px; }
+  header {
+    display: flex; align-items: center; justify-content: space-between; gap: 8px;
+    margin-bottom: 12px;
+  }
+  .brand { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+  .dot {
+    width: 9px; height: 9px; border-radius: 50%; background: var(--green);
+    box-shadow: 0 0 0 4px var(--green-soft);
+  }
+  h1 { margin: 0; font-size: 21px; font-weight: 800; letter-spacing: -0.02em; }
+  .pill {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+  }
+  .pill-green { background: var(--green-soft); color: var(--green); }
+  .pill-blue { background: var(--accent-soft); color: var(--accent); }
+  .pill-muted { background: var(--surface); color: var(--muted); }
+  .pill-amber { background: var(--amber-soft); color: var(--amber); }
+  .pill-red { background: var(--red-soft); color: var(--red); }
+
+  .hdr-actions { display: flex; align-items: center; gap: 6px; }
+  .icon-btn {
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    height: 34px; padding: 0 11px; border-radius: 999px; font-size: 12px; font-weight: 600;
+    display: inline-flex; align-items: center; gap: 5px; cursor: pointer;
+    box-shadow: var(--shadow);
+  }
+  .icon-btn:active { transform: scale(0.96); }
+
+  .seg {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+    background: var(--surface); padding: 4px; border-radius: 13px; margin-bottom: 10px;
+  }
+  .seg button {
+    border: none; background: transparent; color: var(--muted);
+    padding: 8px 4px; border-radius: 9px; font-size: 12px; font-weight: 700; cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .seg button.active { background: var(--card); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+
+  .controls { display: flex; gap: 8px; margin-bottom: 10px; }
+  .search-box {
+    flex: 1; display: flex; align-items: center; gap: 6px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 0 11px;
+  }
+  .search-box input {
+    width: 100%; border: none; outline: none; background: transparent; color: var(--text);
+    font-size: 14px; padding: 10px 0;
+  }
+  select {
+    border: 1px solid var(--border); background: var(--card); color: var(--text);
+    border-radius: 12px; padding: 0 10px; font-size: 12.5px; font-weight: 600; outline: none;
+  }
+
+  .subbar {
+    display: flex; align-items: center; justify-content: space-between;
+    font-size: 12.5px; color: var(--muted); margin: 4px 2px 12px;
+  }
+  .subbar a { color: var(--accent); text-decoration: none; font-weight: 700; }
+
+  .feed { display: flex; flex-direction: column; gap: 12px; }
+  .card {
+    background: var(--card); border: 1px solid var(--border); border-radius: 18px;
+    overflow: hidden; box-shadow: var(--shadow);
+  }
+  .card-img-wrap {
+    position: relative; width: 100%; aspect-ratio: 16 / 9; background: var(--surface);
+    overflow: hidden;
+  }
+  .card-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .drop-overlay {
+    position: absolute; top: 10px; left: 10px;
+    background: #16a34a; color: #fff; font-weight: 800; font-size: 12px;
+    padding: 4px 9px; border-radius: 999px; box-shadow: 0 2px 8px rgba(0,0,0,0.25);
+  }
+  .card-body { padding: 14px; }
+  .card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+  .card-title { margin: 0; font-size: 16px; font-weight: 800; line-height: 1.28; letter-spacing: -0.01em; }
+  .price-col { text-align: right; flex-shrink: 0; }
+  .asking-lbl { font-size: 10px; font-weight: 700; color: var(--muted); letter-spacing: 0.05em; }
+  .price-val {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    font-size: 19px; font-weight: 800; letter-spacing: -0.02em;
+  }
+  .price-was {
+    font-size: 11px; color: var(--muted); text-decoration: line-through;
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  }
+  .price-cut {
+    display: inline-block; margin-top: 2px; font-size: 11px; font-weight: 800;
+    color: var(--green); background: var(--green-soft); padding: 2px 7px; border-radius: 999px;
+  }
+
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .specs {
+    display: flex; flex-wrap: wrap; gap: 6px; margin-top: 9px;
+    font-size: 12px; color: var(--muted); font-weight: 600;
+  }
+  .spec-chip {
+    background: var(--surface); color: var(--text); padding: 3px 8px;
+    border-radius: 7px; font-size: 11.5px; font-weight: 600;
+  }
+  .flags-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+  .card-actions {
+    display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 8px; margin-top: 13px;
+  }
+  .btn {
+    border: 1px solid var(--border); background: var(--surface); color: var(--text);
+    padding: 10px 8px; border-radius: 12px; font-size: 13px; font-weight: 700;
+    text-align: center; text-decoration: none; cursor: pointer;
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+  }
+  .btn:active { transform: scale(0.97); }
+  .btn-open { background: var(--accent-soft); color: var(--accent); border-color: transparent; }
+  .btn-saved { background: var(--amber-soft); color: var(--amber); border-color: transparent; }
+  .btn-passed { background: var(--red-soft); color: var(--red); border-color: transparent; }
+
+  .empty {
+    text-align: center; padding: 42px 20px; color: var(--muted);
+    background: var(--card); border-radius: 18px; border: 1px solid var(--border);
+  }
+
+  nav.bottom {
+    position: fixed; bottom: 0; left: 0; right: 0;
+    background: rgba(255, 255, 255, 0.88);
+    backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
+    border-top: 1px solid var(--border);
+    padding: 8px 16px calc(8px + env(safe-area-inset-bottom));
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; z-index: 20;
+  }
+  [data-theme="dark"] nav.bottom { background: rgba(21, 25, 34, 0.9); }
+  nav.bottom button {
+    border: none; background: transparent; color: var(--muted);
+    font-size: 11.5px; font-weight: 700; display: flex; flex-direction: column;
+    align-items: center; gap: 3px; cursor: pointer; padding: 4px;
+  }
+  nav.bottom button.active { color: var(--accent); }
+  nav.bottom .ico { font-size: 18px; line-height: 1; }
+
+  .modal-bg {
+    position: fixed; inset: 0; background: rgba(0,0,0,0.52);
+    display: none; align-items: flex-end; justify-content: center; z-index: 50;
+  }
+  .modal-bg.open { display: flex; }
+  .modal {
+    width: 100%; max-width: 680px; background: var(--card);
+    border-radius: 22px 22px 0 0; padding: 18px 16px calc(22px + env(safe-area-inset-bottom));
+    border-top: 1px solid var(--border); max-height: 86vh; overflow-y: auto;
+  }
+  .modal h2 { margin: 0 0 6px; font-size: 17px; }
+  .modal p { margin: 0 0 12px; font-size: 12.5px; color: var(--muted); line-height: 1.45; }
+  .modal textarea, .modal input[type="text"], .modal input[type="password"] {
+    width: 100%; background: var(--surface); color: var(--text);
+    border: 1px solid var(--border); border-radius: 10px; padding: 10px;
+    font-family: ui-monospace, monospace; font-size: 12px; margin-bottom: 10px;
+  }
+  .modal-row { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+  .modal-row .btn { flex: 1; min-width: 120px; }
+  .divider { height: 1px; background: var(--border); margin: 14px 0; }
+  .toast {
+    position: fixed; bottom: calc(82px + env(safe-area-inset-bottom)); left: 50%;
+    transform: translateX(-50%); background: #0f172a; color: #fff;
+    padding: 9px 15px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
+    opacity: 0; pointer-events: none; transition: opacity 0.2s; z-index: 60;
+  }
+  .toast.show { opacity: 1; }
+</style>
 </head>
 <body>
+<div class="wrap">
   <header>
-    <div class="top-row">
-      <div class="title"><span class="dot"></span><span>LHD Radar</span></div>
-      <div class="top-actions">
-        <span class="mode-pill">Private Only</span>
-        <button class="icon-btn" id="themeBtn" type="button" aria-label="Toggle theme">☾</button>
-        <button class="pill-btn" id="syncBtn" type="button">↻ <span id="syncLbl">Sync</span></button>
-      </div>
+    <div class="brand">
+      <span class="dot"></span>
+      <h1>LHD Radar</h1>
+      <span class="pill pill-green">Private Only</span>
     </div>
-    <div class="seg" id="tierSeg">
-      <button type="button" class="active" data-tier="all">Private (<span id="cAll">0</span>)</button>
-      <button type="button" data-tier="clean">Clean (<span id="cClean">0</span>)</button>
-      <button type="button" data-tier="flags">Flags (<span id="cFlags">0</span>)</button>
-    </div>
-    <div class="sub-row">
-      <div class="search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-        <input id="qInput" type="text" placeholder="Search make, model, or site..." />
-      </div>
-      <button type="button" class="sort-btn" id="sortBtn">Sort: Latest</button>
+    <div class="hdr-actions">
+      <button class="icon-btn" id="syncBtn" title="Backup & Sync">⇅</button>
+      <button class="icon-btn" id="themeBtn" title="Toggle Dark Mode">☾</button>
+      <button class="icon-btn" id="refreshBtn">↻ Live</button>
     </div>
   </header>
 
-  <main id="feed"><div class="empty">Loading UK Private LHD listings...</div></main>
+  <div class="seg" id="filterSeg">
+    <button data-filter="all" class="active">Private (0)</button>
+    <button data-filter="clean">Clean (0)</button>
+    <button data-filter="drops">Drops (0)</button>
+    <button data-filter="flags">Flags (0)</button>
+  </div>
 
-  <nav id="tabNav">
-    <button type="button" class="active" data-tab="radar">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/></svg>
-      <span>Private Feed</span>
-    </button>
-    <button type="button" data-tab="shortlist">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
-      <span>Shortlist (<span id="cShort">0</span>)</span>
-    </button>
-    <button type="button" data-tab="passed">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="m9 9 6 6M15 9l-6 6"/></svg>
-      <span>Passed (<span id="cPass">0</span>)</span>
-    </button>
-  </nav>
+  <div class="controls">
+    <div class="search-box">
+      <span style="color:var(--muted)">🔍</span>
+      <input id="searchInput" type="search" placeholder="Search make, model, town, site...">
+    </div>
+    <select id="sortSelect">
+      <option value="latest">Sort: Latest</option>
+      <option value="priceAsc">Price: Low → High</option>
+      <option value="priceDesc">Price: High → Low</option>
+      <option value="drops">Biggest Drops</option>
+      <option value="mileage">Lowest Mileage</option>
+    </select>
+  </div>
 
-  <script>
-    const KEY = "lhd_radar_priv_v1";
-    let st = { listings: [], generatedAt: "", shortlist: [], passed: [], tier: "all", tab: "radar", sort: "latest", theme: "light", status: "Ready" };
-    try {
-      const saved = JSON.parse(localStorage.getItem(KEY) || localStorage.getItem("lhd_radar_v11") || "null");
-      if (saved) {
-        st.shortlist = Array.isArray(saved.shortlist) ? saved.shortlist : [];
-        st.passed = Array.isArray(saved.passed) ? saved.passed : [];
-        if (saved.sort) st.sort = saved.sort;
-      }
-    } catch (e) {}
+  <div class="subbar">
+    <span id="metaLine">Loading live UK LHD feed…</span>
+    <a href="https://www.facebook.com/marketplace/london/search/?query=left%20hand%20drive%20car&sortBy=creation_time_descend" target="_blank" rel="noopener">FB Marketplace ↗</a>
+  </div>
 
-    function applyTheme() {
-      document.documentElement.classList.toggle("dark", st.theme === "dark");
-      document.getElementById("themeBtn").textContent = st.theme === "dark" ? "☀" : "☾";
+  <div class="feed" id="feed"></div>
+</div>
+
+<nav class="bottom" id="bottomNav">
+  <button data-tab="feed" class="active"><span class="ico">◎</span><span>Private Feed</span></button>
+  <button data-tab="shortlist"><span class="ico">★</span><span id="navShort">Shortlist (0)</span></button>
+  <button data-tab="passed"><span class="ico">☒</span><span id="navPass">Passed (0)</span></button>
+</nav>
+
+<div class="modal-bg" id="syncModal">
+  <div class="modal">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px">
+      <h2>Backup & Cross-Device Sync</h2>
+      <button class="icon-btn" id="closeModal">✕</button>
+    </div>
+    <p>Export your Shortlist & Passed state as JSON so it survives iOS cache clears or transfers to another device.</p>
+    <div class="modal-row">
+      <button class="btn btn-open" id="exportCopyBtn">Copy JSON</button>
+      <button class="btn" id="exportFileBtn">Download .json</button>
+    </div>
+    <textarea id="importArea" rows="4" placeholder='Paste backup JSON here and tap "Restore Backup"'></textarea>
+    <div class="modal-row">
+      <button class="btn btn-open" id="importBtn">Restore Backup</button>
+    </div>
+
+    <div class="divider"></div>
+    <h2>Optional GitHub Gist Sync</h2>
+    <p>Save a private GitHub Gist ID & PAT locally in this browser to sync Shortlist & Passed across iPhone, iPad, and laptop.</p>
+    <input type="text" id="gistId" placeholder="Gist ID (leave blank to auto-create on Push)">
+    <input type="password" id="gistToken" placeholder="GitHub Token (gist scope only)">
+    <div class="modal-row">
+      <button class="btn btn-open" id="gistPushBtn">↑ Push to Gist</button>
+      <button class="btn" id="gistPullBtn">↓ Pull from Gist</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const LS_SHORT = "lhd_radar_shortlist_v1";
+const LS_PASS = "lhd_radar_passed_v1";
+const LS_THEME = "lhd_radar_theme_v1";
+const LS_GIST = "lhd_radar_gist_v1";
+
+let allListings = [];
+let generatedAt = "";
+let activeTab = "feed";
+let activeFilter = "all";
+let shortlist = new Set(JSON.parse(localStorage.getItem(LS_SHORT) || "[]"));
+let passed = new Set(JSON.parse(localStorage.getItem(LS_PASS) || "[]"));
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+
+function toast(msg) {
+  const t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  clearTimeout(t._tm);
+  t._tm = setTimeout(() => t.classList.remove("show"), 2200);
+}
+
+function saveState() {
+  localStorage.setItem(LS_SHORT, JSON.stringify([...shortlist]));
+  localStorage.setItem(LS_PASS, JSON.stringify([...passed]));
+}
+
+function applyTheme(theme) {
+  document.documentElement.setAttribute("data-theme", theme);
+  localStorage.setItem(LS_THEME, theme);
+  $("themeBtn").textContent = theme === "dark" ? "☀" : "☾";
+}
+applyTheme(localStorage.getItem(LS_THEME) || (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+
+function fmtTime(iso) {
+  if (!iso) return "--:--";
+  const d = new Date(iso);
+  return isNaN(d) ? "--:--" : d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+}
+
+function isNew24h(iso) {
+  return iso && (Date.now() - new Date(iso).getTime()) < 86400000;
+}
+
+function render() {
+  const q = $("searchInput").value.trim().toLowerCase();
+  const sort = $("sortSelect").value;
+
+  const baseForTab = allListings.filter(x => {
+    const fp = x.fingerprint;
+    if (activeTab === "shortlist") return shortlist.has(fp);
+    if (activeTab === "passed") return passed.has(fp);
+    return !passed.has(fp);
+  });
+
+  const cleanCnt = baseForTab.filter(x => !(x.flags && x.flags.length)).length;
+  const dropsCnt = baseForTab.filter(x => (x.priceDrop || 0) >= 100).length;
+  const flagsCnt = baseForTab.filter(x => x.flags && x.flags.length).length;
+
+  const segBtns = $("filterSeg").querySelectorAll("button");
+  segBtns[0].textContent = `Private (${baseForTab.length})`;
+  segBtns[1].textContent = `Clean (${cleanCnt})`;
+  segBtns[2].textContent = `Drops (${dropsCnt})`;
+  segBtns[3].textContent = `Flags (${flagsCnt})`;
+
+  $("navShort").textContent = `Shortlist (${shortlist.size})`;
+  $("navPass").textContent = `Passed (${passed.size})`;
+  $("metaLine").textContent = `${baseForTab.length} Private UK LHD · Sweep ${fmtTime(generatedAt)}`;
+
+  let list = baseForTab.filter(x => {
+    if (activeFilter === "clean" && x.flags && x.flags.length) return false;
+    if (activeFilter === "drops" && (x.priceDrop || 0) < 100) return false;
+    if (activeFilter === "flags" && !(x.flags && x.flags.length)) return false;
+    if (!q) return true;
+    const hay = `${x.title} ${x.town} ${x.vrm} ${(x.platforms || []).join(" ")} ${x.fuel} ${x.transmission} ${x.notes}`.toLowerCase();
+    return hay.includes(q);
+  });
+
+  list.sort((a, b) => {
+    if (sort === "priceAsc") return (a.askPrice || 0) - (b.askPrice || 0);
+    if (sort === "priceDesc") return (b.askPrice || 0) - (a.askPrice || 0);
+    if (sort === "drops") return (b.priceDrop || 0) - (a.priceDrop || 0);
+    if (sort === "mileage") {
+      const ma = a.mileageNum || 9999999, mb = b.mileageNum || 9999999;
+      return ma - mb;
     }
-    applyTheme();
+    return String(b.firstSeen || "").localeCompare(String(a.firstSeen || ""));
+  });
 
-    function save() {
-      try {
-        localStorage.setItem(KEY, JSON.stringify({ shortlist: st.shortlist, passed: st.passed, sort: st.sort }));
-        localStorage.removeItem("lhd_radar_v11");
-      } catch (e) {}
-    }
-    function esc(s) {
-      return String(s || "").replace(/[&<>"']/g, m => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[m]));
-    }
-    function gbp(n) { return "\u00A3" + Math.round(Number(n) || 0).toLocaleString("en-GB"); }
+  if (!list.length) {
+    $("feed").innerHTML = `<div class="empty"><strong>No matching vehicles</strong><p style="margin:6px 0 0;font-size:13px">Try clearing your search or switching tabs.</p></div>`;
+    return;
+  }
 
-    function freshnessBadge(iso) {
-      if (!iso) return "";
-      const ageMs = Date.now() - Date.parse(iso);
-      if (Number.isNaN(ageMs) || ageMs < 0) return "";
-      if (ageMs <= 10800000) return `<span class="badge just-in">JUST IN</span>`;
-      if (ageMs <= 86400000) return `<span class="badge new">NEW</span>`;
-      return "";
-    }
+  $("feed").innerHTML = list.map(x => {
+    const fp = esc(x.fingerprint);
+    const saved = shortlist.has(x.fingerprint);
+    const isPassed = passed.has(x.fingerprint);
+    const drop = x.priceDrop || 0;
+    const initP = x.initialPrice || x.askPrice;
+    const specs = [
+      x.year ? String(x.year) : "",
+      x.mileage || "",
+      x.transmission || "",
+      x.fuel || "",
+      x.town || "UK Nationwide",
+      (x.vrm && x.vrm !== "LHD-UK") ? x.vrm : ""
+    ].filter(Boolean);
 
-    function fmtSweep(iso) {
-      const t = Date.parse(iso || "");
-      if (Number.isNaN(t)) return "";
-      const d = new Date(t);
-      return " · Sweep " + String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0");
-    }
+    const imgHtml = x.image ? `
+      <div class="card-img-wrap">
+        <img src="${esc(x.image)}" loading="lazy" referrerpolicy="no-referrer" alt="" onerror="this.parentElement.remove()">
+        ${drop >= 100 ? `<span class="drop-overlay">−£${drop.toLocaleString()} DROP</span>` : ""}
+      </div>` : "";
 
-    function cleanTitle(raw, site) {
-      let t = String(raw || "")
-        .replace(/^(?:ad\s+)?(?:reserve\s+online\s+)?advert\s+Toggle pictures left\s+Toggle pictures right\s+\d+\/\d+\s*/i, "")
-        .replace(/(Image not available|Loading\.+|Private seller|Trade seller|Save|Compare|New listing)/gi, " ")
-        .replace(/\s+/g, " ")
-        .trim();
-      return t.length >= 6 ? t : `${site} Private Left-Hand Drive`;
-    }
+    const flagsHtml = (x.flags && x.flags.length)
+      ? x.flags.map(f => `<span class="pill ${f.severity === "red" ? "pill-red" : "pill-amber"}">${esc(f.label)}</span>`).join("")
+      : `<span class="pill pill-green">No Paperwork Flags</span>`;
 
-    async function syncLive() {
-      const lbl = document.getElementById("syncLbl");
-      lbl.textContent = "Syncing...";
-      try {
-        const res = await fetch("./listings.json?t=" + Date.now(), { cache: "no-store" });
-        if (!res.ok) throw new Error("HTTP " + res.status);
-        const data = await res.json();
-        if (data && Array.isArray(data.listings)) {
-          st.listings = data.listings.filter(c => c.sellerType === "private");
-          st.generatedAt = data.generatedAt || "";
-          const now = new Date();
-          lbl.textContent = "Live " + String(now.getHours()).padStart(2, "0") + ":" + String(now.getMinutes()).padStart(2, "0");
-          if (!st.listings.length) st.status = "Awaiting next Private-Only sweep.";
-          render(); return;
-        }
-        lbl.textContent = "Empty";
-      } catch (err) {
-        lbl.textContent = "Retry";
-        st.status = "Could not load listings.json (" + err.message + ")";
-        render();
-      }
-    }
-
-    function render() {
-      const q = document.getElementById("qInput").value.trim().toLowerCase();
-      const feed = document.getElementById("feed");
-      const radar = st.listings.filter(c => !st.shortlist.includes(c.id) && !st.passed.includes(c.id));
-      document.getElementById("cShort").textContent = st.shortlist.length;
-      document.getElementById("cPass").textContent = st.passed.length;
-
-      document.getElementById("cAll").textContent = radar.length;
-      document.getElementById("cClean").textContent = radar.filter(c => !(c.flags && c.flags.length)).length;
-      document.getElementById("cFlags").textContent = radar.filter(c => c.flags && c.flags.length > 0).length;
-
-      let pool = radar;
-      if (st.tab === "shortlist") pool = st.listings.filter(c => st.shortlist.includes(c.id));
-      if (st.tab === "passed") pool = st.listings.filter(c => st.passed.includes(c.id));
-
-      let list = pool.filter(c => {
-        const hasFlags = c.flags && c.flags.length > 0;
-        if (st.tab === "radar") {
-          if (st.tier === "clean" && hasFlags) return false;
-          if (st.tier === "flags" && !hasFlags) return false;
-        }
-        if (!q) return true;
-        return (c.title + " " + c.vrm + " " + (c.platforms || []).join(" ")).toLowerCase().includes(q);
-      });
-
-      if (st.sort === "low") list = [...list].sort((a, b) => a.askPrice - b.askPrice);
-      if (st.sort === "high") list = [...list].sort((a, b) => b.askPrice - a.askPrice);
-
-      if (!list.length) { feed.innerHTML = `<div class="empty">0 matching private vehicles.<br/><small>${esc(st.status)}</small></div>`; return; }
-
-      feed.innerHTML =
-        `<div class="meta-bar"><span>${list.length} Private UK LHD${esc(fmtSweep(st.generatedAt))}</span><a class="fb-link" href="https://www.facebook.com/marketplace/london/search/?query=left%20hand%20drive&sortBy=creation_time_descend" target="_blank">FB Marketplace ↗</a></div>` +
-        list.map(c => {
-          const site = (c.platforms && c.platforms[0]) || "UK Site";
-          const title = esc(cleanTitle(c.title, site));
-          const flags = Array.isArray(c.flags) ? c.flags : [];
-          const ageBadge = freshnessBadge(c.firstSeen);
-          const thumbHtml = c.image
-            ? `<img class="thumb" src="${esc(c.image)}" alt="${title}" loading="lazy" onerror="this.style.display='none'" />`
-            : "";
-          const pills = flags.length
-            ? flags.map(f => `<span class="f-pill ${esc(f.severity || "amber")}">${esc(f.label)}</span>`).join("")
-            : `<span class="f-pill clean">No Paperwork Flags</span>`;
-
-          return `
-            <div class="card">
-              <div class="card-top">
-                ${thumbHtml}
-                <div class="card-info">
-                  <div class="car-name">${title}</div>
-                  <div class="car-sub"><span class="badge">${esc(site)}</span><span class="badge priv">Private Seller</span>${ageBadge}<span>${esc(c.vrm || "LHD-UK")}</span></div>
-                </div>
-                <div class="hero">
-                  <div class="hero-lbl">Asking</div>
-                  <div class="hero-val">${gbp(c.askPrice)}</div>
-                </div>
-              </div>
-              <div class="pills">${pills}</div>
-              <div class="card-actions">
-                <button type="button" class="mini-btn" data-short="${esc(c.id)}">★ Shortlist</button>
-                <button type="button" class="mini-btn" data-pass="${esc(c.id)}">✕ Pass</button>
-                <a class="mini-btn primary" href="${esc(c.url || "#")}" target="_blank">Open Ad ↗</a>
-              </div>
+    return `
+      <article class="card">
+        ${imgHtml}
+        <div class="card-body">
+          <div class="card-top">
+            <h3 class="card-title">${esc(x.title)}</h3>
+            <div class="price-col">
+              <div class="asking-lbl">ASKING</div>
+              <div class="price-val">£${Number(x.askPrice || 0).toLocaleString()}</div>
+              ${drop >= 100 ? `<div class="price-was">£${Number(initP).toLocaleString()}</div><span class="price-cut">−£${drop.toLocaleString()}</span>` : ""}
             </div>
-          `;
-        }).join("");
-    }
+          </div>
+          <div class="badges">
+            ${(x.platforms || []).map(p => `<span class="pill pill-muted">${esc(p)}</span>`).join("")}
+            <span class="pill pill-green">Private Seller</span>
+            ${isNew24h(x.firstSeen) ? `<span class="pill pill-blue">NEW</span>` : ""}
+          </div>
+          <div class="specs">
+            ${specs.map(s => `<span class="spec-chip">${esc(s)}</span>`).join("")}
+          </div>
+          <div class="flags-row">${flagsHtml}</div>
+          <div class="card-actions">
+            <button class="btn ${saved ? "btn-saved" : ""}" data-act="short" data-fp="${fp}">${saved ? "★ Saved" : "★ Shortlist"}</button>
+            <button class="btn ${isPassed ? "btn-passed" : ""}" data-act="pass" data-fp="${fp}">${isPassed ? "↩ Restore" : "× Pass"}</button>
+            <a class="btn btn-open" href="${esc(x.url)}" target="_blank" rel="noopener">Open Ad ↗</a>
+          </div>
+        </div>
+      </article>`;
+  }).join("");
+}
 
-    document.getElementById("themeBtn").addEventListener("click", function () {
-      st.theme = st.theme === "dark" ? "light" : "dark";
-      applyTheme();
-    });
-    document.getElementById("syncBtn").addEventListener("click", syncLive);
-    document.getElementById("sortBtn").addEventListener("click", function () {
-      const order = ["latest", "low", "high"];
-      const labels = { latest: "Sort: Latest", low: "Price: Low-High", high: "Price: High-Low" };
-      st.sort = order[(order.indexOf(st.sort) + 1) % order.length];
-      this.textContent = labels[st.sort];
-      save(); render();
-    });
-    document.getElementById("qInput").addEventListener("input", render);
-    document.getElementById("tierSeg").addEventListener("click", function (e) {
-      const btn = e.target.closest("button[data-tier]");
-      if (!btn) return;
-      st.tier = btn.dataset.tier;
-      this.querySelectorAll("button").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active"); render();
-    });
-    document.getElementById("tabNav").addEventListener("click", function (e) {
-      const btn = e.target.closest("button[data-tab]");
-      if (!btn) return;
-      st.tab = btn.dataset.tab;
-      this.querySelectorAll("button").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById("tierSeg").style.display = st.tab === "radar" ? "grid" : "none";
-      render();
-    });
-    document.getElementById("feed").addEventListener("click", function (e) {
-      const shortBtn = e.target.closest("[data-short]");
-      if (shortBtn) {
-        const id = shortBtn.dataset.short;
-        st.passed = st.passed.filter(x => x !== id);
-        if (!st.shortlist.includes(id)) st.shortlist.unshift(id);
-        save(); render(); return;
-      }
-      const passBtn = e.target.closest("[data-pass]");
-      if (passBtn) {
-        const id = passBtn.dataset.pass;
-        st.shortlist = st.shortlist.filter(x => x !== id);
-        if (!st.passed.includes(id)) st.passed.unshift(id);
-        save(); render();
-      }
-    });
-
-    document.addEventListener("visibilitychange", function () {
-      if (document.visibilityState === "visible") syncLive();
-    });
-    setInterval(function () {
-      if (document.visibilityState === "visible") syncLive();
-    }, 180000);
-
-    const sortLabels = { latest: "Sort: Latest", low: "Price: Low-High", high: "Price: High-Low" };
-    document.getElementById("sortBtn").textContent = sortLabels[st.sort] || "Sort: Latest";
+async function loadFeed(showToast = false) {
+  $("refreshBtn").textContent = "↻ …";
+  try {
+    const r = await fetch(`listings.json?t=${Date.now()}`, { cache: "no-store" });
+    const data = await r.json();
+    allListings = data.listings || [];
+    generatedAt = data.generatedAt || "";
+    const nowT = new Date().toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
+    $("refreshBtn").textContent = `↻ Live ${nowT}`;
     render();
-    syncLive();
-  </script>
+    if (showToast) toast(`Synced ${allListings.length} private cars`);
+  } catch (e) {
+    $("refreshBtn").textContent = "↻ Retry";
+    toast("Failed to load listings.json");
+  }
+}
+
+$("feed").addEventListener("click", e => {
+  const btn = e.target.closest("button[data-act]");
+  if (!btn) return;
+  const fp = btn.dataset.fp;
+  if (btn.dataset.act === "short") {
+    if (shortlist.has(fp)) { shortlist.delete(fp); toast("Removed from Shortlist"); }
+    else { shortlist.add(fp); passed.delete(fp); toast("Added to Shortlist ★"); }
+  } else if (btn.dataset.act === "pass") {
+    if (passed.has(fp)) { passed.delete(fp); toast("Restored to Feed"); }
+    else { passed.add(fp); shortlist.delete(fp); toast("Moved to Passed"); }
+  }
+  saveState();
+  render();
+});
+
+$("filterSeg").addEventListener("click", e => {
+  const b = e.target.closest("button[data-filter]");
+  if (!b) return;
+  $("filterSeg").querySelectorAll("button").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  activeFilter = b.dataset.filter;
+  render();
+});
+
+$("bottomNav").addEventListener("click", e => {
+  const b = e.target.closest("button[data-tab]");
+  if (!b) return;
+  $("bottomNav").querySelectorAll("button").forEach(x => x.classList.remove("active"));
+  b.classList.add("active");
+  activeTab = b.dataset.tab;
+  render();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
+$("searchInput").addEventListener("input", render);
+$("sortSelect").addEventListener("change", render);
+$("refreshBtn").addEventListener("click", () => loadFeed(true));
+$("themeBtn").addEventListener("click", () => applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+
+// Backup & Gist Sync Modal
+const savedGist = JSON.parse(localStorage.getItem(LS_GIST) || "{}");
+$("gistId").value = savedGist.id || "";
+$("gistToken").value = savedGist.token || "";
+
+function getBackupPayload() {
+  return JSON.stringify({
+    version: 1,
+    exportedAt: new Date().toISOString(),
+    shortlist: [...shortlist],
+    passed: [...passed]
+  }, null, 2);
+}
+
+$("syncBtn").addEventListener("click", () => $("syncModal").classList.add("open"));
+$("closeModal").addEventListener("click", () => $("syncModal").classList.remove("open"));
+$("syncModal").addEventListener("click", e => { if (e.target === $("syncModal")) $("syncModal").classList.remove("open"); });
+
+$("exportCopyBtn").addEventListener("click", async () => {
+  await navigator.clipboard.writeText(getBackupPayload());
+  toast("Backup JSON copied");
+});
+
+$("exportFileBtn").addEventListener("click", () => {
+  const blob = new Blob([getBackupPayload()], { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = `lhd-radar-backup-${new Date().toISOString().slice(0,10)}.json`;
+  a.click();
+});
+
+$("importBtn").addEventListener("click", () => {
+  try {
+    const obj = JSON.parse($("importArea").value.trim());
+    shortlist = new Set(obj.shortlist || []);
+    passed = new Set(obj.passed || []);
+    saveState();
+    render();
+    $("importArea").value = "";
+    $("syncModal").classList.remove("open");
+    toast("Backup restored");
+  } catch {
+    toast("Invalid JSON format");
+  }
+});
+
+$("gistPushBtn").addEventListener("click", async () => {
+  const token = $("gistToken").value.trim();
+  let id = $("gistId").value.trim();
+  if (!token) return toast("Add GitHub Token first");
+  try {
+    const url = id ? `https://api.github.com/gists/${id}` : "https://api.github.com/gists";
+    const r = await fetch(url, {
+      method: id ? "PATCH" : "POST",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        description: "LHD Radar Private State",
+        public: false,
+        files: { "lhd-radar-state.json": { content: getBackupPayload() } }
+      })
+    });
+    if (!r.ok) throw new Error();
+    const res = await r.json();
+    id = res.id;
+    $("gistId").value = id;
+    localStorage.setItem(LS_GIST, JSON.stringify({ id, token }));
+    toast("Pushed to private Gist");
+  } catch {
+    toast("Gist push failed — check token");
+  }
+});
+
+$("gistPullBtn").addEventListener("click", async () => {
+  const token = $("gistToken").value.trim();
+  const id = $("gistId").value.trim();
+  if (!token || !id) return toast("Enter both Gist ID and Token");
+  try {
+    localStorage.setItem(LS_GIST, JSON.stringify({ id, token }));
+    const r = await fetch(`https://api.github.com/gists/${id}`, {
+      headers: { Authorization: `Bearer ${token}` }
+    });
+    if (!r.ok) throw new Error();
+    const res = await r.json();
+    const raw = res.files?.["lhd-radar-state.json"]?.content;
+    const obj = JSON.parse(raw);
+    shortlist = new Set(obj.shortlist || []);
+    passed = new Set(obj.passed || []);
+    saveState();
+    render();
+    $("syncModal").classList.remove("open");
+    toast("Synced from Gist");
+  } catch {
+    toast("Gist pull failed");
+  }
+});
+
+loadFeed();
+</script>
 </body>
 </html>
