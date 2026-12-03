@@ -89,14 +89,18 @@ DIST_LOC_RE = re.compile(r"\b(\d{1,3}\s*mi(?:les?)?\s+from\s+[A-Z]{1,2}\d[A-Z\d]
 
 DEALER_PIPE_RE = re.compile(r"\|[^|]{2,35}\|[^|]{2,35}\|")
 
-HARD_DEALER_RE = re.compile(
-    r"(online[\s_-]*vehicle[\s_-]*solutions|vehicle[\s_-]*solutions|"
+NAMED_DEALERS_PATTERN = (
+    r"online[\s_-]*vehicle[\s_-]*solutions|vehicle[\s_-]*solutions|"
     r"simply[\s_-]*exports?|lhd[\s_-]*van[\s_-]*centre(?:[\s_-]*uk)?|5a[\s_-]*auto|chesham[\s_-]*lhd(?:164)?|"
     r"chesham\s+left\s+hand|aj[\s_-]*vans?|bucks[\s_-]*apex[\s_-]*automotive|the[\s_-]*motoring[\s_-]*team|"
     r"adp1[\s_-]*32|thackray[\s_-]*car[\s_-]*sales|uk[\s_-]*left[\s_-]*hand[\s_-]*drive|palm[\s_-]*prestige|"
     r"prestige[\s.]*lhd|euro\s*uk|lhd\s*place|world\s+of\s+lhd|trans\s*european|"
     r"left\s*hand\s*drive\s*centre|left\s*hand\s*drive\s*specialist|lhd\s*specialist|"
-    r"lhd\s*centre|continental\s*cars|european\s*car\s*centre|spanish\s+lhd\s+in\s+spain|"
+    r"lhd\s*centre|continental\s*cars|european\s*car\s*centre|spanish\s+lhd\s+in\s+spain"
+)
+
+HARD_DEALER_RE = re.compile(
+    r"(" + NAMED_DEALERS_PATTERN + r"|"
     r"\b(?:ltd|limited|llp|plc)\b|(?:\.london\b)|"
     r"\b(?:trade\s+seller|seller\s*:\s*trade|business\s+seller(?:\s+information)?|registered\s+as\s+a\s+business|"
     r"company\s+registration\s+number|vat\s+number|call\s+seller|"
@@ -112,6 +116,19 @@ DEALER_BLOCK_RE = re.compile(
     r"finance\s+available|low\s+rate\s+finance|hp\s+and\s+pcp|part\s+exchange|px\s+welcome|"
     r"warranty\s+included|months\s+warranty|extendable\s+warranty|delivery\s+available|"
     r"nationwide\s+delivery|card\s+payments|all\s+major\s+cards|admin\s+fee)\b",
+    re.I,
+)
+
+# eBay-specific detail regex avoids eBay's own page chrome ("eBay (UK) Limited", "Card payments", etc.)
+EBAY_DETAIL_DEALER_RE = re.compile(
+    r"(" + NAMED_DEALERS_PATTERN + r"|"
+    r"\b(?:business\s+seller(?:\s+information)?|registered\s+as\s+a\s+business(?:\s+seller)?|"
+    r"company\s+registration\s+number|vat\s+number|call\s+seller|trade\s+seller|"
+    r"dealership|motor\s+group|motor\s+company|car\s+sales|autosales|auto\s+centre|"
+    r"showroom|forecourt|in\s+stock|our\s+stock|vehicle\s+in\s+stock|open\s+7\s+days|"
+    r"viewings?\s+by\s+appointment|appointment\s+only|vat\s+qualifying|plus\s+vat|\+\s*vat|"
+    r"part\s+exchange|px\s+welcome|warranty\s+included|months\s+warranty|extendable\s+warranty|"
+    r"low\s+rate\s+finance|hp\s+and\s+pcp|admin\s+fee)\b)",
     re.I,
 )
 
@@ -223,7 +240,7 @@ def get_html(url, js=True, proxy=True, wait=0, wait_for="", gb=False, timeout=55
     if proxy: p["premium_proxy"] = "true"
     if gb: p["proxy_country"] = "gb"
 
-    for attempt in range(2):
+    for attempt in range(3):
         try:
             r = requests.get("https://api.zenrows.com/v1/", params=p, timeout=timeout)
             if r.status_code == 422 and wait_for:
@@ -231,11 +248,14 @@ def get_html(url, js=True, proxy=True, wait=0, wait_for="", gb=False, timeout=55
                 p["wait"] = str(wait or 4500)
                 wait_for = ""
                 continue
+            if r.status_code in (429, 502, 503, 504) and attempt < 2:
+                time.sleep(2.5 * (attempt + 1))
+                continue
             r.raise_for_status()
             return r.text
-        except (requests.exceptions.ReadTimeout, requests.exceptions.ConnectionError):
-            if attempt == 0:
-                time.sleep(2.5)
+        except (requests.exceptions.ReadTimeout, requests.exceptions.ConnectionError, requests.exceptions.ChunkedEncodingError):
+            if attempt < 2:
+                time.sleep(2.5 * (attempt + 1))
                 continue
             raise
 
@@ -249,18 +269,21 @@ def verify_detail_seller(item):
     if site == "Autotrader":
         return "pass"
 
+    time.sleep(0.5)
+
     if site == "eBay Motors":
         try:
-            html = get_html(item["url"], js=False, proxy=True, wait=0, gb=True, timeout=22)
+            html = get_html(item["url"], js=True, proxy=True, wait=1500, gb=True, timeout=45)
             low_html = html.lower()
             if len(html) < 5000 or "pardon our interruption" in low_html:
-                return "ebay_fallback"
+                print(f"[eBay challenge - retry next run] {item['title'][:50]}")
+                return "error"
             soup = BeautifulSoup(html, "lxml")
             for tag in soup(["script", "style", "nav", "footer"]):
                 tag.decompose()
             page_txt = soup.get_text(" ", strip=True)
             body_txt = main_listing_body(page_txt)
-            if DEALER_BLOCK_RE.search(body_txt) or DEALER_PIPE_RE.search(body_txt[:1500]):
+            if EBAY_DETAIL_DEALER_RE.search(body_txt) or DEALER_PIPE_RE.search(body_txt[:2000]):
                 print(f"[BLOCKED TRADER] eBay Motors: {item['title'][:55]}")
                 return "reject"
             if not POS.search(body_txt) or NEG.search(item["title"]):
@@ -277,11 +300,12 @@ def verify_detail_seller(item):
             if item.get("town") == "UK Nationwide":
                 item["town"] = extract_town(body_txt)
             return "pass"
-        except Exception:
-            return "ebay_fallback"
+        except Exception as e:
+            print(f"[eBay detail check failed - retry next run] {item['url']}: {e}")
+            return "error"
 
     try:
-        html = get_html(item["url"], js=True, proxy=True, wait=1200, gb=True, timeout=40)
+        html = get_html(item["url"], js=True, proxy=True, wait=1200, gb=True, timeout=45)
         soup = BeautifulSoup(html, "lxml")
         for tag in soup(["script", "style", "nav", "footer"]):
             tag.decompose()
@@ -294,7 +318,6 @@ def verify_detail_seller(item):
         if site == "Gumtree" and "send seller a message" not in low and "posting for" not in low:
             print(f"[UNVERIFIED GUMTREE SHELL] {item['url']}")
             return "error"
-        # Require explicit LHD marker in main listing body for all keyword-searched classifieds
         if site in ("Gumtree", "Preloved", "Car & Classic"):
             if not POS.search(body_txt) or NEG.search(item["title"]):
                 print(f"[BLOCKED NON-LHD] {site}: {item['title'][:55]}")
@@ -702,6 +725,7 @@ def main():
 
     prev_map = {}
     blocked_urls = {}
+    purged_rhd_cache = 0
     try:
         with open("listings.json", "r", encoding="utf-8") as f:
             payload = json.load(f)
@@ -712,8 +736,11 @@ def main():
                 except Exception:
                     pass
             for item in payload.get("listings", []):
-                combo = f"{item.get('title', '')} {item.get('vrm', '')} {item.get('notes', '')}"
+                combo = f"{item.get('title', '')} {item.get('vrm', '')} {item.get('notes', '')} {item.get('url', '')}"
                 site = (item.get("platforms") or [""])[0]
+                if site in ("Gumtree", "Preloved", "eBay Motors") and not POS.search(combo):
+                    purged_rhd_cache += 1
+                    continue
                 if (
                     item.get("fingerprint")
                     and item.get("url") not in blocked_urls
@@ -729,10 +756,7 @@ def main():
                     item.setdefault("priceDroppedAt", "")
                     item.setdefault("alerted", True)
                     item.setdefault("lastAlertedPrice", item.get("askPrice", 0))
-                    # Carry forward verified flag for sites unaffected by the Gumtree/Preloved LHD fix
-                    if site in ("Autotrader", "PistonHeads", "Car & Classic") and item.get("detailCheckV2") is True:
-                        item["detailCheckV3"] = True
-                    elif site == "eBay Motors" and item.get("detailCheckV2") is True and POS.search(combo):
+                    if site in ("Autotrader", "PistonHeads", "Car & Classic") and (item.get("detailCheckV2") is True or item.get("detailCheckV3") is True):
                         item["detailCheckV3"] = True
                     if not item.get("mileage"):
                         mv, ml = extract_mileage(combo)
@@ -747,6 +771,9 @@ def main():
     except Exception:
         pass
 
+    if purged_rhd_cache:
+        print(f"Purged {purged_rhd_cache} cached non-LHD Gumtree/Preloved/eBay listings before sweep")
+
     had_prev_cache = len(prev_map) > 0
 
     # (site, url_fn, base, selector, trusted, js, proxy, wait, wait_for, gb, max_len, max_pages, stagger)
@@ -754,18 +781,18 @@ def main():
         ("Autotrader", lambda pg: f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&channel=cars&keywords=left%20hand%20drive&page={pg}&postcode=UB9%205AA&seller-type=private&sort=most-recent&year-from={MIN_YEAR}", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, 4500, "a[href*='/car-details/'], [data-testid='no-results']", True, 3500, 5, 0.0),
         ("eBay Motors", lambda pg: f"https://www.ebay.co.uk/sch/9801/i.html?_nkw=left+hand+drive&LH_Private=1&LH_SpecificSeller=1&_fss=1&_saslop=2&_sasl={BLOCKED_EBAY_SELLERS}&Model%2520Year={EBAY_YEARS}&_sop=10&_ipg=60&_pgn={pg}", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, 0, "", False, 2200, 3, 0.0),
         ("eBay Motors", lambda pg: f"https://www.ebay.co.uk/sch/9801/i.html?_nkw=lhd&LH_Private=1&LH_SpecificSeller=1&_fss=1&_saslop=2&_sasl={BLOCKED_EBAY_SELLERS}&Model%2520Year={EBAY_YEARS}&_sop=10&_ipg=60&_pgn={pg}", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, 0, "", False, 2200, 3, 2.0),
-        ("Gumtree", lambda pg: f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/srpsearch+left+hand+drive?seller_type=private" if pg == 1 else f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/page{pg}/srpsearch+left+hand+drive?seller_type=private", "https://www.gumtree.com", "a[href*='/p/']", True, True, True, 1200, "", True, 2200, 2, 0.0),
-        ("Gumtree", lambda pg: f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/srpsearch+lhd?seller_type=private" if pg == 1 else f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/page{pg}/srpsearch+lhd?seller_type=private", "https://www.gumtree.com", "a[href*='/p/']", True, True, True, 1200, "", True, 2200, 2, 1.5),
+        ("Gumtree", lambda pg: f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/srpsearch+left+hand+drive?seller_type=private" if pg == 1 else f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/page{pg}/srpsearch+left+hand+drive?seller_type=private", "https://www.gumtree.com", "a[href*='/p/']", False, True, True, 1200, "", True, 2200, 2, 0.0),
+        ("Gumtree", lambda pg: f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/srpsearch+lhd?seller_type=private" if pg == 1 else f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/page{pg}/srpsearch+lhd?seller_type=private", "https://www.gumtree.com", "a[href*='/p/']", False, True, True, 1200, "", True, 2200, 2, 1.5),
         ("PistonHeads", lambda pg: f"https://www.pistonheads.com/buy/search?lhd=true&seller-type=private&page={pg}&year-from={MIN_YEAR}", "https://www.pistonheads.com", "a[href*='/buy/listing/']", True, True, True, 1500, "", True, 2200, 3, 0.0),
         ("Car & Classic", lambda pg: f"https://www.carandclassic.com/search?country%5B0%5D=GB&min_year={MIN_YEAR}&q=lhd&page={pg}", "https://www.carandclassic.com", "a[href*='/l/'], a[href*='/car/'], a[href*='/auctions/']", True, True, True, 2500, "", True, 2200, 2, 0.0),
         ("Car & Classic", lambda pg: f"https://www.carandclassic.com/search?country%5B0%5D=GB&min_year={MIN_YEAR}&q=left+hand+drive&page={pg}", "https://www.carandclassic.com", "a[href*='/l/'], a[href*='/car/'], a[href*='/auctions/']", True, True, True, 2500, "", True, 2200, 2, 2.0),
-        ("Preloved", lambda pg: f"https://www.preloved.co.uk/classifieds/motoring/cars?keyword=left+hand+drive&page={pg}", "https://www.preloved.co.uk", "a[href*='/adverts/show/']", True, True, True, 1200, "", True, 2200, 3, 0.0),
+        ("Preloved", lambda pg: f"https://www.preloved.co.uk/classifieds/motoring/cars?keyword=left+hand+drive&page={pg}", "https://www.preloved.co.uk", "a[href*='/adverts/show/']", False, True, True, 1200, "", True, 2200, 3, 0.0),
     ]
 
     raw = []
     site_counts = {}
     site_errors = {}
-    with ThreadPoolExecutor(max_workers=5) as pool:
+    with ThreadPoolExecutor(max_workers=4) as pool:
         futures = [pool.submit(sweep_source, cfg, now_iso) for cfg in sources]
         for fut in as_completed(futures):
             site_name, items, had_err = fut.result()
@@ -777,6 +804,7 @@ def main():
     unverified_by_fp = {}
     ebay_checked_count = 0
     skipped_cached_traders = 0
+    ebay_cap = 20
 
     for x in raw:
         if x["url"] in blocked_urls:
@@ -791,7 +819,7 @@ def main():
             x["detailCheckV3"] = True
             verified_raw.append(x)
         elif site == "eBay Motors":
-            if fp not in unverified_by_fp and ebay_checked_count < 35:
+            if fp not in unverified_by_fp and ebay_checked_count < ebay_cap:
                 unverified_by_fp[fp] = x
                 ebay_checked_count += 1
             elif fp not in unverified_by_fp:
@@ -801,12 +829,12 @@ def main():
         elif fp not in unverified_by_fp:
             unverified_by_fp[fp] = x
 
-    # Re-audit cached Gumtree, Preloved & eBay listings missing detailCheckV3 to purge RHD stragglers
+    # Re-audit cached Gumtree, Preloved & eBay listings missing detailCheckV3
     for fp, prev in list(prev_map.items()):
         site = (prev.get("platforms") or [""])[0]
         if site in ("Gumtree", "Preloved", "eBay Motors") and prev.get("detailCheckV3") is not True and fp not in unverified_by_fp:
             if site == "eBay Motors":
-                if ebay_checked_count >= 35:
+                if ebay_checked_count >= ebay_cap:
                     continue
                 ebay_checked_count += 1
             unverified_by_fp[fp] = dict(prev)
@@ -815,7 +843,7 @@ def main():
         print(f"Skipped {skipped_cached_traders} previously blocked trader/non-LHD URLs (0 ZenRows credits used)")
 
     if unverified_by_fp:
-        with ThreadPoolExecutor(max_workers=6) as pool:
+        with ThreadPoolExecutor(max_workers=3) as pool:
             fut_map = {pool.submit(verify_detail_seller, x): x for x in unverified_by_fp.values()}
             for fut in as_completed(fut_map):
                 item = fut_map[fut]
@@ -823,10 +851,6 @@ def main():
                 if verdict == "pass":
                     item["sellerVerified"] = True
                     item["detailCheckV3"] = True
-                    verified_raw.append(item)
-                elif verdict == "ebay_fallback":
-                    item["sellerVerified"] = True
-                    item["detailCheckV3"] = False
                     verified_raw.append(item)
                 elif verdict == "reject":
                     blocked_urls[item["url"]] = now_iso
