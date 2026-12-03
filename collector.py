@@ -26,9 +26,10 @@ APP_URL = os.environ.get("LHD_RADAR_URL", "").strip()
 
 DEFAULT_CONFIG = {
     "fastSources": ["Autotrader", "eBay Motors", "Gumtree"],
+    "blockPhrases": [],
     "criteria": {
         "minYear": 2005,
-        "maxPrice": 35000,
+        "maxPrice": 300000,
         "transmissions": [],
         "cleanOnly": True,
         "keywords": [],
@@ -62,7 +63,11 @@ POS = re.compile(
     re.I,
 )
 NEG = re.compile(
-    r"\b(not\s+lhd|rhd|right[\s-]?hand[\s-]?drive|headlight|headlamp|mirror|wiper|carpet|mat|dash|"
+    r"\b(not\s+lhd|rhd|right[\s-]?hand[\s-]?drive|"
+    r"country\s+(?:it\s+is\s+)?destined\s+for\s+is\s+left[\s-]?hand|"
+    r"unfortunately[^.!?]{0,60}left[\s-]?hand[\s-]?drive|"
+    r"need(?:s|ed)?\s+(?:a\s+)?left[\s-]?hand[\s-]?drive|"
+    r"headlight|headlamp|mirror|wiper|carpet|mat|dash|"
     r"conversion|breaking|motorbike|motorcycle|scooter|moped|speed\s+twin|static\s+caravan)\b",
     re.I,
 )
@@ -173,6 +178,8 @@ ACRONYMS = {
     "CR-V", "HR-V", "RAV4", "MX-5", "RX", "NX", "LX", "XC40", "XC60", "XC90",
 }
 
+ACTIVE_BLOCK_PHRASES = []
+
 
 def load_config():
     cfg = json.loads(json.dumps(DEFAULT_CONFIG))
@@ -181,6 +188,8 @@ def load_config():
             user_cfg = json.load(f)
         if isinstance(user_cfg.get("fastSources"), list) and user_cfg["fastSources"]:
             cfg["fastSources"] = user_cfg["fastSources"]
+        if isinstance(user_cfg.get("blockPhrases"), list):
+            cfg["blockPhrases"] = [str(p).strip().lower() for p in user_cfg["blockPhrases"] if str(p).strip()]
         if isinstance(user_cfg.get("criteria"), dict):
             cfg["criteria"].update(user_cfg["criteria"])
         if isinstance(user_cfg.get("alerts"), dict):
@@ -190,6 +199,13 @@ def load_config():
     except Exception as e:
         print(f"[config.json warning - using defaults] {e}")
     return cfg
+
+
+def is_blocked_phrase(txt):
+    if not ACTIVE_BLOCK_PHRASES:
+        return False
+    low = txt.lower()
+    return any(p in low for p in ACTIVE_BLOCK_PHRASES)
 
 
 def evaluate_criteria(item, cfg):
@@ -366,6 +382,9 @@ def verify_detail_seller(item):
         if m_dealer:
             print(f"[BLOCKED TRADER] {site} (matched='{m_dealer.group(0)}'): {item['title'][:55]}")
             return "reject"
+        if NEG.search(body_txt) or is_blocked_phrase(body_txt):
+            print(f"[BLOCKED NON-LHD] {site}: {item['title'][:55]}")
+            return "reject"
         if site == "Gumtree" and "send seller a message" not in low and "posting for" not in low:
             print(f"[UNVERIFIED GUMTREE SHELL] {item['url']}")
             return "error"
@@ -412,6 +431,7 @@ def valid(txt, ask, site, trusted=False):
     return (
         (1200 <= ask <= 350000)
         and not NEG.search(txt)
+        and not is_blocked_phrase(txt)
         and is_2005_plus(txt)
         and (trusted or bool(POS.search(txt)))
         and is_private_seller(txt, site)
@@ -812,7 +832,9 @@ def dispatch_whatsapp_alerts(final_listings, had_prev_cache, cfg):
 
 
 def main():
+    global ACTIVE_BLOCK_PHRASES
     cfg = load_config()
+    ACTIVE_BLOCK_PHRASES = cfg.get("blockPhrases", [])
     print(
         "ZenRows active:", bool(KEY),
         "| Mode:", "DEEP" if DEEP_MODE else "FAST",
@@ -840,6 +862,9 @@ def main():
                 vrm_real = "" if item.get("vrm") == "LHD-UK" else (item.get("vrm") or "")
                 combo = f"{item.get('title', '')} {vrm_real} {item.get('notes', '')} {item.get('url', '')}"
                 site = (item.get("platforms") or [""])[0]
+                if NEG.search(combo) or is_blocked_phrase(combo):
+                    purged_rhd_cache += 1
+                    continue
                 if site in ("Gumtree", "Preloved") and not POS.search(combo):
                     purged_rhd_cache += 1
                     continue
@@ -874,7 +899,7 @@ def main():
         pass
 
     if purged_rhd_cache:
-        print(f"Purged {purged_rhd_cache} cached non-LHD Gumtree/Preloved listings before sweep")
+        print(f"Purged {purged_rhd_cache} cached non-LHD/blocked listings before sweep")
 
     had_prev_cache = len(prev_map) > 0
 
