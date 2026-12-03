@@ -2,9 +2,18 @@ name: Morning LHD Sweep
 
 on:
   schedule:
-    - cron: '10 6 * * *'
-    - cron: '10 9,12,15,18,21 * * *'
+    - cron: '10 6 * * *'       # Full DEEP morning sweep (06:10 UTC)
+    - cron: '15 10,14,18 * * *' # Lightweight FAST daytime sweeps for WhatsApp alerts
   workflow_dispatch:
+    inputs:
+      mode:
+        description: 'Sweep depth (fast = page 1 ~35s, deep = full multi-page)'
+        required: false
+        default: 'fast'
+        type: choice
+        options:
+          - fast
+          - deep
 
 permissions:
   contents: write
@@ -27,8 +36,15 @@ jobs:
       - name: Run LHD private collector
         env:
           ZENROWS_API_KEY: ${{ secrets.ZENROWS_API_KEY }}
+          WHATSAPP_PHONE: ${{ secrets.WHATSAPP_PHONE }}
+          TEXTMEBOT_API_KEY: ${{ secrets.TEXTMEBOT_API_KEY }}
+          CALLMEBOT_API_KEY: ${{ secrets.CALLMEBOT_API_KEY }}
+          TWILIO_ACCOUNT_SID: ${{ secrets.TWILIO_ACCOUNT_SID }}
+          TWILIO_AUTH_TOKEN: ${{ secrets.TWILIO_AUTH_TOKEN }}
+          TWILIO_WHATSAPP_FROM: ${{ secrets.TWILIO_WHATSAPP_FROM }}
+          LHD_RADAR_URL: ${{ secrets.LHD_RADAR_URL }}
         run: |
-          if [[ "${{ github.event.schedule }}" == "10 6 * * *" || "${{ github.event_name }}" == "workflow_dispatch" ]]; then
+          if [[ "${{ github.event.schedule }}" == "10 6 * * *" || "${{ github.event.inputs.mode }}" == "deep" ]]; then
             python -u collector.py --deep
           else
             python -u collector.py
@@ -36,8 +52,7 @@ jobs:
 
       - name: Commit updated listings
         run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git config user.name "LHD Radar Bot"
+          git config user.email "actions@users.noreply.github.com"
           git add listings.json
-          git diff --staged --quiet || git commit -m "Update private LHD listings [skip ci]"
-          git push
+          git diff --staged --quiet || (git commit -m "Update private UK LHD listings" && git push)
