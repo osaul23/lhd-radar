@@ -31,6 +31,9 @@
     --red: #D70015;
     --red-dot: #FF3B30;
     --red-soft: rgba(255, 59, 48, 0.13);
+    --logo-bg: #000000;
+    --logo-fg: #FFFFFF;
+    --logo-ring: rgba(0, 0, 0, 0.16);
     --glass-bg: rgba(255, 255, 255, 0.74);
     --glass-border: rgba(255, 255, 255, 0.65);
     --glass-ring: rgba(0, 0, 0, 0.07);
@@ -61,6 +64,9 @@
     --red: #FF453A;
     --red-dot: #FF453A;
     --red-soft: rgba(255, 69, 58, 0.16);
+    --logo-bg: #000000;
+    --logo-fg: #FFFFFF;
+    --logo-ring: rgba(255, 255, 255, 0.20);
     --glass-bg: rgba(36, 36, 40, 0.72);
     --glass-border: rgba(255, 255, 255, 0.16);
     --glass-ring: rgba(255, 255, 255, 0.08);
@@ -104,7 +110,7 @@
     flex-shrink: 0;
   }
 
-  /* Compact Frosted Navigation Bar (Appears smoothly on scroll) */
+  /* Compact Frosted Navigation Bar */
   .compact-nav {
     position: fixed;
     top: 0;
@@ -133,6 +139,11 @@
     align-items: center;
     justify-content: space-between;
   }
+  .compact-brand {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
   .compact-title {
     font-size: 17px;
     font-weight: 600;
@@ -150,7 +161,7 @@
     padding: calc(16px + env(safe-area-inset-top)) 16px 20px;
   }
 
-  /* Large Title Header */
+  /* Large Title Header & Black Logo Mark */
   .hero-header {
     display: flex;
     align-items: flex-end;
@@ -158,10 +169,34 @@
     gap: 12px;
     margin-bottom: 16px;
   }
+  .brand-lockup {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .logo-mark {
+    width: 42px;
+    height: 42px;
+    border-radius: 12px;
+    background: var(--logo-bg);
+    color: var(--logo-fg);
+    border: 0.5px solid var(--logo-ring);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16), 0 1px 0 rgba(255, 255, 255, 0.12) inset;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .logo-mark.sm {
+    width: 26px;
+    height: 26px;
+    border-radius: 8px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+  }
   .large-title {
     margin: 0;
     font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", system-ui, sans-serif;
-    font-size: 34px;
+    font-size: 32px;
     font-weight: 700;
     letter-spacing: -0.03em;
     line-height: 1.08;
@@ -359,6 +394,7 @@
     padding: 2px 4px 14px;
     font-size: 13px;
     color: var(--text-2);
+    font-variant-numeric: tabular-nums;
   }
   .subbar-link {
     display: inline-flex;
@@ -374,7 +410,7 @@
     height: 14px;
   }
 
-  /* Active Filter Summary Pills (Only shown when user sets custom sheet filters) */
+  /* Active Filter Summary Pills */
   .active-filters {
     display: none;
     flex-wrap: wrap;
@@ -448,7 +484,6 @@
     pointer-events: none;
   }
 
-  /* Compact top bar fallback when image is absent or fails to load */
   .card-media.no-photo {
     aspect-ratio: auto;
     background: transparent;
@@ -625,9 +660,6 @@
   .card-source {
     color: var(--text-2);
     font-weight: 500;
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
   }
   .card-status {
     display: inline-flex;
@@ -637,15 +669,9 @@
     font-size: 12.5px;
     text-align: right;
   }
-  .card-status.clean {
-    color: var(--text-3);
-  }
-  .card-status.amber {
-    color: var(--amber);
-  }
-  .card-status.red {
-    color: var(--red);
-  }
+  .card-status.clean { color: var(--text-3); }
+  .card-status.amber { color: var(--amber); }
+  .card-status.red { color: var(--red); }
   .status-dot {
     width: 6px;
     height: 6px;
@@ -877,7 +903,6 @@
     margin: 16px 0 9px;
   }
 
-  /* Filter Sheet Option Pills */
   .option-grid {
     display: flex;
     flex-wrap: wrap;
@@ -901,7 +926,6 @@
     font-weight: 600;
   }
 
-  /* Primary & Secondary Apple Buttons */
   .btn-primary {
     width: 100%;
     height: 50px;
@@ -918,6 +942,7 @@
     text-decoration: none;
     cursor: pointer;
     transition: transform 0.18s var(--spring), opacity 0.18s ease;
+    font-variant-numeric: tabular-nums;
   }
   .btn-primary:active {
     transform: scale(0.98);
@@ -956,7 +981,6 @@
     margin-top: 12px;
   }
 
-  /* Detail Half-Sheet Content */
   .detail-img {
     width: 100%;
     aspect-ratio: 16 / 10;
@@ -1012,9 +1036,7 @@
     font-size: 14px;
     border-bottom: 0.5px solid var(--sep);
   }
-  .spec-row:last-child {
-    border-bottom: none;
-  }
+  .spec-row:last-child { border-bottom: none; }
   .spec-k { color: var(--text-2); }
   .spec-v { font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
 
@@ -1039,7 +1061,6 @@
     margin: 12px 0 18px;
   }
 
-  /* Sync Sheet Inputs */
   .sheet p.desc {
     margin: 0 0 12px;
     font-size: 13.5px;
@@ -1118,9 +1139,17 @@
 <!-- Collapsing Frosted Top Bar -->
 <div class="compact-nav" id="compactNav">
   <div class="compact-nav-inner">
-    <div>
-      <div class="compact-title">LHD Radar</div>
-      <div class="compact-meta" id="compactMeta">Private UK · 2005+</div>
+    <div class="compact-brand">
+      <span class="logo-mark sm" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <circle cx="12" cy="12" r="7"/>
+          <circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/>
+        </svg>
+      </span>
+      <div>
+        <div class="compact-title">LHD Radar</div>
+        <div class="compact-meta" id="compactMeta">Private UK · 2005+</div>
+      </div>
     </div>
     <div style="display:flex;gap:8px">
       <button class="glass-circle" data-action="sync" aria-label="Backup and Sync" style="width:34px;height:34px">
@@ -1136,11 +1165,21 @@
 <div class="wrap">
   <!-- Large Title Header -->
   <header class="hero-header" id="heroHeader">
-    <div>
-      <h1 class="large-title">LHD Radar</h1>
-      <div class="subtitle-row">
-        <span class="live-dot"></span>
-        <span id="metaLine">Syncing private UK feed…</span>
+    <div class="brand-lockup">
+      <span class="logo-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+          <circle cx="12" cy="12" r="8"/>
+          <circle cx="12" cy="12" r="4" opacity="0.55"/>
+          <circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none"/>
+          <path d="M12 4v2.5M19.5 12H17"/>
+        </svg>
+      </span>
+      <div>
+        <h1 class="large-title">LHD Radar</h1>
+        <div class="subtitle-row">
+          <span class="live-dot"></span>
+          <span id="metaLine">Syncing private UK feed…</span>
+        </div>
       </div>
     </div>
     <div class="hdr-actions">
@@ -1173,10 +1212,10 @@
   <!-- Animated Segmented Control -->
   <div class="seg" id="filterSeg" style="--idx:0">
     <div class="seg-thumb"></div>
-    <button data-filter="all" data-idx="0" class="active">All</button>
-    <button data-filter="clean" data-idx="1">Clean</button>
-    <button data-filter="drops" data-idx="2">Drops</button>
-    <button data-filter="flags" data-idx="3">Flags</button>
+    <button data-filter="all" data-idx="0" class="active" aria-pressed="true" id="segAll">All 0</button>
+    <button data-filter="clean" data-idx="1" aria-pressed="false" id="segClean">Clean 0</button>
+    <button data-filter="drops" data-idx="2" aria-pressed="false" id="segDrops">Drops 0</button>
+    <button data-filter="flags" data-idx="3" aria-pressed="false" id="segFlags">Flags 0</button>
   </div>
 
   <!-- Quiet Subbar -->
@@ -1200,18 +1239,18 @@
 
 <!-- Floating Liquid Glass Bottom Dock -->
 <div class="dock-wrap">
-  <nav class="dock" id="bottomNav" style="--tab-idx:0">
+  <nav class="dock" id="bottomNav" style="--tab-idx:0" aria-label="Primary Navigation">
     <div class="dock-pill"></div>
-    <button data-tab="feed" data-idx="0" class="active">
+    <button data-tab="feed" data-idx="0" class="active" aria-pressed="true">
       <svg class="ico" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/></svg>
       <span>Feed</span>
     </button>
-    <button data-tab="shortlist" data-idx="1">
+    <button data-tab="shortlist" data-idx="1" aria-pressed="false">
       <svg class="ico" viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.3 5.9.8-4.3 4.2 1 5.9L12 17l-5.2 2.7 1-5.9-4.3-4.2 5.9-.8L12 3.5z"/></svg>
       <span>Shortlist</span>
       <span class="dock-count" id="shortBadge">0</span>
     </button>
-    <button data-tab="passed" data-idx="2">
+    <button data-tab="passed" data-idx="2" aria-pressed="false">
       <svg class="ico" viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/></svg>
       <span>Passed</span>
       <span class="dock-count" id="passBadge">0</span>
@@ -1276,7 +1315,7 @@
     </div>
 
     <div style="margin-top:20px">
-      <button class="btn-primary" id="applyFiltersBtn">Show Results</button>
+      <button class="btn-primary" id="applyFiltersBtn">Show 0 Vehicles</button>
     </div>
   </div>
 </div>
@@ -1335,8 +1374,17 @@ let siteFilter = "";
 let activeDetailFp = null;
 let lastUndo = null;
 
-let shortlist = new Set(JSON.parse(localStorage.getItem(LS_SHORT) || "[]"));
-let passed = new Set(JSON.parse(localStorage.getItem(LS_PASS) || "[]"));
+function readSet(key) {
+  try {
+    const raw = JSON.parse(localStorage.getItem(key) || "[]");
+    return new Set(Array.isArray(raw) ? raw : []);
+  } catch {
+    return new Set();
+  }
+}
+
+let shortlist = readSet(LS_SHORT);
+let passed = readSet(LS_PASS);
 
 const $ = id => document.getElementById(id);
 const esc = s => String(s || "").replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
@@ -1421,7 +1469,7 @@ function getFilteredListings() {
     if (transFilter && (x.transmission || "").toLowerCase() !== transFilter.toLowerCase()) return false;
     if (siteFilter && !(x.platforms || []).includes(siteFilter)) return false;
     if (!q) return true;
-    const hay = `${x.title} ${x.town} ${x.vrm} ${(x.platforms || []).join(" ")} ${x.fuel} ${x.transmission} ${x.notes}`.toLowerCase();
+    const hay = `${x.title || ""} ${x.town || ""} ${x.vrm || ""} ${(x.platforms || []).join(" ")} ${x.fuel || ""} ${x.transmission || ""} ${x.notes || ""}`.toLowerCase();
     return hay.includes(q);
   });
 
@@ -1464,11 +1512,10 @@ function renderActiveFilterChips() {
 function render() {
   const { baseForTab, list, cleanCnt, dropsCnt, flagsCnt } = getFilteredListings();
 
-  const segBtns = $("filterSeg").querySelectorAll("button");
-  segBtns[0].textContent = `All ${baseForTab.length}`;
-  segBtns[1].textContent = `Clean ${cleanCnt}`;
-  segBtns[2].textContent = `Drops ${dropsCnt}`;
-  segBtns[3].textContent = `Flags ${flagsCnt}`;
+  $("segAll").textContent = `All ${baseForTab.length}`;
+  $("segClean").textContent = `Clean ${cleanCnt}`;
+  $("segDrops").textContent = `Drops ${dropsCnt}`;
+  $("segFlags").textContent = `Flags ${flagsCnt}`;
 
   const shortB = $("shortBadge");
   shortB.textContent = shortlist.size;
@@ -1535,7 +1582,7 @@ function render() {
           <div class="card-scrim"></div>
           <div class="overlay-left">${leftBadges}</div>
           <div class="overlay-right">
-            <button class="overlay-btn ${saved ? "saved" : ""}" data-act="short" data-fp="${fp}" aria-label="${saved ? "Remove from Shortlist" : "Shortlist"}">${SVG_STAR}</button>
+            <button class="overlay-btn ${saved ? "saved" : ""}" data-act="short" data-fp="${fp}" aria-pressed="${saved}" aria-label="${saved ? "Remove from Shortlist" : "Shortlist"}">${SVG_STAR}</button>
             <button class="overlay-btn" data-act="pass" data-fp="${fp}" aria-label="${isPassed ? "Restore to Feed" : "Pass"}">${isPassed ? SVG_RESTORE : SVG_X}</button>
           </div>
         </div>
@@ -1557,16 +1604,31 @@ function render() {
   }).join("");
 }
 
+function syncBodyScrollLock() {
+  document.body.style.overflow = document.querySelector(".sheet-backdrop.open") ? "hidden" : "";
+}
+
 function openSheet(id) {
   $(id).classList.add("open");
-  document.body.style.overflow = "hidden";
+  syncBodyScrollLock();
 }
 
 function closeSheet(id) {
   $(id).classList.remove("open");
-  if (!document.querySelector(".sheet-backdrop.open")) {
-    document.body.style.overflow = "";
-  }
+  if (id === "detailSheet") activeDetailFp = null;
+  syncBodyScrollLock();
+}
+
+function refreshDetailButtons(fp) {
+  const shortBtn = $("detailShortBtn");
+  const passBtn = $("detailPassBtn");
+  if (!shortBtn || !passBtn) return;
+  const saved = shortlist.has(fp);
+  const isPassed = passed.has(fp);
+  shortBtn.className = `btn-secondary ${saved ? "saved" : ""}`;
+  shortBtn.textContent = saved ? "Shortlisted" : "Shortlist";
+  passBtn.className = `btn-secondary ${isPassed ? "passed" : ""}`;
+  passBtn.textContent = isPassed ? "Restore to Feed" : "Pass";
 }
 
 function openDetail(fp) {
@@ -1574,8 +1636,6 @@ function openDetail(fp) {
   if (!x) return;
   activeDetailFp = fp;
 
-  const saved = shortlist.has(fp);
-  const isPassed = passed.has(fp);
   const drop = x.priceDrop || 0;
   const initP = x.initialPrice || x.askPrice;
   const primarySite = (x.platforms || ["Source"])[0];
@@ -1596,7 +1656,9 @@ function openDetail(fp) {
     ? flags.map(f => `<div class="flag-banner ${f.severity === "red" ? "red" : "amber"}"><span class="status-dot ${f.severity === "red" ? "red" : "amber"}"></span>${esc(f.label)}</div>`).join("")
     : `<div class="flag-banner clean">No paperwork or category flags detected</div>`;
 
-  $("detailSheetBody").innerHTML = `
+  const bodyEl = $("detailSheetBody");
+  bodyEl.scrollTop = 0;
+  bodyEl.innerHTML = `
     <div class="sheet-grabber"></div>
     <div class="sheet-head" style="margin-bottom:10px">
       <span style="font-size:13px;font-weight:600;color:var(--text-2)">${esc(primarySite)} · Private Seller</span>
@@ -1620,10 +1682,11 @@ function openDetail(fp) {
       ${SVG_EXT}
     </a>
     <div class="btn-row">
-      <button class="btn-secondary ${saved ? "saved" : ""}" id="detailShortBtn">${saved ? "Shortlisted" : "Shortlist"}</button>
-      <button class="btn-secondary ${isPassed ? "passed" : ""}" id="detailPassBtn">${isPassed ? "Restore to Feed" : "Pass"}</button>
+      <button class="btn-secondary" id="detailShortBtn">Shortlist</button>
+      <button class="btn-secondary" id="detailPassBtn">Pass</button>
     </div>`;
 
+  refreshDetailButtons(fp);
   openSheet("detailSheet");
 }
 
@@ -1634,21 +1697,25 @@ function toggleShortlist(fp) {
     shortlist.delete(fp);
     saveState();
     render();
+    refreshDetailButtons(fp);
     showToast("Removed from Shortlist", () => {
       shortlist.add(fp);
       saveState();
       render();
+      refreshDetailButtons(fp);
     });
   } else {
     shortlist.add(fp);
     passed.delete(fp);
     saveState();
     render();
+    refreshDetailButtons(fp);
     showToast("Added to Shortlist", () => {
       shortlist.delete(fp);
       if (wasPass) passed.add(fp);
       saveState();
       render();
+      refreshDetailButtons(fp);
     });
   }
 }
@@ -1695,7 +1762,7 @@ async function loadFeed(manual = false) {
     const r = await fetch(`listings.json?t=${Date.now()}`, { cache: "no-store" });
     if (!r.ok) throw new Error();
     const data = await r.json();
-    allListings = data.listings || [];
+    allListings = Array.isArray(data.listings) ? data.listings : [];
     listingMap = new Map(allListings.map(x => [x.fingerprint, x]));
     generatedAt = data.generatedAt || "";
     render();
@@ -1710,7 +1777,6 @@ async function loadFeed(manual = false) {
   }
 }
 
-/* Feed Click Delegation */
 $("feed").addEventListener("click", e => {
   const actBtn = e.target.closest("button[data-act]");
   if (actBtn) {
@@ -1724,14 +1790,12 @@ $("feed").addEventListener("click", e => {
   if (card) openDetail(card.dataset.fp);
 });
 
-/* Detail Sheet Actions */
 $("detailSheet").addEventListener("click", e => {
   if (e.target === $("detailSheet") || e.target.closest('[data-close="detailSheet"]')) {
     return closeSheet("detailSheet");
   }
   if (e.target.closest("#detailShortBtn") && activeDetailFp) {
     toggleShortlist(activeDetailFp);
-    openDetail(activeDetailFp);
   }
   if (e.target.closest("#detailPassBtn") && activeDetailFp) {
     const fp = activeDetailFp;
@@ -1740,30 +1804,35 @@ $("detailSheet").addEventListener("click", e => {
   }
 });
 
-/* Segmented Control */
 $("filterSeg").addEventListener("click", e => {
   const b = e.target.closest("button[data-filter]");
   if (!b) return;
-  $("filterSeg").querySelectorAll("button").forEach(x => x.classList.remove("active"));
+  $("filterSeg").querySelectorAll("button").forEach(x => {
+    x.classList.remove("active");
+    x.setAttribute("aria-pressed", "false");
+  });
   b.classList.add("active");
+  b.setAttribute("aria-pressed", "true");
   $("filterSeg").style.setProperty("--idx", b.dataset.idx);
   activeFilter = b.dataset.filter;
   render();
 });
 
-/* Bottom Glass Dock */
 $("bottomNav").addEventListener("click", e => {
   const b = e.target.closest("button[data-tab]");
   if (!b) return;
-  $("bottomNav").querySelectorAll("button").forEach(x => x.classList.remove("active"));
+  $("bottomNav").querySelectorAll("button").forEach(x => {
+    x.classList.remove("active");
+    x.setAttribute("aria-pressed", "false");
+  });
   b.classList.add("active");
+  b.setAttribute("aria-pressed", "true");
   $("bottomNav").style.setProperty("--tab-idx", b.dataset.idx);
   activeTab = b.dataset.tab;
   render();
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
-/* Search Field */
 $("searchInput").addEventListener("input", () => {
   $("searchClear").classList.toggle("show", $("searchInput").value.length > 0);
   render();
@@ -1775,14 +1844,12 @@ $("searchClear").addEventListener("click", () => {
   render();
 });
 
-/* Header Actions */
 $("themeBtn").addEventListener("click", () => {
   applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
 });
 document.querySelectorAll('[data-action="refresh"]').forEach(b => b.addEventListener("click", () => loadFeed(true)));
 document.querySelectorAll('[data-action="sync"]').forEach(b => b.addEventListener("click", () => openSheet("syncSheet")));
 
-/* Filter Sheet Logic */
 function syncOptionGroup(groupId, activeVal) {
   $(groupId).querySelectorAll(".opt-pill").forEach(p => {
     p.classList.toggle("active", p.dataset.val === String(activeVal));
@@ -1829,20 +1896,28 @@ $("activeFilters").addEventListener("click", e => {
   render();
 });
 
-/* Sheet Close Handlers */
 ["filterSheet", "syncSheet"].forEach(id => {
   $(id).addEventListener("click", e => {
     if (e.target === $(id) || e.target.closest(`[data-close="${id}"]`)) closeSheet(id);
   });
 });
 
-/* Collapsing Large Title Observer */
+document.addEventListener("keydown", e => {
+  if (e.key !== "Escape") return;
+  const open = document.querySelector(".sheet-backdrop.open");
+  if (open) closeSheet(open.id);
+});
+
 new IntersectionObserver(([entry]) => {
   $("compactNav").classList.toggle("visible", !entry.isIntersecting);
 }, { threshold: 0, rootMargin: "-12px 0px 0px 0px" }).observe($("heroHeader"));
 
-/* Backup & GitHub Gist Sync */
-const savedGist = JSON.parse(localStorage.getItem(LS_GIST) || "{}");
+let savedGist = {};
+try {
+  savedGist = JSON.parse(localStorage.getItem(LS_GIST) || "{}");
+} catch {
+  savedGist = {};
+}
 $("gistId").value = savedGist.id || "";
 $("gistToken").value = savedGist.token || "";
 
@@ -1866,17 +1941,20 @@ $("exportCopyBtn").addEventListener("click", async () => {
 
 $("exportFileBtn").addEventListener("click", () => {
   const blob = new Blob([getBackupPayload()], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
   const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
+  a.href = url;
   a.download = `lhd-radar-backup-${new Date().toISOString().slice(0, 10)}.json`;
   a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 });
 
 $("importBtn").addEventListener("click", () => {
   try {
     const obj = JSON.parse($("importArea").value.trim());
-    shortlist = new Set(obj.shortlist || []);
-    passed = new Set(obj.passed || []);
+    if (!obj || !Array.isArray(obj.shortlist) || !Array.isArray(obj.passed)) throw new Error();
+    shortlist = new Set(obj.shortlist);
+    passed = new Set(obj.passed);
     saveState();
     render();
     $("importArea").value = "";
@@ -1926,8 +2004,9 @@ $("gistPullBtn").addEventListener("click", async () => {
     const res = await r.json();
     const raw = res.files?.["lhd-radar-state.json"]?.content;
     const obj = JSON.parse(raw);
-    shortlist = new Set(obj.shortlist || []);
-    passed = new Set(obj.passed || []);
+    if (!obj || !Array.isArray(obj.shortlist) || !Array.isArray(obj.passed)) throw new Error();
+    shortlist = new Set(obj.shortlist);
+    passed = new Set(obj.passed);
     saveState();
     render();
     closeSheet("syncSheet");
