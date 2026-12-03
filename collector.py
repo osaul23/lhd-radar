@@ -13,10 +13,9 @@ from bs4 import BeautifulSoup
 KEY = os.environ.get("ZENROWS_API_KEY", "").strip()
 DEEP_MODE = "--deep" in sys.argv
 MIN_YEAR = 2005
-SCHEMA_VERSION = 5
+SCHEMA_VERSION = 6
 EBAY_YEARS = "%7C".join(str(y) for y in range(MIN_YEAR, 2028))
 
-# WhatsApp Alert Configuration (auto-detects whichever provider secret is set)
 WA_PHONE = os.environ.get("WHATSAPP_PHONE", "").strip()
 TEXTMEBOT_KEY = os.environ.get("TEXTMEBOT_API_KEY", "").strip()
 CALLMEBOT_KEY = os.environ.get("CALLMEBOT_API_KEY", "").strip()
@@ -25,7 +24,24 @@ TWILIO_TOKEN = os.environ.get("TWILIO_AUTH_TOKEN", "").strip()
 TWILIO_FROM = os.environ.get("TWILIO_WHATSAPP_FROM", "").strip()
 APP_URL = os.environ.get("LHD_RADAR_URL", "").strip()
 
-# eBay caps _sasl at 10 seller IDs; additional dealers caught via card & body checks
+DEFAULT_CONFIG = {
+    "fastSources": ["Autotrader", "eBay Motors", "Gumtree"],
+    "criteria": {
+        "minYear": 2005,
+        "maxPrice": 35000,
+        "transmissions": [],
+        "cleanOnly": True,
+        "keywords": [],
+        "excludeKeywords": ["spares", "non runner", "gearbox fault", "engine fault"],
+    },
+    "alerts": {
+        "alertOnNewMatches": True,
+        "alertOnAllNewClean": False,
+        "minPriceDropAlert": 250,
+        "maxAlertsPerRun": 6,
+    },
+}
+
 BLOCKED_EBAY_SELLERS = ",".join([
     "online_vehicle_solutions",
     "lhdvancentreuk",
@@ -65,8 +81,6 @@ NOISE = re.compile(
     r"Save|Compare|New listing|Opens in a new window or tab|£\s?[\d,]+(?:\.\d{2})?)",
     re.I,
 )
-
-# Strips redundant LHD labels & Gumtree card dumps from displayed titles
 LHD_LABEL_RE = re.compile(
     r"(?:^|[\s•|/,\-–—(\[])(?:left[\s-]?hand[\s-]?drive|left[\s-]?hand|lhd)(?:[\s•|/,\-–—)\]]|$)",
     re.I,
@@ -158,6 +172,53 @@ ACRONYMS = {
     "UK", "EU", "MOT", "FSH", "ULEZ", "PHEV", "MHEV", "EV", "CC", "GMC", "RAM",
     "CR-V", "HR-V", "RAV4", "MX-5", "RX", "NX", "LX", "XC40", "XC60", "XC90",
 }
+
+
+def load_config():
+    cfg = json.loads(json.dumps(DEFAULT_CONFIG))
+    try:
+        with open("config.json", "r", encoding="utf-8") as f:
+            user_cfg = json.load(f)
+        if isinstance(user_cfg.get("fastSources"), list) and user_cfg["fastSources"]:
+            cfg["fastSources"] = user_cfg["fastSources"]
+        if isinstance(user_cfg.get("criteria"), dict):
+            cfg["criteria"].update(user_cfg["criteria"])
+        if isinstance(user_cfg.get("alerts"), dict):
+            cfg["alerts"].update(user_cfg["alerts"])
+    except FileNotFoundError:
+        pass
+    except Exception as e:
+        print(f"[config.json warning - using defaults] {e}")
+    return cfg
+
+
+def evaluate_criteria(item, cfg):
+    c = cfg["criteria"]
+    ask = item.get("askPrice") or 0
+    year = item.get("year")
+    flags = item.get("flags") or []
+    blob = f"{item.get('title', '')} {item.get('notes', '')} {item.get('town', '')}".lower()
+
+    if c.get("cleanOnly") and flags:
+        return False
+    if c.get("maxPrice") and ask > c["maxPrice"]:
+        return False
+    if c.get("minYear") and year and year < c["minYear"]:
+        return False
+
+    trans_list = [t.lower() for t in (c.get("transmissions") or []) if t]
+    if trans_list and (item.get("transmission") or "").lower() not in trans_list:
+        return False
+
+    excludes = [k.lower() for k in (c.get("excludeKeywords") or []) if k]
+    if any(k in blob for k in excludes):
+        return False
+
+    keywords = [k.lower() for k in (c.get("keywords") or []) if k]
+    if keywords and not any(k in blob for k in keywords):
+        return False
+
+    return True
 
 
 def is_private_seller(txt, site):
@@ -284,14 +345,11 @@ def get_html(url, js=True, proxy=True, wait=0, wait_for="", gb=False, timeout=55
 
 
 def main_listing_body(page_txt):
-    """Truncates related/similar car recommendations so they cannot spoof LHD or trader checks."""
     return SIMILAR_SPLIT_RE.split(page_txt, maxsplit=1)[0][:6500]
 
 
 def verify_detail_seller(item):
-    """Returns 'pass', 'reject' (permanent trader/non-LHD/non-UK), or 'error' (transient)."""
     site = (item.get("platforms") or [""])[0]
-    # Autotrader uses seller-type=private + __NEXT_DATA__; eBay /itm/ blocks non-JS/422/400 so relies on search filters
     if site in ("Autotrader", "eBay Motors"):
         return "pass"
 
@@ -460,6 +518,7 @@ def make_item(site, title, full_txt, ask, url, now_iso, image="", town_override=
         "sellerType": "private",
         "sellerVerified": (site in ("Autotrader", "eBay Motors")),
         "detailCheckV3": (site in ("Autotrader", "eBay Motors")),
+        "matchedCriteria": False,
         "image": image,
         "flags": flags_for(full_txt),
         "notes": clean_title_str(full_txt, full_txt, strip_lhd=False)[:300],
@@ -682,46 +741,58 @@ def send_whatsapp_message(body):
     return False
 
 
-def dispatch_whatsapp_alerts(final_listings, had_prev_cache):
+def dispatch_whatsapp_alerts(final_listings, had_prev_cache, cfg):
     if not WA_PHONE or not (TEXTMEBOT_KEY or CALLMEBOT_KEY or (TWILIO_SID and TWILIO_TOKEN and TWILIO_FROM)):
         return
 
+    a_cfg = cfg["alerts"]
+    min_drop = int(a_cfg.get("minPriceDropAlert", 250))
+    max_per_run = int(a_cfg.get("maxAlertsPerRun", 6))
+
+    new_matches = [
+        x for x in final_listings
+        if not x.get("alerted") and x.get("matchedCriteria")
+    ] if a_cfg.get("alertOnNewMatches", True) else []
+
     new_clean = [
         x for x in final_listings
-        if not x.get("alerted") and len(x.get("flags") or []) == 0
-    ]
+        if not x.get("alerted") and not x.get("matchedCriteria") and len(x.get("flags") or []) == 0
+    ] if a_cfg.get("alertOnAllNewClean", False) else []
+
     new_drops = [
         x for x in final_listings
         if x.get("alerted")
-        and x.get("askPrice", 0) <= (x.get("lastAlertedPrice") or x.get("initialPrice") or x.get("askPrice", 0)) - 250
+        and x.get("askPrice", 0) <= (x.get("lastAlertedPrice") or x.get("initialPrice") or x.get("askPrice", 0)) - min_drop
     ]
 
-    if not new_clean and not new_drops:
-        print("WhatsApp: no new clean arrivals or >=£250 price drops.")
+    if not new_matches and not new_clean and not new_drops:
+        print("WhatsApp: no new criteria matches or qualifying price drops.")
         return
 
     lines = ["*LHD Radar — Private UK Alert*"]
 
-    if not had_prev_cache or len(new_clean) > 20:
-        lines.append(f"Initial/bulk sync: {len(new_clean)} clean private LHD cars added.")
+    if not had_prev_cache or (len(new_matches) + len(new_clean)) > 20:
+        lines.append(f"Bulk sync: {len(new_matches)} criteria matches added.")
         if APP_URL:
             lines.append(APP_URL)
         if send_whatsapp_message("\n".join(lines)):
-            for x in new_clean + new_drops:
+            for x in new_matches + new_clean + new_drops:
                 x["alerted"] = True
                 x["lastAlertedPrice"] = x["askPrice"]
         return
 
-    if new_clean:
-        lines.append(f"\n*New Clean Arrivals ({len(new_clean)}):*")
-        for x in new_clean[:5]:
+    arrivals = new_matches + new_clean
+    if arrivals:
+        lines.append(f"\n*New Arrivals ({len(arrivals)}):*")
+        for x in arrivals[:max_per_run]:
+            tag = "[MATCH] " if x.get("matchedCriteria") else ""
             specs = " · ".join(p for p in [x.get("mileage"), x.get("transmission"), x.get("town")] if p and p != "UK Nationwide")
             plat = (x.get("platforms") or [""])[0]
-            lines.append(f"• *£{x['askPrice']:,}* — {x['title'][:58]}")
+            lines.append(f"• {tag}*£{x['askPrice']:,}* — {x['title'][:56]}")
             lines.append(f"  {plat}{(' · ' + specs) if specs else ''}")
             lines.append(f"  {x['url']}")
-        if len(new_clean) > 5:
-            lines.append(f"  +{len(new_clean) - 5} more in LHD Radar")
+        if len(arrivals) > max_per_run:
+            lines.append(f"  +{len(arrivals) - max_per_run} more in LHD Radar")
 
     if new_drops:
         lines.append(f"\n*Price Drops ({len(new_drops)}):*")
@@ -735,13 +806,19 @@ def dispatch_whatsapp_alerts(final_listings, had_prev_cache):
         lines.append(f"\nOpen Radar: {APP_URL}")
 
     if send_whatsapp_message("\n".join(lines)):
-        for x in new_clean + new_drops:
+        for x in arrivals + new_drops:
             x["alerted"] = True
             x["lastAlertedPrice"] = x["askPrice"]
 
 
 def main():
-    print("ZenRows active:", bool(KEY), "| Mode:", "DEEP" if DEEP_MODE else "FAST", "| Filter: STRICT PRIVATE ONLY | Min year:", MIN_YEAR)
+    cfg = load_config()
+    print(
+        "ZenRows active:", bool(KEY),
+        "| Mode:", "DEEP" if DEEP_MODE else "FAST",
+        "| Fast sources:", ",".join(cfg["fastSources"]),
+        "| Min year:", MIN_YEAR,
+    )
     now = datetime.now(timezone.utc)
     now_iso = now.isoformat()
     cutoff = now - timedelta(days=14)
@@ -801,8 +878,7 @@ def main():
 
     had_prev_cache = len(prev_map) > 0
 
-    # (site, url_fn, base, selector, trusted, js, proxy, wait, wait_for, gb, max_len, max_pages, stagger)
-    sources = [
+    all_sources = [
         ("Autotrader", lambda pg: f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&channel=cars&keywords=left%20hand%20drive&page={pg}&postcode=UB9%205AA&seller-type=private&sort=most-recent&year-from={MIN_YEAR}", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, 4500, "a[href*='/car-details/'], [data-testid='no-results']", True, 3500, 5, 0.0),
         ("eBay Motors", lambda pg: f"https://www.ebay.co.uk/sch/9801/i.html?_nkw=left+hand+drive&LH_Private=1&LH_SpecificSeller=1&_fss=1&_saslop=2&_sasl={BLOCKED_EBAY_SELLERS}&Model%2520Year={EBAY_YEARS}&_sop=10&_ipg=60&_pgn={pg}", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, 0, "", False, 2200, 3, 0.0),
         ("eBay Motors", lambda pg: f"https://www.ebay.co.uk/sch/9801/i.html?_nkw=lhd&LH_Private=1&LH_SpecificSeller=1&_fss=1&_saslop=2&_sasl={BLOCKED_EBAY_SELLERS}&Model%2520Year={EBAY_YEARS}&_sop=10&_ipg=60&_pgn={pg}", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, 0, "", False, 2200, 3, 2.0),
@@ -814,11 +890,14 @@ def main():
         ("Preloved", lambda pg: f"https://www.preloved.co.uk/classifieds/motoring/cars?keyword=left+hand+drive&page={pg}", "https://www.preloved.co.uk", "a[href*='/adverts/show/']", False, True, True, 1200, "", True, 2200, 3, 0.0),
     ]
 
+    fast_set = set(cfg["fastSources"])
+    sources = all_sources if DEEP_MODE else [s for s in all_sources if s[0] in fast_set]
+
     raw = []
     site_counts = {}
     site_errors = {}
     with ThreadPoolExecutor(max_workers=4) as pool:
-        futures = [pool.submit(sweep_source, cfg, now_iso) for cfg in sources]
+        futures = [pool.submit(sweep_source, s_cfg, now_iso) for s_cfg in sources]
         for fut in as_completed(futures):
             site_name, items, had_err = fut.result()
             site_counts[site_name] = site_counts.get(site_name, 0) + len(items)
@@ -844,10 +923,11 @@ def main():
         elif fp not in unverified_by_fp:
             unverified_by_fp[fp] = x
 
-    for fp, prev in list(prev_map.items()):
-        site = (prev.get("platforms") or [""])[0]
-        if site in ("Gumtree", "Preloved", "Car & Classic", "PistonHeads") and prev.get("detailCheckV3") is not True and fp not in unverified_by_fp:
-            unverified_by_fp[fp] = dict(prev)
+    if DEEP_MODE:
+        for fp, prev in list(prev_map.items()):
+            site = (prev.get("platforms") or [""])[0]
+            if site in ("Gumtree", "Preloved", "Car & Classic", "PistonHeads") and prev.get("detailCheckV3") is not True and fp not in unverified_by_fp:
+                unverified_by_fp[fp] = dict(prev)
 
     if skipped_cached_traders:
         print(f"Skipped {skipped_cached_traders} previously blocked trader/non-LHD URLs (0 ZenRows credits used)")
@@ -948,6 +1028,7 @@ def main():
     for x in dedup.values():
         if x.get("url") in blocked_urls:
             continue
+        x["matchedCriteria"] = evaluate_criteria(x, cfg)
         try:
             fs = datetime.fromisoformat(x["firstSeen"])
             if fs >= cutoff:
@@ -960,7 +1041,7 @@ def main():
     if len(final) < 3:
         raise SystemExit(f"Aborting overwrite: suspiciously low private count ({len(final)})")
 
-    dispatch_whatsapp_alerts(final, had_prev_cache)
+    dispatch_whatsapp_alerts(final, had_prev_cache, cfg)
 
     breakdown = {}
     for x in final:
@@ -975,6 +1056,7 @@ def main():
                 "schemaVersion": SCHEMA_VERSION,
                 "generatedAt": now_iso,
                 "totalUnique": len(final),
+                "matchedCount": sum(1 for x in final if x.get("matchedCriteria")),
                 "blockedUrls": blocked_urls,
                 "listings": final,
             },
@@ -984,8 +1066,9 @@ def main():
     os.replace(tmp_path, "listings.json")
 
     drops_count = sum(1 for x in final if (x.get("priceDrop") or 0) >= 100)
+    matches_count = sum(1 for x in final if x.get("matchedCriteria"))
     print(f"Source breakdown: {summary}")
-    print(f"Total active 2005+ strict private written: {len(final)} | Brand new arrivals: {new_count} | Active price drops: {drops_count}")
+    print(f"Total active 2005+ strict private written: {len(final)} | Criteria matches: {matches_count} | Brand new: {new_count} | Price drops: {drops_count}")
 
 
 if __name__ == "__main__":
