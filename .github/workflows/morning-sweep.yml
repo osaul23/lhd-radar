@@ -1,19 +1,23 @@
-name: Morning LHD Sweep
+name: LHD Radar Sweep
 
 on:
   schedule:
-    - cron: '10 6 * * *'       # Full DEEP morning sweep (06:10 UTC)
-    - cron: '15 10,14,18 * * *' # Lightweight FAST daytime sweeps for WhatsApp alerts
+    - cron: "10 6 * * *"
+    - cron: "*/15 7-22 * * *"
   workflow_dispatch:
     inputs:
       mode:
-        description: 'Sweep depth (fast = page 1 ~35s, deep = full multi-page)'
+        description: "Sweep mode (fast or deep)"
         required: false
-        default: 'fast'
+        default: "fast"
         type: choice
         options:
           - fast
           - deep
+
+concurrency:
+  group: lhd-radar-sweep
+  cancel-in-progress: false
 
 permissions:
   contents: write
@@ -21,6 +25,7 @@ permissions:
 jobs:
   sweep:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
@@ -28,12 +33,12 @@ jobs:
       - name: Set up Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.11'
+          python-version: "3.11"
 
       - name: Install dependencies
-        run: pip install requests beautifulsoup4 lxml
+        run: pip install -q requests beautifulsoup4 lxml
 
-      - name: Run LHD private collector
+      - name: Run LHD Radar Collector
         env:
           ZENROWS_API_KEY: ${{ secrets.ZENROWS_API_KEY }}
           WHATSAPP_PHONE: ${{ secrets.WHATSAPP_PHONE }}
@@ -52,7 +57,10 @@ jobs:
 
       - name: Commit updated listings
         run: |
-          git config user.name "LHD Radar Bot"
-          git config user.email "actions@users.noreply.github.com"
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
           git add listings.json
-          git diff --staged --quiet || (git commit -m "Update private UK LHD listings" && git push)
+          if ! git diff --cached --quiet; then
+            git commit -m "chore: update LHD listings ($(date -u +'%Y-%m-%d %H:%M UTC'))"
+            git push
+          fi
