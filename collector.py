@@ -23,7 +23,7 @@ BLOCKED_EBAY_SELLERS = ",".join([
 ])
 
 POS = re.compile(r"\b(lhd|left[\s-]?hand[\s-]?drive|left[\s-]?hand|continental|french\s+reg|spanish\s+reg|german\s+reg|belgian\s+reg|eu\s+reg|eu\s+spec)\b", re.I)
-NEG = re.compile(r"\b(not\s+lhd|rhd|right[\s-]?hand[\s-]?drive|headlight|headlamp|mirror|wiper|carpet|mat|dash|conversion|breaking)\b", re.I)
+NEG = re.compile(r"\b(not\s+lhd|rhd|right[\s-]?hand[\s-]?drive|headlight|headlamp|mirror|wiper|carpet|mat|dash|conversion|breaking|motorbike|motorcycle|scooter|moped|speed\s+twin)\b", re.I)
 PREFIX = re.compile(r"^(?:ad\s+)?(?:reserve\s+online\s+)?advert\s+Toggle pictures left\s+Toggle pictures right\s+\d+/\d+\s*|^\d+\s*/\s*\d+\s*", re.I)
 NOISE = re.compile(r"(Image not available|Loading\.+|Navigate left|Navigate right|Toggle pictures left|Toggle pictures right|PistonHeads Private Left-Hand Drive|Private seller|Trade seller|Save|Compare|New listing|Opens in a new window or tab|£\s?[\d,]+(?:\.\d{2})?)", re.I)
 VRM = re.compile(r"\b([A-Z]{2}[0-9]{2}\s?[A-Z]{3})\b")
@@ -40,7 +40,6 @@ NON_YEAR_NUMS_RE = re.compile(
     re.I,
 )
 
-# Hard trader/dealer signals (safe even on marketplaces with promo banners like Autotrader)
 HARD_DEALER_RE = re.compile(
     r"(simply[\s_-]*exports?|lhd[\s_-]*van[\s_-]*centre(?:[\s_-]*uk)?|5a[\s_-]*auto|chesham[\s_-]*lhd(?:164)?|"
     r"chesham\s+left\s+hand|aj[\s_-]*vans?|bucks[\s_-]*apex[\s_-]*automotive|the[\s_-]*motoring[\s_-]*team|"
@@ -55,7 +54,6 @@ HARD_DEALER_RE = re.compile(
     re.I,
 )
 
-# Full trade-language detector for classifieds descriptions & non-Autotrader cards
 DEALER_BLOCK_RE = re.compile(
     HARD_DEALER_RE.pattern + r"|"
     r"\b(?:dealer|in\s+stock|our\s+stock|visit\s+us|open\s+7\s+days|opening\s+hours|"
@@ -73,7 +71,6 @@ PRIVATE_RE = re.compile(
 
 def is_private_seller(txt, site):
     if site == "Autotrader":
-        # Autotrader URL already enforces seller-type=private; reject only hard trade signals
         if HARD_DEALER_RE.search(txt) or re.search(r"\b(?:trade\s+advert|dealer\s+rating|dealer\s+website)\b", txt, re.I):
             return False
         return True
@@ -81,7 +78,6 @@ def is_private_seller(txt, site):
         return False
     if PRIVATE_RE.search(txt):
         return True
-    # Detail-verified or URL-filtered private sources pass card stage and get verified downstream
     if site in ("Gumtree", "eBay Motors", "Preloved", "PistonHeads", "Car & Classic"):
         return True
     return False
@@ -127,7 +123,6 @@ def get_html(url, js=True, proxy=True, wait=0, wait_for="", gb=False, timeout=55
         try:
             r = requests.get("https://api.zenrows.com/v1/", params=p, timeout=timeout)
             if r.status_code == 422 and wait_for:
-                # Selector didn't appear (e.g. zero results or layout tweak); retry once with fixed wait
                 p.pop("wait_for", None)
                 p["wait"] = str(wait or 4500)
                 wait_for = ""
@@ -158,6 +153,9 @@ def verify_detail_seller(item):
             print(f"[UNVERIFIED GUMTREE SHELL] {item['url']}")
             return False
         if site == "Car & Classic":
+            if not POS.search(page_txt[:2500]):
+                print(f"[BLOCKED NON-LHD C&C] {item['title'][:55]}")
+                return False
             if "private seller" not in low:
                 print(f"[BLOCKED NON-PRIVATE C&C] {item['title'][:55]}")
                 return False
@@ -406,15 +404,14 @@ def main():
 
     # (site, url_fn, base, selector, trusted, js, proxy, wait, wait_for, gb, max_len, max_pages, stagger)
     sources = [
-        ("Autotrader", lambda pg: f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&channel=cars&keywords=left%20hand%20drive&page={pg}&postcode=UB9%205AA&seller-type=private&sort=most-recent&year-from={MIN_YEAR}", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, 4500, "a[href*='/car-details/'], [data-testid='no-results']", True, 3500, 5, 0.0),
-        ("Autotrader", lambda pg: f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&channel=cars&keywords=lhd&page={pg}&postcode=UB9%205AA&seller-type=private&sort=most-recent&year-from={MIN_YEAR}", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, 4500, "a[href*='/car-details/'], [data-testid='no-results']", True, 3500, 5, 3.0),
+        ("Autotrader", lambda pg: f"https://www.autotrader.co.uk/car-search?advertising-location=at_cars&channel=cars&keywords=left%20hand%20drive&page={pg}&postcode=UB9%205AA&seller-type=private&sort=most-recent&year-from={MIN_YEAR}", "https://www.autotrader.co.uk", "a[href*='/car-details/']", True, True, True, 4500, "a[href*='/car-details/'], [data-testid='no-results']", True, 3500, 10, 0.0),
         ("eBay Motors", lambda pg: f"https://www.ebay.co.uk/sch/9801/i.html?_nkw=left+hand+drive&LH_Private=1&LH_SpecificSeller=1&_fss=1&_saslop=2&_sasl={BLOCKED_EBAY_SELLERS}&Model%2520Year={EBAY_YEARS}&_sop=10&_ipg=60&_pgn={pg}", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, 0, "", False, 2200, 3, 0.0),
         ("eBay Motors", lambda pg: f"https://www.ebay.co.uk/sch/9801/i.html?_nkw=lhd&LH_Private=1&LH_SpecificSeller=1&_fss=1&_saslop=2&_sasl={BLOCKED_EBAY_SELLERS}&Model%2520Year={EBAY_YEARS}&_sop=10&_ipg=60&_pgn={pg}", "https://www.ebay.co.uk", "a[href*='/itm/']", False, True, True, 0, "", False, 2200, 3, 2.0),
         ("Gumtree", lambda pg: f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/srpsearch+left+hand+drive?seller_type=private" if pg == 1 else f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/page{pg}/srpsearch+left+hand+drive?seller_type=private", "https://www.gumtree.com", "a[href*='/p/']", True, True, True, 1200, "", True, 2200, 2, 0.0),
         ("Gumtree", lambda pg: f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/srpsearch+lhd?seller_type=private" if pg == 1 else f"https://www.gumtree.com/cars-vans-motorbikes/cars/uk/page{pg}/srpsearch+lhd?seller_type=private", "https://www.gumtree.com", "a[href*='/p/']", True, True, True, 1200, "", True, 2200, 2, 1.5),
         ("PistonHeads", lambda pg: f"https://www.pistonheads.com/buy/search?lhd=true&seller-type=private&page={pg}&year-from={MIN_YEAR}", "https://www.pistonheads.com", "a[href*='/buy/listing/']", True, True, True, 1500, "", True, 2200, 3, 0.0),
-        ("Car & Classic", lambda pg: f"https://www.carandclassic.com/search?country%5B0%5D=GB&min_year={MIN_YEAR}&keywords=lhd&page={pg}", "https://www.carandclassic.com", "a[href*='/l/'], a[href*='/car/'], a[href*='/auctions/']", True, True, True, 2500, "", True, 2200, 2, 0.0),
-        ("Car & Classic", lambda pg: f"https://www.carandclassic.com/search?country%5B0%5D=GB&min_year={MIN_YEAR}&keywords=left%20hand%20drive&page={pg}", "https://www.carandclassic.com", "a[href*='/l/'], a[href*='/car/'], a[href*='/auctions/']", True, True, True, 2500, "", True, 2200, 2, 2.0),
+        ("Car & Classic", lambda pg: f"https://www.carandclassic.com/search?country%5B0%5D=GB&min_year={MIN_YEAR}&q=lhd&page={pg}", "https://www.carandclassic.com", "a[href*='/l/'], a[href*='/car/'], a[href*='/auctions/']", True, True, True, 2500, "", True, 2200, 2, 0.0),
+        ("Car & Classic", lambda pg: f"https://www.carandclassic.com/search?country%5B0%5D=GB&min_year={MIN_YEAR}&q=left+hand+drive&page={pg}", "https://www.carandclassic.com", "a[href*='/l/'], a[href*='/car/'], a[href*='/auctions/']", True, True, True, 2500, "", True, 2200, 2, 2.0),
         ("Preloved", lambda pg: f"https://www.preloved.co.uk/classifieds/motoring/cars?keyword=left+hand+drive&page={pg}", "https://www.preloved.co.uk", "a[href*='/adverts/show/']", True, True, True, 1200, "", True, 2200, 3, 0.0),
     ]
 
@@ -448,7 +445,6 @@ def main():
                     item["sellerVerified"] = True
                     verified_raw.append(item)
 
-    # Only purge stale cached ads for a site if every query for that site ran cleanly and returned results
     clean_refreshed_sites = {
         s for s, cnt in site_counts.items()
         if cnt > 0 and not site_errors.get(s, False)
@@ -469,7 +465,7 @@ def main():
             x["firstSeen"] = prev_map[fp].get("firstSeen", now_iso)
             if not x.get("image"):
                 x["image"] = prev_map[fp].get("image", "")
-        else:
+        elif fp not in dedup:
             new_count += 1
 
         if fp not in dedup:
