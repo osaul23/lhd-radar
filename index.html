@@ -271,6 +271,41 @@
       localStorage.setItem('lhd_passed', JSON.stringify([...STATE.passed]));
     };
 
+    function parseNum(val) {
+      if (typeof val === 'number') return Number.isFinite(val) ? val : null;
+      if (typeof val === 'string') {
+        const cleaned = val.replace(/[^0-9.]/g, '');
+        if (!cleaned) return null;
+        const n = Number(cleaned);
+        return Number.isFinite(n) && n > 0 ? n : null;
+      }
+      return null;
+    }
+
+    function getPriceNum(item) {
+      const candidates = [
+        item.price, item.asking_price, item.price_gbp, item.price_num,
+        item.price_value, item.price_text, item.price_formatted
+      ];
+      for (const c of candidates) {
+        const n = parseNum(c);
+        if (n !== null) return n;
+      }
+      return null;
+    }
+
+    function getPrevPriceNum(item) {
+      const candidates = [
+        item.previous_price, item.prev_price, item.old_price,
+        item.was_price, item.price_before, item.initial_price
+      ];
+      for (const c of candidates) {
+        const n = parseNum(c);
+        if (n !== null) return n;
+      }
+      return null;
+    }
+
     function parseTs(item) {
       const raw = item.first_seen || item.discovered_at || item.added_at || item.listed_at || item.updated_at || 0;
       const t = typeof raw === 'number' ? raw : Date.parse(raw);
@@ -284,7 +319,10 @@
     }
 
     function hasDrop(item) {
-      return Boolean(item.price_drop || (item.previous_price && Number(item.previous_price) > Number(item.price)));
+      const cur = getPriceNum(item);
+      const prev = getPrevPriceNum(item);
+      if (prev !== null && cur !== null && prev > cur) return true;
+      return Boolean(item.price_drop || item.has_drop || item.dropped);
     }
 
     function isFlagged(item) {
@@ -295,12 +333,19 @@
       return !isFlagged(item);
     }
 
-    function formatSweepTime(meta) {
-      const raw = meta.generated_at || meta.updated_at || meta.last_sweep;
-      if (!raw) return '';
-      const d = new Date(raw);
-      if (isNaN(d)) return '';
-      return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+    function formatSweepTime(meta, listings) {
+      const raw = meta.generated_at || meta.updated_at || meta.last_sweep || meta.swept_at || meta.run_at || meta.timestamp;
+      if (raw) {
+        const d = new Date(raw);
+        if (!isNaN(d)) {
+          return d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+        }
+      }
+      const maxTs = Math.max(0, ...listings.map(parseTs));
+      if (maxTs > 0) {
+        return new Date(maxTs).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+      }
+      return '';
     }
 
     async function loadFeed() {
@@ -309,11 +354,12 @@
         const data = await res.json();
         const rawList = Array.isArray(data) ? data : (data.listings || data.items || []);
         STATE.meta = Array.isArray(data) ? {} : data;
-
-        // Preserve original index as tie-breaker so newest discoveries always rise to top
         STATE.listings = rawList.map((item, idx) => ({ ...item, _idx: idx }));
 
-        // Populate platform dropdown
+        if (STATE.listings.length) {
+          console.log('LHD Radar sample item keys:', STATE.listings[0]);
+        }
+
         const platforms = [...new Set(STATE.listings.map(x => x.source || x.platform).filter(Boolean))].sort();
         const pSel = $('platformSelect');
         const currentP = pSel.value;
@@ -339,7 +385,7 @@
       const dropsCount = activePool.filter(hasDrop).length;
       const flagsCount = activePool.filter(isFlagged).length;
 
-      const sweep = formatSweepTime(STATE.meta);
+      const sweep = formatSweepTime(STATE.meta, activePool);
       $('statusText').textContent = `${activePool.length} private${sweep ? ' · Sweep ' + sweep : ''}`;
 
       const tabs = $('segTabs').querySelectorAll('button');
@@ -359,8 +405,8 @@
         if (STATE.tab === 'drops' && !hasDrop(x)) return false;
         if (STATE.tab === 'flags' && !isFlagged(x)) return false;
         if (plat !== 'all' && (x.source || x.platform) !== plat) return false;
-        const price = Number(x.price) || 0;
-        if (price > maxP) return false;
+        const price = getPriceNum(x);
+        if (price !== null && price > maxP) return false;
         const tx = (x.transmission || '').toLowerCase();
         if (gear === 'auto' && !tx.includes('auto')) return false;
         if (gear === 'manual' && !tx.includes('man')) return false;
@@ -372,10 +418,9 @@
       });
 
       filtered.sort((a, b) => {
-        if (sort === 'price_asc') return (Number(a.price) || 0) - (Number(b.price) || 0);
-        if (sort === 'price_desc') return (Number(b.price) || 0) - (Number(a.price) || 0);
+        if (sort === 'price_asc') return (getPriceNum(a) || 0) - (getPriceNum(b) || 0);
+        if (sort === 'price_desc') return (getPriceNum(b) || 0) - (getPriceNum(a) || 0);
         if (sort === 'year_desc') return (Number(b.year) || 0) - (Number(a.year) || 0);
-        // Latest Discovered: sort by first_seen descending, then newest JSON entry
         const diff = parseTs(b) - parseTs(a);
         return diff !== 0 ? diff : (b._idx - a._idx);
       });
@@ -402,9 +447,11 @@
           item.fuel
         ].filter(Boolean).join(' · ');
         const img = item.image || item.img || 'https://placehold.co/800x500/1c1c1e/8e8e93?text=No+Photo';
-        const price = item.price ? `£${Number(item.price).toLocaleString()}` : 'POA';
-        const oldPrice = hasDrop(item) && item.previous_price
-          ? `<div class="old-price">£${Number(item.previous_price).toLocaleString()}</div>` : '';
+        const priceVal = getPriceNum(item);
+        const prevVal = getPrevPriceNum(item);
+        const price = priceVal !== null ? `£${priceVal.toLocaleString()}` : 'POA';
+        const oldPrice = hasDrop(item) && prevVal !== null
+          ? `<div class="old-price">£${prevVal.toLocaleString()}</div>` : '';
 
         return `
           <article class="card">
@@ -438,7 +485,6 @@
       }).join('');
     }
 
-    // Event bindings
     $('cardsList').addEventListener('click', e => {
       const starBtn = e.target.closest('[data-star]');
       const passBtn = e.target.closest('[data-pass]');
