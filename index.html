@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="LHD Radar" />
-  <link rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 180 180'%3E%3Crect width='180' height='180' rx='40' fill='%23111113'/%3E%3Ccircle cx='90' cy='90' r='64' fill='none' stroke='%23ffffff' stroke-width='10' stroke-opacity='0.95'/%3E%3Ccircle cx='90' cy='90' r='36' fill='none' stroke='%2334c759' stroke-width='9' stroke-dasharray='18 14'/%3E%3Ccircle cx='90' cy='90' r='13' fill='%23ffffff'/%3E%3Cpath d='M90 12V34M90 146V168M12 90H34M146 90H168' stroke='%23ffffff' stroke-width='10' stroke-linecap='round'/%3E%3Cpath d='M90 90L132 48' stroke='%23007aff' stroke-width='12' stroke-linecap='round'/%3E%3C/svg%3E" />
+  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjQwIiBmaWxsPSIjMTExMTEzIi8+PGNpcmNsZSBjeD0iOTAiIGN5PSI5MCIgcj0iNjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxMCIvPjxjaXJjbGUgY3g9IjkwIiBjeT0iOTAiIHI9IjM2IiBmaWxsPSJub25lIiBzdHJva2U9IiMzNGM3NTkiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWRhc2hhcnJheT0iMTggMTQiLz48Y2lyY2xlIGN4PSI5MCIgY3k9IjkwIiByPSIxMyIgZmlsbD0iI2ZmZmZmZiIvPjxwYXRoIGQ9Ik05MCAxMlYzNE05MCAxNDZWMTY4TTEyIDkwSDM0TTE0NiA5MEgxNjgiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTkwIDkwTDEzMiA0OCIgc3Ryb2tlPSIjMDA3YWZmIiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" />
   <title>LHD Radar</title>
   <style>
     :root {
@@ -262,6 +262,58 @@
   </nav>
 
   <script>
+    (function buildEmbeddedIosIcon() {
+      try {
+        const c = document.createElement('canvas');
+        c.width = 180;
+        c.height = 180;
+        const ctx = c.getContext('2d');
+        if (!ctx) return;
+
+        ctx.fillStyle = '#111113';
+        ctx.fillRect(0, 0, 180, 180);
+
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 10;
+        ctx.beginPath();
+        ctx.arc(90, 90, 64, 0, Math.PI * 2);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#34C759';
+        ctx.lineWidth = 9;
+        ctx.setLineDash([18, 14]);
+        ctx.beginPath();
+        ctx.arc(90, 90, 36, 0, Math.PI * 2);
+        ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = '#FFFFFF';
+        ctx.beginPath();
+        ctx.arc(90, 90, 13, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = '#FFFFFF';
+        ctx.lineWidth = 10;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(90, 12); ctx.lineTo(90, 34);
+        ctx.moveTo(90, 146); ctx.lineTo(90, 168);
+        ctx.moveTo(12, 90); ctx.lineTo(34, 90);
+        ctx.moveTo(146, 90); ctx.lineTo(168, 90);
+        ctx.stroke();
+
+        ctx.strokeStyle = '#007AFF';
+        ctx.lineWidth = 12;
+        ctx.beginPath();
+        ctx.moveTo(90, 90);
+        ctx.lineTo(132, 48);
+        ctx.stroke();
+
+        const link = $('appleTouchIcon');
+        if (link) link.href = c.toDataURL('image/png');
+      } catch (_) {}
+    })();
+
     const STATE = {
       listings: [],
       meta: {},
