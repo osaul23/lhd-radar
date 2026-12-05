@@ -6,7 +6,7 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="LHD Radar" />
-  <link id="appleTouchIcon" rel="apple-touch-icon" sizes="180x180" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMTgwIj48cmVjdCB3aWR0aD0iMTgwIiBoZWlnaHQ9IjE4MCIgcng9IjQwIiBmaWxsPSIjMTExMTEzIi8+PGNpcmNsZSBjeD0iOTAiIGN5PSI5MCIgcj0iNjQiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxMCIvPjxjaXJjbGUgY3g9IjkwIiBjeT0iOTAiIHI9IjM2IiBmaWxsPSJub25lIiBzdHJva2U9IiMzNGM3NTkiIHN0cm9rZS13aWR0aD0iOSIgc3Ryb2tlLWRhc2hhcnJheT0iMTggMTQiLz48Y2lyY2xlIGN4PSI5MCIgY3k9IjkwIiByPSIxMyIgZmlsbD0iI2ZmZmZmZiIvPjxwYXRoIGQ9Ik05MCAxMlYzNE05MCAxNDZWMTY4TTEyIDkwSDM0TTE0NiA5MEgxNjgiIHN0cm9rZT0iI2ZmZmZmZiIgc3Ryb2tlLXdpZHRoPSIxMCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+PHBhdGggZD0iTTkwIDkwTDEzMiA0OCIgc3Ryb2tlPSIjMDA3YWZmIiBzdHJva2Utd2lkdGg9IjEyIiBzdHJva2UtbGluZWNhcD0icm91bmQiLz48L3N2Zz4=" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
   <title>LHD Radar</title>
   <style>
     :root {
@@ -42,8 +42,6 @@
       padding-bottom: calc(96px + env(safe-area-inset-bottom));
     }
     .wrap { max-width: 560px; margin: 0 auto; padding: calc(12px + env(safe-area-inset-top)) 16px 0; }
-
-    /* Header */
     .topbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; }
     .brand { display: flex; align-items: center; gap: 12px; }
     .logo {
@@ -60,8 +58,6 @@
       cursor: pointer; font-size: 16px;
     }
     .icon-btn:active { transform: scale(0.95); }
-
-    /* Search & Filter */
     .search-row { display: flex; gap: 8px; margin-bottom: 12px; }
     .search-box {
       flex: 1; display: flex; align-items: center; gap: 8px;
@@ -76,8 +72,6 @@
       background: var(--card); color: var(--text); font-size: 14px; font-weight: 600;
       display: flex; align-items: center; gap: 6px; cursor: pointer;
     }
-
-    /* Segmented Tabs */
     .seg {
       display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
       background: var(--pill-bg); padding: 3px; border-radius: 12px; margin-bottom: 12px;
@@ -89,15 +83,11 @@
     .seg button.active {
       background: var(--card); color: var(--text); box-shadow: 0 1px 4px rgba(0,0,0,0.08);
     }
-
-    /* Subheader */
     .subrow {
       display: flex; align-items: center; justify-content: space-between;
       font-size: 13px; color: var(--sub); margin-bottom: 10px;
     }
     .fb-link { color: var(--blue); text-decoration: none; font-weight: 600; }
-
-    /* Filter Drawer */
     .drawer {
       display: none; background: var(--card); border: 1px solid var(--border);
       border-radius: 16px; padding: 14px; margin-bottom: 14px;
@@ -109,8 +99,6 @@
       width: 100%; height: 36px; border-radius: 10px; border: 1px solid var(--border);
       background: var(--bg); color: var(--text); padding: 0 10px; font-size: 14px;
     }
-
-    /* Cards */
     .list { display: flex; flex-direction: column; gap: 14px; }
     .card {
       background: var(--card); border-radius: 20px; overflow: hidden;
@@ -152,8 +140,6 @@
     .clean { color: var(--sub); font-weight: 500; }
     .flag-amber { color: var(--orange); font-weight: 600; }
     .flag-red { color: var(--red); font-weight: 600; }
-
-    /* Floating Bottom Nav */
     .bottom-nav {
       position: fixed; left: 50%; transform: translateX(-50%);
       bottom: calc(14px + env(safe-area-inset-bottom));
@@ -262,58 +248,6 @@
   </nav>
 
   <script>
-    (function buildEmbeddedIosIcon() {
-      try {
-        const c = document.createElement('canvas');
-        c.width = 180;
-        c.height = 180;
-        const ctx = c.getContext('2d');
-        if (!ctx) return;
-
-        ctx.fillStyle = '#111113';
-        ctx.fillRect(0, 0, 180, 180);
-
-        ctx.strokeStyle = '#FFFFFF';
-        ctx.lineWidth = 10;
-        ctx.beginPath();
-        ctx.arc(90, 90, 64, 0, Math.PI * 2);
-        ctx.stroke();
-
-        ctx.strokeStyle = '#34C759';
-        ctx.lineWidth = 9;
-        ctx.setLineDash([18, 14]);
-        ctx.beginPath();
-        ctx.arc(90, 90, 36, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.setLineDash([]);
-
-        ctx.fillStyle = '#FFFFFF';
-        ctx.beginPath();
-        ctx.arc(90, 90, 13, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.strokeStyle = '#FFFFFF';
-        ctx.lineWidth = 10;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(90, 12); ctx.lineTo(90, 34);
-        ctx.moveTo(90, 146); ctx.lineTo(90, 168);
-        ctx.moveTo(12, 90); ctx.lineTo(34, 90);
-        ctx.moveTo(146, 90); ctx.lineTo(168, 90);
-        ctx.stroke();
-
-        ctx.strokeStyle = '#007AFF';
-        ctx.lineWidth = 12;
-        ctx.beginPath();
-        ctx.moveTo(90, 90);
-        ctx.lineTo(132, 48);
-        ctx.stroke();
-
-        const link = $('appleTouchIcon');
-        if (link) link.href = c.toDataURL('image/png');
-      } catch (_) {}
-    })();
-
     const STATE = {
       listings: [],
       meta: {},
