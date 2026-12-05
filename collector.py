@@ -1017,6 +1017,7 @@ def main():
         if fp in prev_map:
             prev = prev_map[fp]
             x["firstSeen"] = prev.get("firstSeen", now_iso)
+            x["lastSeen"] = now_iso
             prev_init = prev.get("initialPrice") or prev.get("askPrice") or x["askPrice"]
             prev_ask = prev.get("askPrice") or x["askPrice"]
             x["initialPrice"] = max(prev_init, x["askPrice"]) if x["askPrice"] > prev_init else prev_init
@@ -1042,6 +1043,8 @@ def main():
                     x["platforms"].append(p)
         else:
             new_count += 1
+            x["firstSeen"] = now_iso
+            x["lastSeen"] = now_iso
             x["initialPrice"] = x["askPrice"]
             x["priceDrop"] = 0
             x["priceDroppedAt"] = ""
@@ -1061,7 +1064,10 @@ def main():
         except Exception:
             final.append(x)
 
-    final.sort(key=lambda x: x.get("firstSeen", ""), reverse=True)
+    final.sort(
+        key=lambda x: (x.get("firstSeen", ""), x.get("lastSeen", "")),
+        reverse=True,
+    )
 
     if len(final) < 3:
         raise SystemExit(f"Aborting overwrite: suspiciously low private count ({len(final)})")
