@@ -1,6 +1,6 @@
 {
   "schemaVersion": 6,
-  "generatedAt": "2026-12-05T04:15:30.238207+00:00",
+  "generatedAt": "2026-12-05T04:30:53.215243+00:00",
   "totalUnique": 182,
   "matchedCount": 169,
   "blockedUrls": {
@@ -106,8 +106,8 @@
       "flags": [],
       "notes": "Left hand drive, Ford Edge, Petrol, Auto, Air-con, 85k miles, 2016 ##SEE MY OTHER",
       "url": "https://www.ebay.co.uk/itm/880156700216",
-      "firstSeen": "2026-12-05T04:15:30.238207+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "firstSeen": "2026-12-05T04:30:53.215243+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": false,
       "lastAlertedPrice": 8500
     },
@@ -139,7 +139,7 @@
       "notes": "2024 Citroen Ami 5.4kWh Coupe 2dr Electric Auto (LHD) (8 ps) Coupe Electric Auto Blue",
       "url": "https://www.ebay.co.uk/itm/920219947121",
       "firstSeen": "2026-12-05T02:30:57.307301+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": false,
       "lastAlertedPrice": 5748
     },
@@ -171,7 +171,7 @@
       "notes": "2014 MERCEDES E300 3.5 PETROL AMG LINE 4 MATIC LEFT HAND DRIVE LOW MILEAGE Pre-owned",
       "url": "https://www.ebay.co.uk/itm/920219775924",
       "firstSeen": "2026-12-05T01:15:34.835043+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": false,
       "lastAlertedPrice": 14750
     },
@@ -203,7 +203,7 @@
       "notes": "2014 Mercedes-Benz GL Class 550 4WD 7 SEATER LEFT HAND DRIVE SUV Petrol Automati",
       "url": "https://www.ebay.co.uk/itm/801003786912",
       "firstSeen": "2026-12-05T00:15:28.624765+00:00",
-      "lastSeen": "2026-12-05T04:00:56.204484+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": false,
       "lastAlertedPrice": 17495
     },
@@ -235,7 +235,7 @@
       "notes": "advert 1/11 Rolls-Royce Wraith LHD 6.6 V12 Coupe 2dr Petrol Auto Euro 6 (624 bhp)",
       "url": "https://www.autotrader.co.uk/car-details/202612048486560",
       "firstSeen": "2026-12-04T20:15:35.097203+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": false,
       "lastAlertedPrice": 123250
     },
@@ -267,7 +267,7 @@
       "notes": "2026 15 CHEVROLET CAMARO ZL1 SUPERCHARGED COUPE - LHD PX Red 42000 Miles Pre-owned",
       "url": "https://www.ebay.co.uk/itm/860204193180",
       "firstSeen": "2026-12-04T18:45:30.259065+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": false,
       "lastAlertedPrice": 22990
     },
@@ -299,7 +299,7 @@
       "notes": "Toyota Tundra 2018 4X4 Automatic Transmission Left-Hand Car Drive 4WD Pre-owned or",
       "url": "https://www.ebay.co.uk/itm/117556803166",
       "firstSeen": "2026-12-04T16:30:45.724104+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": false,
       "lastAlertedPrice": 16500
     },
@@ -331,7 +331,7 @@
       "notes": "advert 1/26 BMW 5 Series 3.0 530d M Sport Steptronic Euro 5 (s/s) 4dr, 3.0 530d M",
       "url": "https://www.autotrader.co.uk/car-details/202612048475726",
       "firstSeen": "2026-12-04T14:45:44.436566+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": false,
       "lastAlertedPrice": 4100
     },
@@ -747,7 +747,7 @@
       "notes": "2026 Citroen Ami 5.4kWh Coupe 2dr Electric Auto (LHD) (8 ps) Coupe Electric Auto Blue",
       "url": "https://www.ebay.co.uk/itm/920203729249",
       "firstSeen": "2026-12-04T06:42:14.045763+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": false,
       "lastAlertedPrice": 6875
     },
@@ -779,7 +779,7 @@
       "notes": "2025 Citroen Ami 5.4kWh Auto 2dr (LHD) Electric Automatic ONE OWNER + AMI POP PACK",
       "url": "https://www.ebay.co.uk/itm/336920269838",
       "firstSeen": "2026-12-04T06:42:14.045763+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": false,
       "lastAlertedPrice": 6250
     },
@@ -838,12 +838,12 @@
       "sellerVerified": true,
       "detailCheckV3": true,
       "matchedCriteria": true,
-      "image": "https://i.ebayimg.com/images/g/kUoAAeSwzHZrEf0p/s-l500.webp",
+      "image": "https://i.ebayimg.com/images/g/kUoAAeSwzHZrEf0p/s-l140.webp",
       "flags": [],
       "notes": "2013 Ford Edge LEFT HAND DRIVE Mpv PETROL Automatic LEFT HAND DRIVE 09 FORD EDGE 3.5",
       "url": "https://www.ebay.co.uk/itm/860201529618",
       "firstSeen": "2026-12-04T06:42:14.045763+00:00",
-      "lastSeen": "2026-12-05T04:00:56.204484+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": false,
       "lastAlertedPrice": 3999
     },
@@ -966,12 +966,12 @@
       "sellerVerified": true,
       "detailCheckV3": true,
       "matchedCriteria": true,
-      "image": "https://i.ebayimg.com/images/g/sGgAAeSwqR5q3bRv/s-l500.webp",
+      "image": "https://i.ebayimg.com/images/g/sGgAAeSwqR5q3bRv/s-l140.webp",
       "flags": [],
       "notes": "LEFT HAND DRIVE VOLKSWAGEN CADDY LIFE 2.0 TDI 4MOTION 2012 LWB DAY VAN AWD LHD\u2705 RARE",
       "url": "https://www.ebay.co.uk/itm/257873592386",
       "firstSeen": "2026-12-04T06:42:14.045763+00:00",
-      "lastSeen": "2026-12-05T04:00:56.204484+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": false,
       "lastAlertedPrice": 5995
     },
@@ -1393,7 +1393,7 @@
       "notes": "2016 BMW 216i Series Gran Tourer - 1.4l 1 Keeper - Left hand drive Pre-owned 35 bids",
       "url": "https://www.ebay.co.uk/itm/257880716131",
       "firstSeen": "2026-12-03T12:53:10.349083+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": false,
       "lastAlertedPrice": 6100
     },
@@ -1425,7 +1425,7 @@
       "notes": "2023 Porsche 911 (73 Reg) 3.0 Carrera S Convertible (LHD) Convertible Petrol Aut Red",
       "url": "https://www.ebay.co.uk/itm/198836006428",
       "firstSeen": "2026-12-03T12:53:10.349083+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": false,
       "lastAlertedPrice": 109990
     },
@@ -1457,7 +1457,7 @@
       "notes": "LEFT HAND DRIVE MITSUBISHI OUTLANDER 2010 2400CC LPG 5 SPEED MANUAL LHD Pre-owned 5",
       "url": "https://www.ebay.co.uk/itm/407400171545",
       "firstSeen": "2026-12-03T12:53:10.349083+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": false,
       "lastAlertedPrice": 1800
     },
@@ -1489,7 +1489,7 @@
       "notes": "CHRYSLER 300C SRT-8, 59,000 MILES, LEFT HAND DRIVE, 6.1 HEMI, EX EMBASSY CAR!",
       "url": "https://www.ebay.co.uk/itm/267858878433",
       "firstSeen": "2026-12-03T12:53:10.349083+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": false,
       "lastAlertedPrice": 11850
     },
@@ -1559,7 +1559,7 @@
       "notes": "Left hand drive, Ford Escape / Kuga, 2016, Petrol, 4x4, Automatic, air-con, ##SEE MY",
       "url": "https://www.ebay.co.uk/itm/880165015606",
       "firstSeen": "2026-12-03T12:53:10.349083+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": false,
       "lastAlertedPrice": 7000
     },
@@ -1591,7 +1591,7 @@
       "notes": "2013 LHD AUDI A4, 2.0TDI,AUTOMATIC, ESTATE QUATTRO 4x4, LEFT-HAND-DRIVE ORIGINAL LHD",
       "url": "https://www.ebay.co.uk/itm/287764988760",
       "firstSeen": "2026-12-03T12:53:10.349083+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": false,
       "lastAlertedPrice": 8500
     },
@@ -1623,7 +1623,7 @@
       "notes": "LHD 2010 OPEL/VAUXHALL ASTRA ESTATE, 1.3 CDTI D, 6-SPEED MANUAL, LEFT-HAND-DRIVE",
       "url": "https://www.ebay.co.uk/itm/287764731849",
       "firstSeen": "2026-12-03T12:53:10.349083+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": false,
       "lastAlertedPrice": 4000
     },
@@ -1655,7 +1655,7 @@
       "notes": "Porsche Cayenne Left Hand Drive Petrol 3.6 S Automatic Pre-owned or Best Offer Free",
       "url": "https://www.ebay.co.uk/itm/840169806729",
       "firstSeen": "2026-12-03T12:53:10.349083+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": false,
       "lastAlertedPrice": 7495
     },
@@ -1687,7 +1687,7 @@
       "notes": "2011 LHD LAND ROVER DISCOVERY 4, 5.0 V8 N/S, PETROL, 7 SEATER, LEFT-HAND-DRIVE",
       "url": "https://www.ebay.co.uk/itm/287761127380",
       "firstSeen": "2026-12-03T12:53:10.349083+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": false,
       "lastAlertedPrice": 9500
     },
@@ -1719,7 +1719,7 @@
       "notes": "Left Hand Drive Fiat Doblo 1.6D Easy MJet. 7 seater. 2019 UK REG. LHD. Pre-owned",
       "url": "https://www.ebay.co.uk/itm/168888373884",
       "firstSeen": "2026-12-03T12:53:10.349083+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": false,
       "lastAlertedPrice": 9995
     },
@@ -1751,7 +1751,7 @@
       "notes": "BMW X5 3.0D xDrive 7 seat xLine Plus MHEV LHD Spanish IN Spain, Left Hand Drive",
       "url": "https://www.ebay.co.uk/itm/128212518744",
       "firstSeen": "2026-12-03T12:53:10.349083+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": false,
       "lastAlertedPrice": 59950
     },
@@ -1783,7 +1783,7 @@
       "notes": "1/ 15 Left Hand Drive/lhd,lexus, RX 400,automatic,camera,leather,beautiful Car",
       "url": "https://www.gumtree.com/p/lexus/left-hand-drive-lhd-lexus-rx-400-automatic-camera-leather-beautiful-car/1513339496",
       "firstSeen": "2026-12-03T11:34:25.621131+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": false,
       "lastAlertedPrice": 6999
     },
@@ -1815,7 +1815,7 @@
       "notes": "1/ 19 LEFT HAND DRIVE Mercedes-Benz, GLA AMG 2018, 1595 (cc)",
       "url": "https://www.gumtree.com/p/mercedes-benz/left-hand-drive-mercedes-benz-gla-amg-2018-1595-cc-/1456157862",
       "firstSeen": "2026-12-03T11:34:25.621131+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": false,
       "lastAlertedPrice": 24900
     },
@@ -1853,7 +1853,7 @@
       "notes": "1/ 13 Left Hand Drive Ford Fiesta 1 0 Ecoboost Manual Petrol Spanish Reg",
       "url": "https://www.gumtree.com/p/ford/left-hand-drive-ford-fiesta-1-0-ecoboost-manual-petrol-spanish-reg/1514336812",
       "firstSeen": "2026-12-03T11:34:25.621131+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": false,
       "lastAlertedPrice": 2600
     },
@@ -1885,7 +1885,7 @@
       "notes": "1/ 15 Left hand drive VW Polo 9N 2008 EU LHD version",
       "url": "https://www.gumtree.com/p/volkswagen/left-hand-drive-vw-polo-9n-2008-eu-lhd-version/1805275233",
       "firstSeen": "2026-12-03T11:34:25.621131+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": false,
       "lastAlertedPrice": 2750
     },
@@ -1923,7 +1923,7 @@
       "notes": "1/ 14 Left Hand Drive Renault Clio Spanish Reg 2015 Model 1.5 DCI 5DR Hatch",
       "url": "https://www.gumtree.com/p/renault/left-hand-drive-renault-clio-spanish-reg-2015-model-1.5-dci-5dr-hatch/1513878947",
       "firstSeen": "2026-12-03T11:34:25.621131+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": false,
       "lastAlertedPrice": 5650
     },
@@ -2019,7 +2019,7 @@
       "notes": "2015 Jeep Wrangler Unlimited 3.6 V6 Sport JK LHD SUV Petrol Automatic Pre-owned",
       "url": "https://www.ebay.co.uk/itm/820397565842",
       "firstSeen": "2026-12-03T10:01:35.678334+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": true,
       "lastAlertedPrice": 19995
     },
@@ -2185,7 +2185,7 @@
       "notes": "1/ 6 Lhd vw golf v",
       "url": "https://www.gumtree.com/p/volkswagen/lhd-vw-golf-v/1802751085",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": true,
       "lastAlertedPrice": 2750
     },
@@ -2217,7 +2217,7 @@
       "notes": "1/ 12 2015 (64) \u2022 LHD \u2022 VW MULTIVAN 2.0 TSI Auto UK REG \u2022 Left hand drive",
       "url": "https://www.gumtree.com/p/volkswagen/2015-64-lhd-vw-multivan-2.0-tsi-auto-uk-reg-left-hand-drive-caravelle-transporter-/1804894714",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": true,
       "lastAlertedPrice": 29995
     },
@@ -2255,7 +2255,7 @@
       "notes": "advert 1/67 Porsche 911 4.0 992 GT3 Touring PDK Euro 6 2dr, 4.0 992 GT3 Touring PDK",
       "url": "https://www.autotrader.co.uk/car-details/202612028416124",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": true,
       "lastAlertedPrice": 139911
     },
@@ -2287,7 +2287,7 @@
       "notes": "advert 1/23 Jeep Wrangler 4.0 Sport TR2 Soft top 3dr Petrol Manual 4x4 (315 g/km, 174",
       "url": "https://www.autotrader.co.uk/car-details/202611288300443",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": true,
       "lastAlertedPrice": 8000
     },
@@ -2319,7 +2319,7 @@
       "notes": "advert 1/24 Audi A4 2.0 TFSI 45 S line Saloon 4dr Petrol S Tronic quattro Euro 6",
       "url": "https://www.autotrader.co.uk/car-details/202611248195895",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": true,
       "lastAlertedPrice": 13900
     },
@@ -2351,7 +2351,7 @@
       "notes": "advert 1/12 Citroen Ami 5.5kWh Auto 2dr (LHD), 5.5kWh Auto 2dr (LHD) 2,646 MILES",
       "url": "https://www.autotrader.co.uk/car-details/202611218110659",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": true,
       "lastAlertedPrice": 3995
     },
@@ -2383,7 +2383,7 @@
       "notes": "advert 1/42 Volvo XC60 2.4 D5 R-Design Premium AWD Euro 5 (s/s) 5dr, 2.4 D5 R-Design",
       "url": "https://www.autotrader.co.uk/car-details/202611218109199",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": true,
       "lastAlertedPrice": 8995
     },
@@ -2415,7 +2415,7 @@
       "notes": "advert 1/9 Ford Mustang 4.6, 4.6 52,300 miles 2005 (05 reg) Dealer location",
       "url": "https://www.autotrader.co.uk/car-details/202611218107674",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": true,
       "lastAlertedPrice": 16000
     },
@@ -2447,7 +2447,7 @@
       "notes": "advert 1/10 Ariel Atom 2.0, 2.0 22,000 miles 2006 (06 reg) Dealer location",
       "url": "https://www.autotrader.co.uk/car-details/202611218104693",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": true,
       "lastAlertedPrice": 23995
     },
@@ -2479,7 +2479,7 @@
       "notes": "advert 1/10 Citroen Berlingo 1.6 HDi XTR Multispace MPV Euro 5 5dr, 1.6 HDi XTR",
       "url": "https://www.autotrader.co.uk/car-details/202611208086302",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": true,
       "lastAlertedPrice": 2000
     },
@@ -2511,7 +2511,7 @@
       "notes": "advert 1/12 Mercedes-Benz E Class 3.0 E53 MHEV EQ Boost AMG Cabriolet SpdS TCT",
       "url": "https://www.autotrader.co.uk/car-details/202611198040675",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": true,
       "lastAlertedPrice": 26000
     },
@@ -2543,7 +2543,7 @@
       "notes": "advert 1/20 BMW X3 2.0 20d SE SUV 5dr Diesel Auto xDrive Euro 6 (s/s) (190 ps) - LHD",
       "url": "https://www.autotrader.co.uk/car-details/202611167945854",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": true,
       "lastAlertedPrice": 17999
     },
@@ -2575,7 +2575,7 @@
       "notes": "advert 1/18 Ford Bronco OUTER BANKS 60TH ANNIVERSARY 2.7, OUTER BANKS 60TH",
       "url": "https://www.autotrader.co.uk/car-details/202611167944977",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": true,
       "lastAlertedPrice": 76430
     },
@@ -2607,7 +2607,7 @@
       "notes": "advert 1/9 Hummer H3 3.7 V6 SE SUV 5dr Petrol Automatic (346 g/km, 244 bhp), 3.7 V6",
       "url": "https://www.autotrader.co.uk/car-details/202611167944903",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": true,
       "lastAlertedPrice": 15200
     },
@@ -2639,7 +2639,7 @@
       "notes": "advert 1/50 Chevrolet Astro STARCRAFT 4.3, STARCRAFT 4.3 stunning Chevrolet GMC",
       "url": "https://www.autotrader.co.uk/car-details/202611147914621",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": true,
       "lastAlertedPrice": 6750
     },
@@ -2671,7 +2671,7 @@
       "notes": "advert 1/22 Ford Mustang 3.7, 3.7 53,000 miles 2014 (63 reg) Dealer location Epping",
       "url": "https://www.autotrader.co.uk/car-details/202611147903134",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": true,
       "lastAlertedPrice": 16995
     },
@@ -4321,7 +4321,7 @@
       "notes": "2017 LHD MERCEDES E220 D, 2.0, DIESEL, AUTO, ESTATE - LEFT HAND DRIVE ORIGINAL LHD",
       "url": "https://www.ebay.co.uk/itm/287767123312",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": true,
       "lastAlertedPrice": 12500
     },
@@ -4353,7 +4353,7 @@
       "notes": "BMW X5, 2.0 PETROL / HYBRID, 2017 LHD BMW X5, 2.0 PETRPLUG IN, LEFT-HAND-DRIVE",
       "url": "https://www.ebay.co.uk/itm/287750163271",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": true,
       "lastAlertedPrice": 14500
     },
@@ -4385,7 +4385,7 @@
       "notes": "2012 Jeep Wrangler JK ARCTIC EDITION 3.6 V6 Automatic LHD Import Left Hand Drive LHD",
       "url": "https://www.ebay.co.uk/itm/860194915626",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": true,
       "lastAlertedPrice": 9995
     },
@@ -5031,7 +5031,7 @@
       "notes": "2009 Peugeot 207 LHD left hand drive 20k miles Pre-owned Classified Ad Free",
       "url": "https://www.ebay.co.uk/itm/227632314560",
       "firstSeen": "2026-12-03T09:06:27.545284+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": true,
       "lastAlertedPrice": 2495
     },
@@ -5063,7 +5063,7 @@
       "notes": "BMW 750i Left Hand Petrol Auto LEFT HAND DRIVE 2011 Pre-owned Classified Ad with Best",
       "url": "https://www.ebay.co.uk/itm/307297339115",
       "firstSeen": "2026-12-03T09:06:27.545284+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": true,
       "lastAlertedPrice": 10995
     },
@@ -5101,7 +5101,7 @@
       "notes": "2020 McLaren 720S 4.0T V8 COUPE 2dr Petrol SSG LHD (720 ps) LHD/GERMAN REGISTRATION",
       "url": "https://www.ebay.co.uk/itm/168878709079",
       "firstSeen": "2026-12-03T09:06:27.545284+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": true,
       "lastAlertedPrice": 159995
     },
@@ -5139,7 +5139,7 @@
       "notes": "2023 Lamborghini Urus S 4.0 V8 BiTurbo LHD TOP SPEC LHD/60th ANNIVERSARY EDITION/ EU",
       "url": "https://www.ebay.co.uk/itm/168878679881",
       "firstSeen": "2026-12-03T09:06:27.545284+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": true,
       "lastAlertedPrice": 199995
     },
@@ -5203,7 +5203,7 @@
       "notes": "NEW LOW PRICE 2023 Mercedes-Benz V Class Marco Polo V250d Marco Polo G-Tronic LHD",
       "url": "https://www.ebay.co.uk/itm/147691136484",
       "firstSeen": "2026-12-03T09:06:27.545284+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": true,
       "lastAlertedPrice": 49950
     },
@@ -5262,12 +5262,12 @@
       "sellerVerified": true,
       "detailCheckV3": true,
       "matchedCriteria": true,
-      "image": "https://i.ebayimg.com/images/g/x6QAAeSw0w9rAFKW/s-l500.webp",
+      "image": "https://i.ebayimg.com/images/g/x6QAAeSw0w9rAFKW/s-l140.webp",
       "flags": [],
       "notes": "Car for Sale - Left Hand Drive - Jeep Gladiator 3.6L RUBICON Pre-owned Classified Ad",
       "url": "https://www.ebay.co.uk/itm/840149454780",
       "firstSeen": "2026-12-03T09:06:27.545284+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": true,
       "lastAlertedPrice": 39999
     },
@@ -5849,7 +5849,7 @@
       "notes": "Featured 1/ 18 2014 BMW X5 xDrive50i M Sport - 4.4 Twin-Turbo V8 - Left Hand Drive",
       "url": "https://www.gumtree.com/p/bmw/2014-bmw-x5-xdrive50i-m-sport-4.4-twin-turbo-v8-left-hand-drive-7-seats-huge-spec/1805359251",
       "firstSeen": "2026-12-02T22:11:03.782662+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": true,
       "lastAlertedPrice": 15995
     },
@@ -5881,7 +5881,7 @@
       "notes": "1/ 19 Mazda, 2017, Auto 2500 (cc) Left-Hand Drive (LHD) - SWAP",
       "url": "https://www.gumtree.com/p/mazda/mazda-2017-auto-2500-cc-left-hand-drive-lhd-swap/1801078641",
       "firstSeen": "2026-12-02T22:11:03.782662+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": true,
       "lastAlertedPrice": 9500
     },
@@ -5913,7 +5913,7 @@
       "notes": "1/ 9 LHD Audi S5 3.0 Tfsi Quattro",
       "url": "https://www.gumtree.com/p/audi/lhd-audi-s5-3.0-tfsi-quattro-/1805201298",
       "firstSeen": "2026-12-02T22:11:03.782662+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": true,
       "lastAlertedPrice": 12000
     },
@@ -5945,7 +5945,7 @@
       "notes": "1/ 13 Lhd/left Hand Drive Hyundai, Santa-fe 2005,ac,leather,cruise,clean Jeep",
       "url": "https://www.gumtree.com/p/hyundai/lhd-left-hand-drive-hyundai-santa-fe-2005-ac-leather-cruise-clean-jeep/1380291624",
       "firstSeen": "2026-12-02T22:11:03.782662+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": true,
       "lastAlertedPrice": 3300
     },
@@ -5977,7 +5977,7 @@
       "notes": "Toyota RAV4 2025 LHD AWD 2.5 Petrol 4WD Automatic Panorama Pre-owned or Best Offer",
       "url": "https://www.ebay.co.uk/itm/168896330592",
       "firstSeen": "2026-12-02T22:11:03.782662+00:00",
-      "lastSeen": "2026-12-05T04:15:30.238207+00:00",
+      "lastSeen": "2026-12-05T04:30:53.215243+00:00",
       "alerted": true,
       "lastAlertedPrice": 29000
     }
