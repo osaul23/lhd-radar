@@ -1,21 +1,13 @@
 {
-  "fastSources": [
-    "Autotrader",
-    "eBay Motors",
-    "Gumtree"
-  ],
+  "fastSources": ["Autotrader", "eBay Motors"],
+  "blockPhrases": [],
   "criteria": {
     "minYear": 2005,
     "maxPrice": 300000,
     "transmissions": [],
     "cleanOnly": true,
     "keywords": [],
-    "excludeKeywords": [
-      "spares",
-      "non runner",
-      "gearbox fault",
-      "engine fault"
-    ]
+    "excludeKeywords": ["spares", "non runner", "gearbox fault", "engine fault"]
   },
   "alerts": {
     "alertOnNewMatches": true,
