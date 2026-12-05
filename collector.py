@@ -25,7 +25,7 @@ TWILIO_FROM = os.environ.get("TWILIO_WHATSAPP_FROM", "").strip()
 APP_URL = os.environ.get("LHD_RADAR_URL", "").strip()
 
 DEFAULT_CONFIG = {
-    "fastSources": ["Autotrader", "eBay Motors", "Gumtree"],
+    "fastSources": ["Autotrader", "eBay Motors"],
     "blockPhrases": [],
     "criteria": {
         "minYear": 2005,
@@ -698,7 +698,7 @@ def sweep_source(cfg, now_iso):
         before = len(seen_urls)
         try:
             _parse_page(url)
-            if pg == 1 and len(seen_urls) == 0 and site in ("eBay Motors", "Autotrader"):
+            if pg == 1 and len(seen_urls) == 0 and site in ("eBay Motors", "Autotrader") and DEEP_MODE:
                 time.sleep(3.0)
                 _parse_page(url)
                 if len(seen_urls) == 0:
@@ -916,7 +916,13 @@ def main():
     ]
 
     fast_set = set(cfg["fastSources"])
-    sources = all_sources if DEEP_MODE else [s for s in all_sources if s[0] in fast_set]
+    if DEEP_MODE:
+        sources = all_sources
+    else:
+        sources = [
+            s for s in all_sources
+            if s[0] in fast_set and "q=lhd" not in s[1](1) and "_nkw=lhd&" not in s[1](1)
+        ]
 
     raw = []
     site_counts = {}
