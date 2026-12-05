@@ -142,6 +142,7 @@
     .price { font-size: 18px; font-weight: 800; }
     .old-price { font-size: 12px; color: var(--muted); text-decoration: line-through; }
     .specs { font-size: 14px; color: var(--sub); margin-top: 6px; }
+    .ad-ts { font-size: 12px; color: var(--muted); margin-top: 5px; }
     .foot {
       display: flex; align-items: center; justify-content: space-between;
       margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--border);
@@ -304,6 +305,31 @@
       return Number.isFinite(t) ? t : 0;
     }
 
+    function formatAdTimestamp(item) {
+      const ts = parseTs(item);
+      if (!ts) return '';
+      const d = new Date(ts);
+      const now = new Date();
+      const sameDay =
+        d.getFullYear() === now.getFullYear() &&
+        d.getMonth() === now.getMonth() &&
+        d.getDate() === now.getDate();
+      const timeStr = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+      if (sameDay) return `Added ${timeStr}`;
+      const dateStr = d.toLocaleDateString([], { day: '2-digit', month: 'short' });
+      return `Added ${dateStr} · ${timeStr}`;
+    }
+
+    function formatDropTimestamp(item) {
+      if (!item.priceDroppedAt) return '';
+      const t = Date.parse(item.priceDroppedAt);
+      if (!Number.isFinite(t)) return '';
+      const d = new Date(t);
+      const dateStr = d.toLocaleDateString([], { day: '2-digit', month: 'short' });
+      const timeStr = d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit', hour12: false });
+      return `Drop ${dateStr} · ${timeStr}`;
+    }
+
     function isNew(item) {
       const ts = parseTs(item);
       return ts > 0 && (Date.now() - ts) < 24 * 3600 * 1000;
@@ -441,6 +467,10 @@
           item.town && item.town !== 'UK Nationwide' ? item.town : null
         ].filter(Boolean).join(' · ');
 
+        const addedLabel = formatAdTimestamp(item);
+        const dropLabel = hasDrop(item) ? formatDropTimestamp(item) : '';
+        const timeMeta = [addedLabel, dropLabel].filter(Boolean).join(' · ');
+
         const img = item.image || 'https://placehold.co/800x500/1c1c1e/8e8e93?text=No+Photo';
         const ask = getAskPrice(item);
         const price = ask > 0 ? `£${ask.toLocaleString()}` : 'POA';
@@ -472,6 +502,7 @@
                 <div class="price-col"><div class="price">${price}</div>${wasPrice}</div>
               </div>
               ${specs ? `<div class="specs">${specs}</div>` : ''}
+              ${timeMeta ? `<div class="ad-ts">${timeMeta}</div>` : ''}
               <div class="foot">
                 <span>${platLabel}</span>
                 ${flagged
