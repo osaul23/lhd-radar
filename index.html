@@ -174,9 +174,13 @@
   <div class="wrap">
     <div class="topbar">
       <div class="brand">
-        <div class="logo">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
-            <circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="4"/><path d="M12 3v3M12 18v3M3 12h3M18 12h3"/>
+        <div class="logo" aria-label="LHD Radar Logo">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="14" cy="14" r="10.5" stroke="#FFFFFF" stroke-width="2" stroke-opacity="0.95"/>
+            <circle cx="14" cy="14" r="6" stroke="#34C759" stroke-width="1.8" stroke-dasharray="3.5 2.5"/>
+            <circle cx="14" cy="14" r="2.2" fill="#FFFFFF"/>
+            <path d="M14 2V5.5M14 22.5V26M2 14H5.5M22.5 14H26" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+            <path d="M14 14L20.5 7.5" stroke="#007AFF" stroke-width="2.2" stroke-linecap="round"/>
           </svg>
         </div>
         <div>
@@ -409,7 +413,7 @@
         const firstDiff = parseTs(b) - parseTs(a);
         if (firstDiff !== 0) return firstDiff;
         const lastDiff = parseLastSeen(b) - parseLastSeen(a);
-        return lastDiff !== 0 ? lastDiff : (a._idx - b._idx);
+        return lastDiff !== 0 ? lastDiff : (b._idx - a._idx);
       });
 
       $('countSummary').textContent = `${filtered.length} of ${activePool.length} matching · 2005+`;
