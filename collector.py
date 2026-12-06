@@ -848,6 +848,7 @@ def main():
 
     prev_map = {}
     blocked_urls = {}
+    first_seen_history = {}
     purged_rhd_cache = 0
     try:
         with open("listings.json", "r", encoding="utf-8") as f:
@@ -858,7 +859,15 @@ def main():
                         blocked_urls[u] = ts
                 except Exception:
                     pass
+            for u, ts in (payload.get("firstSeenHistory") or {}).items():
+                try:
+                    if datetime.fromisoformat(ts) >= block_cutoff:
+                        first_seen_history[u] = ts
+                except Exception:
+                    pass
             for item in payload.get("listings", []):
+                if item.get("url") and item.get("firstSeen"):
+                    first_seen_history.setdefault(item["url"], item["firstSeen"])
                 vrm_real = "" if item.get("vrm") == "LHD-UK" else (item.get("vrm") or "")
                 combo = f"{item.get('title', '')} {vrm_real} {item.get('notes', '')} {item.get('url', '')}"
                 site = (item.get("platforms") or [""])[0]
@@ -1048,14 +1057,19 @@ def main():
                 if p not in x["platforms"]:
                     x["platforms"].append(p)
         else:
-            new_count += 1
-            x["firstSeen"] = now_iso
+            orig_fs = first_seen_history.get(x["url"])
+            if orig_fs:
+                x["firstSeen"] = orig_fs
+            else:
+                new_count += 1
+                x["firstSeen"] = now_iso
             x["lastSeen"] = now_iso
             x["initialPrice"] = x["askPrice"]
             x["priceDrop"] = 0
             x["priceDroppedAt"] = ""
-            x["alerted"] = False
+            x["alerted"] = bool(orig_fs)
             x["lastAlertedPrice"] = x["askPrice"]
+        first_seen_history[x["url"]] = x["firstSeen"]
         dedup[fp] = x
 
     final = []
@@ -1095,6 +1109,7 @@ def main():
                 "totalUnique": len(final),
                 "matchedCount": sum(1 for x in final if x.get("matchedCriteria")),
                 "blockedUrls": blocked_urls,
+                "firstSeenHistory": first_seen_history,
                 "listings": final,
             },
             f,
