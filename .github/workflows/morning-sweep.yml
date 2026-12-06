@@ -3,7 +3,7 @@ name: LHD Radar Sweep
 on:
   schedule:
     - cron: "10 6 * * *"
-    - cron: "*/15 7-22 * * *"
+    - cron: "0 7-22 * * *"
   workflow_dispatch:
     inputs:
       mode:
