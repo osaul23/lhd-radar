@@ -1,8 +1,8 @@
 {
   "schemaVersion": 6,
-  "generatedAt": "2026-12-06T14:00:50.010706+00:00",
-  "totalUnique": 183,
-  "matchedCount": 169,
+  "generatedAt": "2026-12-06T15:00:52.079916+00:00",
+  "totalUnique": 182,
+  "matchedCount": 168,
   "blockedUrls": {
     "https://www.gumtree.com/p/chevrolet/left-hand-drive-chevrolet-orlando-2.0-vcdi-7-seater-lhd-mpv-captiva-/1805182173": "2026-12-03T10:27:41.243191+00:00",
     "https://www.gumtree.com/p/nissan/2023-nissan-juke-1.0-dig-t-114-acenta-5dr-dct-hatchback-petrol-automatic/1805641042": "2026-12-03T10:27:41.243191+00:00",
@@ -862,38 +862,6 @@
       "lastAlertedPrice": 20950
     },
     {
-      "id": "05498dd404c4",
-      "fingerprint": "URL-05498DD404C4",
-      "vrm": "LHD-UK",
-      "year": 2016,
-      "title": "Ford Edge Petrol Auto Air con 85k miles 2016",
-      "meta": "2016 \u00b7 eBay Motors",
-      "town": "UK Nationwide",
-      "mileage": "85,000 mi",
-      "mileageNum": 85000,
-      "transmission": "Auto",
-      "fuel": "Petrol",
-      "askPrice": 8500,
-      "initialPrice": 8500,
-      "priceDrop": 0,
-      "priceDroppedAt": "",
-      "platforms": [
-        "eBay Motors"
-      ],
-      "sellerType": "private",
-      "sellerVerified": true,
-      "detailCheckV3": true,
-      "matchedCriteria": true,
-      "image": "https://i.ebayimg.com/images/g/gGgAAeSwv6prCWVN/s-l500.webp",
-      "flags": [],
-      "notes": "Left hand drive, Ford Edge, Petrol, Auto, Air-con, 85k miles, 2016 ##SEE MY OTHER",
-      "url": "https://www.ebay.co.uk/itm/880156700216",
-      "firstSeen": "2026-12-06T10:00:49.753724+00:00",
-      "lastSeen": "2026-12-06T14:00:50.010706+00:00",
-      "alerted": true,
-      "lastAlertedPrice": 8500
-    },
-    {
       "id": "a854946cb268",
       "fingerprint": "URL-A854946CB268",
       "vrm": "LHD-UK",
@@ -1273,7 +1241,7 @@
       "notes": "advert 1/13 Chevrolet Camaro ZL1 6.2 V8 Coupe 2dr Petrol Euro (650ps), ZL1 6.2 V8",
       "url": "https://www.autotrader.co.uk/car-details/202612058499195",
       "firstSeen": "2026-12-05T13:30:45.741617+00:00",
-      "lastSeen": "2026-12-06T14:00:50.010706+00:00",
+      "lastSeen": "2026-12-06T15:00:52.079916+00:00",
       "alerted": false,
       "lastAlertedPrice": 84995
     },
@@ -1369,7 +1337,7 @@
       "notes": "advert 1/11 Rolls-Royce Wraith LHD 6.6 V12 Coupe 2dr Petrol Auto Euro 6 (624 bhp)",
       "url": "https://www.autotrader.co.uk/car-details/202612048486560",
       "firstSeen": "2026-12-04T20:15:35.097203+00:00",
-      "lastSeen": "2026-12-06T14:00:50.010706+00:00",
+      "lastSeen": "2026-12-06T15:00:52.079916+00:00",
       "alerted": false,
       "lastAlertedPrice": 123250
     },
@@ -1465,7 +1433,7 @@
       "notes": "advert 1/26 BMW 5 Series 3.0 530d M Sport Steptronic Euro 5 (s/s) 4dr, 3.0 530d M",
       "url": "https://www.autotrader.co.uk/car-details/202612048475726",
       "firstSeen": "2026-12-04T14:45:44.436566+00:00",
-      "lastSeen": "2026-12-06T14:00:50.010706+00:00",
+      "lastSeen": "2026-12-06T15:00:52.079916+00:00",
       "alerted": false,
       "lastAlertedPrice": 4100
     },
@@ -2673,7 +2641,7 @@
       "notes": "advert 1/67 Porsche 911 4.0 992 GT3 Touring PDK Euro 6 2dr, 4.0 992 GT3 Touring PDK",
       "url": "https://www.autotrader.co.uk/car-details/202612028416124",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-06T14:00:50.010706+00:00",
+      "lastSeen": "2026-12-06T15:00:52.079916+00:00",
       "alerted": true,
       "lastAlertedPrice": 139911
     },
@@ -2705,7 +2673,7 @@
       "notes": "advert 1/23 Jeep Wrangler 4.0 Sport TR2 Soft top 3dr Petrol Manual 4x4 (315 g/km, 174",
       "url": "https://www.autotrader.co.uk/car-details/202611288300443",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-06T14:00:50.010706+00:00",
+      "lastSeen": "2026-12-06T15:00:52.079916+00:00",
       "alerted": true,
       "lastAlertedPrice": 8000
     },
@@ -2737,7 +2705,7 @@
       "notes": "advert 1/24 Audi A4 2.0 TFSI 45 S line Saloon 4dr Petrol S Tronic quattro Euro 6",
       "url": "https://www.autotrader.co.uk/car-details/202611248195895",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-06T14:00:50.010706+00:00",
+      "lastSeen": "2026-12-06T15:00:52.079916+00:00",
       "alerted": true,
       "lastAlertedPrice": 13900
     },
@@ -2769,7 +2737,7 @@
       "notes": "advert 1/12 Citroen Ami 5.5kWh Auto 2dr (LHD), 5.5kWh Auto 2dr (LHD) 2,646 MILES",
       "url": "https://www.autotrader.co.uk/car-details/202611218110659",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-06T14:00:50.010706+00:00",
+      "lastSeen": "2026-12-06T15:00:52.079916+00:00",
       "alerted": true,
       "lastAlertedPrice": 3995
     },
@@ -2801,7 +2769,7 @@
       "notes": "advert 1/42 Volvo XC60 2.4 D5 R-Design Premium AWD Euro 5 (s/s) 5dr, 2.4 D5 R-Design",
       "url": "https://www.autotrader.co.uk/car-details/202611218109199",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-06T14:00:50.010706+00:00",
+      "lastSeen": "2026-12-06T15:00:52.079916+00:00",
       "alerted": true,
       "lastAlertedPrice": 8995
     },
@@ -2833,7 +2801,7 @@
       "notes": "advert 1/9 Ford Mustang 4.6, 4.6 52,300 miles 2005 (05 reg) Dealer location",
       "url": "https://www.autotrader.co.uk/car-details/202611218107674",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-06T14:00:50.010706+00:00",
+      "lastSeen": "2026-12-06T15:00:52.079916+00:00",
       "alerted": true,
       "lastAlertedPrice": 16000
     },
@@ -2865,7 +2833,7 @@
       "notes": "advert 1/10 Ariel Atom 2.0, 2.0 22,000 miles 2006 (06 reg) Dealer location",
       "url": "https://www.autotrader.co.uk/car-details/202611218104693",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-06T14:00:50.010706+00:00",
+      "lastSeen": "2026-12-06T15:00:52.079916+00:00",
       "alerted": true,
       "lastAlertedPrice": 23995
     },
@@ -2897,7 +2865,7 @@
       "notes": "advert 1/10 Citroen Berlingo 1.6 HDi XTR Multispace MPV Euro 5 5dr, 1.6 HDi XTR",
       "url": "https://www.autotrader.co.uk/car-details/202611208086302",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-06T14:00:50.010706+00:00",
+      "lastSeen": "2026-12-06T15:00:52.079916+00:00",
       "alerted": true,
       "lastAlertedPrice": 2000
     },
@@ -2929,7 +2897,7 @@
       "notes": "advert 1/12 Mercedes-Benz E Class 3.0 E53 MHEV EQ Boost AMG Cabriolet SpdS TCT",
       "url": "https://www.autotrader.co.uk/car-details/202611198040675",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-06T14:00:50.010706+00:00",
+      "lastSeen": "2026-12-06T15:00:52.079916+00:00",
       "alerted": true,
       "lastAlertedPrice": 26000
     },
@@ -2961,7 +2929,7 @@
       "notes": "advert 1/20 BMW X3 2.0 20d SE SUV 5dr Diesel Auto xDrive Euro 6 (s/s) (190 ps) - LHD",
       "url": "https://www.autotrader.co.uk/car-details/202611167945854",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-06T14:00:50.010706+00:00",
+      "lastSeen": "2026-12-06T15:00:52.079916+00:00",
       "alerted": true,
       "lastAlertedPrice": 17999
     },
@@ -2993,7 +2961,7 @@
       "notes": "advert 1/18 Ford Bronco OUTER BANKS 60TH ANNIVERSARY 2.7, OUTER BANKS 60TH",
       "url": "https://www.autotrader.co.uk/car-details/202611167944977",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-06T14:00:50.010706+00:00",
+      "lastSeen": "2026-12-06T15:00:52.079916+00:00",
       "alerted": true,
       "lastAlertedPrice": 76430
     },
@@ -3025,7 +2993,7 @@
       "notes": "advert 1/9 Hummer H3 3.7 V6 SE SUV 5dr Petrol Automatic (346 g/km, 244 bhp), 3.7 V6",
       "url": "https://www.autotrader.co.uk/car-details/202611167944903",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-06T14:00:50.010706+00:00",
+      "lastSeen": "2026-12-06T15:00:52.079916+00:00",
       "alerted": true,
       "lastAlertedPrice": 15200
     },
@@ -3057,7 +3025,7 @@
       "notes": "advert 1/50 Chevrolet Astro STARCRAFT 4.3, STARCRAFT 4.3 stunning Chevrolet GMC",
       "url": "https://www.autotrader.co.uk/car-details/202611147914621",
       "firstSeen": "2026-12-03T09:41:08.214870+00:00",
-      "lastSeen": "2026-12-06T14:00:50.010706+00:00",
+      "lastSeen": "2026-12-06T15:00:52.079916+00:00",
       "alerted": true,
       "lastAlertedPrice": 6750
     },
